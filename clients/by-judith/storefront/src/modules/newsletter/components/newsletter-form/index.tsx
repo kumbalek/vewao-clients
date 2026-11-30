@@ -32,8 +32,9 @@ export default function NewsletterForm({ source, className }: { source: Newslett
   return (
     <form action={formAction} className={className} data-testid={`newsletter-form-${source}`}>
       <input type="hidden" name="source" value={source} />
+      {/* Not "E-mail": the sign-in and withdrawal fields on the same page carry that name. */}
       <label htmlFor={`${id}-email`} className="sr-only">
-        {t("emailLabel")}
+        {t("fieldLabel")}
       </label>
       <div className="flex flex-col gap-2 xsmall:flex-row">
         <input

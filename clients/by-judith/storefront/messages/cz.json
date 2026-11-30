@@ -431,6 +431,7 @@
   "newsletter": {
     "text": "Nové články z magazínu, novinky z kliniky a akce e-mailem.",
     "emailLabel": "Váš e-mail",
+    "fieldLabel": "Adresa pro novinky",
     "submit": "Odebírat",
     "consent": "Odesláním souhlasíte se zasíláním novinek e-mailem. Odhlásit se můžete v každém e-mailu. Více v",
     "privacy": "Zásadách ochrany osobních údajů",
@@ -443,6 +444,6 @@
     "confirmed": "Hotovo, odběr novinek je potvrzený. Děkujeme!",
     "confirmInvalid": "Odkaz je neplatný nebo vypršel. Přihlaste se k odběru prosím znovu.",
     "toHome": "Zpět na úvodní stránku",
-    "registerCheckbox": "Chci dostávat novinky e-mailem"
+    "registerCheckbox": "Chci odebírat novinky"
   }
 }
