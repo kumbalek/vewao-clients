@@ -1,6 +1,7 @@
 import { APIError, type CollectionBeforeDeleteHook, type CollectionBeforeValidateHook, type CollectionConfig, type Validate, type Where } from 'payload'
 
 import { isEditor, publishedOrPreview } from '../access/roles'
+import { ComparisonTable, ProductFeature, ProductRail, Quote } from '../blocks'
 import { procedureSections } from '../blocks/sections'
 import { previewAdmin, shareLinkField } from '../fields/preview'
 import { procedurePath, procedureSlugField } from '../fields/procedure-slug'
@@ -107,8 +108,29 @@ export const Procedures: CollectionConfig = {
             { name: 'title', label: 'Nadpis stránky (H1)', type: 'text', admin: { description: 'Prázdné = název v menu.' } },
             { name: 'perex', label: 'Perex', type: 'textarea' },
             { name: 'image', label: 'Obrázek', type: 'upload', relationTo: 'media' },
-            { name: 'sections', label: 'Obsah stránky', type: 'blocks', blocks: procedureSections },
-            { name: 'ctaLabel', label: 'Text tlačítka rezervace', type: 'text', admin: { description: 'Např. Objednat se na tradiční akupunkturu. Prázdné = Rezervovat.' } },
+            // Procedures also take the microsites' sections, merged into them (owner, 2026-11-30).
+            {
+              name: 'sections',
+              label: 'Obsah stránky',
+              type: 'blocks',
+              blocks: [...procedureSections, Quote, ComparisonTable, ProductFeature, ProductRail],
+            },
+            // No default button: the clinic has no online booking and vouchers for
+            // only some procedures, so editors place each button (owner, 2026-11-30).
+            {
+              type: 'row',
+              fields: [
+                { name: 'ctaLabel', label: 'Text tlačítka', type: 'text', admin: { width: '50%', description: 'Např. Koupit jako dárkový poukaz.' } },
+                {
+                  name: 'ctaHref',
+                  label: 'Odkaz tlačítka',
+                  type: 'text',
+                  validate: (value: unknown) =>
+                    !value || /^(\/(?![/\\])|https:\/\/)/.test(String(value)) ? true : 'Odkaz začíná / (stránka e-shopu) nebo https://.',
+                  admin: { width: '50%', description: 'Např. /products/<handle poukazu>. Tlačítko se ukáže, jen když je vyplněný text i odkaz.' },
+                },
+              ],
+            },
           ],
         },
         {
@@ -116,7 +138,7 @@ export const Procedures: CollectionConfig = {
           description: 'Krátké představení na stránce kategorie, u podprocedur na stránce nadřazené procedury.',
           fields: [
             { name: 'annotation', label: 'Anotace', type: 'textarea' },
-            { name: 'annotationLink', label: 'Text odkazu', type: 'text', admin: { description: 'Např. Více o vstupní diagnostice TČM →' } },
+            { name: 'annotationLink', label: 'Text odkazu', type: 'text', admin: { description: 'Např. Více o vstupní diagnostice TCM →' } },
           ],
         },
         {

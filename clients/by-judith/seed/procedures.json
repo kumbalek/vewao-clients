@@ -1,0 +1,788 @@
+{
+  "source": "Copywriter's Google Doc with the updated procedure texts (16LRi10XOpdA3ciC4brwkwlG31SNoFFVuWtL45HEDFk8), read 2026-11-30; structure from its \"Základní struktura\"",
+  "notes": [
+    "Slugs follow the owner's rule of 2026-11-05 (bbclinic.cz addresses where a page matches, no -praha suffix; content/procedury.md → Adresy).",
+    "No buttons are imported (owner, 2026-11-30: no online booking, vouchers for only some procedures; editors place each button). The document's button texts are kept as ctaSuggestion.",
+    "Not imported: the PPC microsites (diagnostika TCM, Ultherapy® Prime), O nás, Judita Halvová, MUDr. Boris Jegorov, Herbs by JuditH; Frakční laser (no text); prices (none in the document).",
+    "Written here, not in the document: the categories' menu descriptions and the annotation of Biostimulace a mezoterapie; Blefaroplastika's annotation is the document's plastic-surgery annotation, shortened. The other annotations quote the document.",
+    "Microsites merged into procedures (owner, 2026-11-30): Diagnostika TCM and Ultherapy® Prime take the microsite sections (Ultherapy® Prime also its H1, perex and SEO; its device block, repeated by them, goes; Diagnostika TCM keeps its meta and gains the keywords). Chinese Herbs Formula is a procedure under Východní medicína; its H1, meta and annotation are drafts. Booking buttons and offer cards are not taken over (owner places buttons)."
+  ],
+  "corrections": [
+    "Double spaces, missing spaces (terapiích.Ta) and doubled full stops removed",
+    "míme → máme; plazmovou mikrochirurgii → mikrochirurgií (přístrojová ošetření, anotace)",
+    "péši o vlasy → péči o vlasy",
+    "biorevotalizačního → biorevitalizačního",
+    "choupků → chloupků",
+    "TCM → TCM throughout: the shop writes the English abbreviation everywhere (owner, 2026-11-30)",
+    "Vám → vám",
+    "Vyšetření pulzu, jazyka → Vyšetření pulzu a jazyka.",
+    "jehož cílem je odstranění známek únavy, úleva od funkčních potíží a navrátit → odstranit známky únavy, ulevit od funkčních potíží a navrátit",
+    "Missing full stop after „prosvětluje oční okolí“",
+    "Západní medicína: the meta title ending in „| “ completed with „Clinic by JuditH“",
+    "CTA „Objednat konzultaci byliny“ → „Objednat konzultaci k bylinám“",
+    "Manual numbering of H3 headings dropped; list punctuation unified",
+    "Perex is plain text: its bold is dropped, and „(url diagnostika)“ is not a link"
+  ],
+  "categories": [
+    {
+      "slug": "tradicni-cinska-medicina",
+      "name": "Východní medicína",
+      "menuDescription": "Diagnostika TCM, akupunktura a fytoterapie na míru",
+      "title": "Tradiční čínská medicína: Obnova vnitřní rovnováhy a zdraví organismu",
+      "perex": "Tradiční čínská medicína (TCM) nahlíží na lidské tělo jako na dokonale propojený systém. Pokud se objeví nemoc, bolest, chronický zánět nebo kožní reakce, jde o volání těla o pomoc kvůli narušené rovnováze. U nás v Acupuncture by JuditH nevnímáme symptomy jako nepřítele, kterého je nutné pouze potlačit. Hledáme skutečný pramen potíží a pomáháme organismu nastartovat jeho vlastní samoozdravné procesy.",
+      "seo": {
+        "title": "Tradiční čínská medicína Praha | By JuditH",
+        "description": "Celostní východní medicína na klinice v Praze. Odhalte a vyřešte vnitřní příčiny nemocí, ekzémů a únavy díky diagnostice TCM, akupunktuře a fytoterapii."
+      },
+      "sections": [
+        {
+          "type": "text",
+          "heading": "Jak východní medicína pomáhá?",
+          "markdown": "TCM dosahuje mimořádných výsledků u chronických stavů, kde běžná medicína často nabízí pouze dočasná řešení v podobě kortikoidů či analgetik. Naší doménou je léčba atopických ekzémů, akné, alopecie, gynekologických potíží, nespavosti, trávicích obtíží i chronické únavy. Stejně tak poskytujeme empatickou doprovodnou péči pro posílení vitality pacientů procházejících náročnou konvenční léčbou."
+        }
+      ]
+    },
+    {
+      "slug": "zapadni-medicina",
+      "name": "Západní medicína",
+      "menuDescription": "Injekční aplikace, přístrojová ošetření a plastická chirurgie",
+      "title": "Západní medicína a estetická péče: Špičkové technologie a lékařská preciznost",
+      "perex": "Západní estetická medicína v pojetí Clinic by JuditH představuje spojení nejmodernějších vědeckých poznatků, inovativních medicínských přístrojů a chirurgie s absolutním citem pro detail. Odmítáme umělé trendy, nepřirozený objem a ztrátu mimiky. Naším cílem je zachovat vaši jedinečnou tvář, navrátit pleti ztracený tonus, odstranit únavu a podtrhnout vaši přirozenou krásu s maximálním důrazem na bezpečnost a dlouhodobý efekt.",
+      "seo": {
+        "title": "Estetická dermatologie a plastická chirurgie Praha | Clinic by JuditH",
+        "description": "Špičková západní medicína v Praze. Plastická chirurgie MUDr. Jegorov, prémiové injekční biostimulátory a přístroje Plexr, Dermapen 4 či Ultherapy Prime."
+      },
+      "sections": [
+        {
+          "type": "text",
+          "heading": "Moderní postupy pod dohledem zkušených lékařů",
+          "markdown": "Veškeré invazivní a přístrojové procedury u nás provádějí certifikovaní lékaři či zdravotnický personál s rozsáhlou praxí a certifikací. Používáme výhradně originální zdravotnické prostředky nejvyšší třídy. Západní postupy u nás navíc nepůsobí v izolaci – díky zázemí kliniky umíme podpořit pooperační hojení i regeneraci tkání celostními postupy, což minimalizuje otoky a výrazně zkracuje rekonvalescenci."
+        }
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "slug": "diagnostika-tcm",
+      "name": "Diagnostika TCM",
+      "category": "tradicni-cinska-medicina",
+      "annotation": "Než začneme léčit, musíme vaše tělo do hloubky poznat. Komplexní diagnostika zahrnuje podrobný rozbor anamnézy, životního stylu, detailní pulzovou diagnostiku a diagnostiku dle obrazu jazyka. Díky tomu přesně lokalizujeme energetické blokády, patogenní horkost, vlhkost či oslabení klíčových orgánových okruhů.",
+      "annotationLink": "Více o vstupní diagnostice TCM →",
+      "title": "Diagnostika TCM v Praze: Poznejte skutečnou příčinu svých obtíží",
+      "perex": "Západní medicína často rozděluje tělo na jednotlivé orgány a zaměřuje se na potlačení konkrétního příznaku. V Acupuncture by JuditH se na vaše zdraví díváme jako na ucelený příběh. Než navrhneme jakýkoliv terapeutický krok, musíme vaše tělo do hloubky pochopit. Vstupní diagnostika tradiční čínské medicíny (TCM) přímo u Judity Halvové představuje první a nejdůležitější krok na cestě k obnovení vnitřní rovnováhy a trvalého zdraví.",
+      "seo": {
+        "title": "Diagnostika TCM Praha | Acupuncture by JuditH",
+        "description": "Vstupní diagnostika tradiční čínské medicíny u Judity Halvové v Praze. Odhalte skutečnou příčinu zdravotních potíží pomocí pulzu, jazyka a celostního rozboru.",
+        "keywords": "diagnostika TCM Praha, tradiční čínská medicína Praha, vyšetření čínská medicína, Judita Halvová, léčba ekzému čínská medicína, bylinné odvary na míru, akupunktura Praha"
+      },
+      "sections": [
+        {
+          "type": "text",
+          "markdown": "Trápí vás atopický ekzém, padání vlasů (alopecie), bolesti zad a kloubů, migrény, ženské potíže nebo vleklá onemocnění, se kterými si váš lékař už neví rady?\n\n**Máme řešení, které neléčí pouze symptomy, ale odstraňuje skutečnou příčinu.**\n\nVstupní diagnostika v konceptu **by JuditH** představuje klíč k pochopení toho, proč vaše tělo vysílá varovné signály. Propojujeme autentické diagnostické postupy ověřené tisíciletími s bylinnou léčbou na míru a cílenou akupunkturou."
+        },
+        {
+          "type": "quote",
+          "heading": "Proč právě diagnostika u Judity Halvové?",
+          "text": "Během své dlouhodobé stáže v nemocnici čisté tradiční čínské medicíny v Číně u MUDr. Penga jsem si uvědomila zásadní věc: základem úspěchu vyléčení jakéhokoliv zdravotního problému je detailní vstupní diagnostika. Teprve když přesně určíme kořen nerovnováhy, můžeme sestavit cílenou recepturu bylinných odvarů na míru a zvolit správné akupunkturní body. Díky této přesnosti vidíme u klientů výrazné zlepšení stavu již po několika málo aplikacích.",
+          "author": "Judita Halvová",
+          "role": "zakladatelka konceptu by JuditH"
+        },
+        {
+          "type": "points",
+          "style": "headings",
+          "heading": "Jak diagnostika TCM funguje? Čtyři pilíře poznání těla",
+          "intro": "V tradiční čínské medicíně nevyužíváme mechanické přístroje, ale léty vytříbené diagnostické metody, které čtou jemné signály lidského těla dříve, než se nerovnováha promění v chronické onemocnění:",
+          "points": [
+            ["Diagnostika z pulzu (čtení vnitřního stavu orgánů)", "Pulzová diagnostika na radiálních tepnách zápěstí je vrcholnou disciplínou TCM. Judita Halvová si tuto dovednost prohlubovala během svých stáží přímo v Číně. Pulz odhaluje aktuální stav energie Qi, kvalitu krve, přítomnost patogenní horkosti, chladu, vlhkosti či skrytých zánětů v jednotlivých orgánových okruzích."],
+            ["Diagnostika z jazyka (zrcadlo vnitřního prostředí)", "Jazyk je mapou našeho těla. Hodnotíme nejen jeho barvu a tvar, ale také přítomnost rýh, otisků zubů a charakter povlaku. Jazyk poskytuje okamžitý a objektivní důkaz o stavu hydratace, přetížení jater, oslabení sleziny či hromadění toxinů."],
+            ["Podrobný anamnestický rozhovor (dotazování)", "Zajímá nás vše, co moderní diagnostika často přehlíží: kvalita vašeho spánku, termoregulace (zda trpíte na studené končetiny nebo vnitřní horkost), úroveň energie během dne, trávení, chuťové preference i emoční zátěž."],
+            ["Pozorování a poslech", "Tón hlasu, jas očí, barva a pružnost pleti či struktura vlasů – to vše jsou střípky skládačky, které dotvářejí celkový energetický obraz vašeho organismu."]
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "S jakými problémy vám dokážeme pomoci?",
+          "markdown": [
+            "Naše specializace se zaměřuje na stavy, kde běžná medicína často naráží na limity a opakovaně nasazuje kortikoidy či analgetika:",
+            {
+              "iconList": {
+                "items": [
+                  {
+                    "title": "Kožní onemocnění",
+                    "text": "Atopický ekzém, akné v dospělosti, lupénka, periorální dermatitida."
+                  },
+                  {
+                    "title": "Péče o vlasy",
+                    "text": "Difúzní padání vlasů, ložisková i androgenní alopecie."
+                  },
+                  {
+                    "title": "Bolesti těla a hlavy",
+                    "text": "Chronické bolesti zad a šíje, migrény, záněty šlach a kloubů."
+                  },
+                  {
+                    "title": "Ženské a hormonální potíže",
+                    "text": "Bolestivá a nepravidelná menstruace, projevy PMS, příprava na početí, klimakterium."
+                  },
+                  {
+                    "title": "Psychosomatika a imunita",
+                    "text": "Chronická únava, nespavost, oslabená imunita, trávicí disbalance."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Co přesně osobní diagnostika TCM obsahuje?",
+          "markdown": "Během konzultace získáte komplexní obraz o fungování svého organismu:\n\n1. **Diagnostika z pulzu:** Čtení stavu vnitřních orgánových okruhů, hladiny životní energie Qi a kvality krve.\n2. **Diagnostika z jazyka:** Vyhodnocení barvy, tvaru, rýh a povlaku, které odhalují přítomnost toxinů, vnitřní horkosti či vlhkosti v těle.\n3. **Podrobný rozbor životního stylu a symptomů:** Prověření stravovacích návyků, spánku, termoregulace těla a emoční zátěže.\n4. **Individuální léčebný plán:** Návrh přesné receptury bylinných odvarů **Herbs by JuditH** a doporučení frekvence tradiční či permanentní akupunktury **Acupuncture by JuditH**."
+        },
+        {
+          "type": "quote",
+          "heading": "Reálné výsledky a zkušenosti klientů",
+          "text": "Dlouholeté trápení s atopickým ekzémem vyřešila až akupunktura a bylinné odvary na míru. Bála jsem se strašlivě, ale hned při první návštěvě jsem pochopila, že tenoučké jehličky v rukou paní majitelky nejsou můj nepřítel. Naopak! Vpichy většinou téměř nepostřehnete a výsledky se dostavují rychlostí blesku – ať už jde o ekzém, kde v akutní fázi cítíte úlevu do pár dní, nebo o ztrátu hlasu, kdy už večer odzpíváte náročný muzikál. Ze srdce děkuji za péči a pravidelné chvíle relaxu.",
+          "author": "Denisa Nesvačilová",
+          "role": "herečka a zpěvačka"
+        }
+      ]
+    },
+    {
+      "slug": "tradicni-akupunktura",
+      "name": "Tradiční akupunktura",
+      "category": "tradicni-cinska-medicina",
+      "annotation": "Akupunktura patří k nejstarším, nejprověřenějším a nejhlubším léčebným systémům světa. V sekci Acupuncture by JuditH k ní přistupujeme s absolutním respektem k její autentické tradici, kterou Judita Halvová prohlubovala přímo u mistrů v Číně. Pomocí aplikace sterilních mikrojehliček do přesně definovaných akupunkturních bodů obnovujeme plynulý tok energie Qi, odstraňujeme vnitřní blokády meridiánů a probouzíme v organismu jeho přirozené samoozdravné procesy.",
+      "annotationLink": "Více o akupunktuře a tradiční akupunktuře →",
+      "title": "Tradiční akupunktura v Praze: Obnova toku životní energie a úleva od bolesti",
+      "perex": "Akupunktura je jedním z nejstarších a nejprověřenějších léčebných systémů světa. V by JuditH ji vnímáme jako jemné, avšak mimořádně přesné umění komunikace s lidským tělem. Pomocí aplikace sterilních mikrojehliček do specifických akupunkturních bodů obnovujeme plynulý tok energie Qi v meridiánech, uvolňujeme hluboké blokády a navracíme tělu schopnost samoléčby.",
+      "seo": {
+        "title": "Tradiční akupunktura Praha | Acupuncture by JuditH",
+        "description": "Špičková tradiční akupunktura v Praze pod vedením Judity Halvové. Cílené uvolnění bolesti, regulace hormonů, zmírnění stresu a podpora regenerace těla.",
+        "keywords": "akupunktura Praha, tradiční akupunktura, léčba akupunkturou Praha, uvolnění bolesti akupunktura, akupunktura pro ženy, Acupuncture by JuditH"
+      },
+      "ctaSuggestion": "Objednat se na tradiční akupunkturu",
+      "sections": [
+        {
+          "type": "text",
+          "heading": "Jak akupunktura působí na lidský organismus?",
+          "markdown": "Podle tradiční čínské medicíny vzniká každá bolest či nemoc tam, kde došlo k zástavě nebo oslabení toku energie a krve. Z pohledu moderní neurofyziologie stimulace akupunkturních bodů prokazatelně ovlivňuje centrální nervový systém:\n\n- Vyplavuje endorfiny.\n- Zlepšuje lokální mikrocirkulaci a prokrvení tkání.\n- Reguluje autonomní nervový systém (přepíná tělo ze stresového režimu do stavu regenerace a klidu).\n- Moduluje imunitní odpověď a tlumí zánětlivé procesy."
+        },
+        {
+          "type": "points",
+          "style": "headings",
+          "heading": "Hlavní oblasti, kde akupunktura přináší zásadní úlevu",
+          "points": [
+            ["Bolesti pohybového aparátu a migrény", "Chronické i akutní bolesti zad, krční páteře, syndrom karpálního tunelu, bolesti velkých kloubů a tenzní bolesti hlavy."],
+            ["Dermatologie (atopický ekzém, alopecie, akné)", "Odvedení horkosti a tonizace organismu za účelem zklidnění kůže, odstranění zánětlivých projevů na kůži."],
+            ["Ženské zdraví a hormonální rovnováha", "Harmonizace menstruačního cyklu, odstranění bolestivé menstruace, podpora při endometrióze, příprava těla na početí a zmírnění menopauzálních projevů."],
+            ["Psychosomatika, stres a nespavost", "Zklidnění mysli (Shen), zmírnění úzkostí, odstranění vnitřního neklidu a obnova hlubokého, regeneračního spánku."],
+            ["Podpora trávení a metabolismu", "Léčba refluxu, žaludečních neuróz, syndromu dráždivého tračníku a funkčních trávicích potíží."]
+          ]
+        },
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Průběh ošetření",
+          "points": [
+            ["Jemnost a bezpečí", "Používáme výhradně jednorázové, ultra tenké sterilní jehličky z prvotřídní chirurgické oceli. Vpich je díky speciální technice téměř nepostřehnutelný."],
+            ["Čas pro hlubokou regeneraci", "Po zavedení jehliček odpočíváte v klidném prostředí naší kliniky po dobu 20 až 40 minut. Většina klientů během ošetření zažívá stav hluboké relaxace či usíná."],
+            ["Individuální přístup", "Body volíme vždy na základě aktuálního stavu a vstupního pulzového vyšetření."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "permanentni-akupunktura",
+      "name": "Permanentní akupunktura",
+      "category": "tradicni-cinska-medicina",
+      "annotation": "Vedle klasické akupunktury nabízíme naši specializaci – permanentní akupunkturu. Žijeme v dynamické době, kdy je čas tou nejvzácnější hodnotou. Běžná akupunktura vyžaduje pravidelné a časté návštěvy. Judita Halvová proto v rámci konceptu Acupuncture by JuditH přináší inovativní řešení pro 21. století: permanentní akupunkturu. Tato metoda kombinuje hloubku tradičního učení s maximálním komfortem pro klienta – poskytuje tělu trvalý léčebný impuls 24 hodin denně po dobu několika týdnů, aniž byste museli trávit hodiny na opakovaných terapiích. Ta působí v těle nepřetržitě až po dobu 60 dní a vyžaduje návštěvu pouze jednou za 1–2 měsíce, což představuje maximálně efektivní péči pro časově vytížené klienty.",
+      "annotationLink": "Více o akupunktuře a permanentní akupunktuře →",
+      "title": "Permanentní akupunktura v Praze: Revoluční metoda v TCM",
+      "perex": "Žijeme v dynamické době a pro moderního člověka je čas tím nejcennějším. Klasická akupunktura vyžaduje pravidelné a časté návštěvy kliniky. Judita Halvová proto přináší metodu, která spojuje hloubku tradičního učení s maximální efektivitou 21. století: permanentní akupunkturu. Tato metoda poskytuje tělu nepřetržitou terapeutickou péči 24 hodin denně po dobu několika týdnů.",
+      "seo": {
+        "title": "Permanentní akupunktura Praha | Acupuncture by JuditH",
+        "description": "Inovativní permanentní akupunktura v Praze. Nepřetržitá stimulace bodů po 60 dní. Aplikace pouze 1× za 1–2 měsíce. Objednejte se.",
+        "keywords": "permanentní akupunktura Praha, TCM, permanentní akupunktura na hubnutí, léčba alopecie, Judita Halvová"
+      },
+      "ctaSuggestion": "Rezervovat termín diagnostiky",
+      "sections": [
+        {
+          "type": "text",
+          "heading": "Jak metoda permanentní akupunktury funguje?",
+          "markdown": "Během krátkého ambulantního ošetření zavádíme pomocí jemné duté mikrojehličky do vybraných akupunkturních bodů miniaturní sterilní vlákno z medicínského materiálu.\n\nZatímco klasická jehlička stimuluje bod pouze po dobu aplikace, **vlákno zůstává v podkoží a stimuluje daný bod nepřetržitě až po dobu 60 dnů**, dokud se přirozeně a beze zbytku nevstřebá. Tím je zajištěn permanentní tok energie a dlouhodobý léčebný impuls."
+        },
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Klíčové výhody pro váš život a zdraví",
+          "points": [
+            ["Návštěva pouze 1× za 1 až 2 měsíce", "Ideální řešení pro vytížené a mimopražské či zahraniční klienty."],
+            ["Nepřetržitý léčebný účinek", "Tělo dostává stálý impuls k samoozdravným procesům bez výkyvů a přerušení kontinuity péče."],
+            ["Maximální bezpečnost", "Používáme certifikovaný materiál, který tělo bezpečně metabolizuje bez alergických reakcí či jizev."],
+            ["Rychlá a šetrná aplikace", "Zákrok trvá pouze několik minut a nevyžaduje žádnou rekonvalescenci – ihned se můžete vrátit ke svým povinnostem."]
+          ]
+        },
+        {
+          "type": "points",
+          "style": "headings",
+          "heading": "Hlavní terapeutické indikace",
+          "points": [
+            ["Zastavení padání vlasů a léčba alopecie", "Trvalá mikrostimulace reflexních bodů podporuje prokrvení pokožky hlavy, vyživuje vlasové folikuly a stimuluje růst nových, silnějších vlasů."],
+            ["Léčba atopického ekzému, lupénky a akné", "Dlouhodobě odvádí vnitřní zánětlivou horkost z krve, harmonizuje imunitní reakci pokožky a předchází návratu akutních projevů."],
+            ["Efektivní a zdravé hubnutí", "Nepřetržitá stimulace bodů na uchu a těle reguluje centrum sytosti, tlumí chuť na sladké, eliminuje emoční přejídání a zrychluje metabolismus tekutin a tuků."],
+            ["Doprovodná onkologická péče a vyčerpání", "Pomáhá udržet vitalitu a stabilitu organismu v obdobích vysokého tělesného a psychického vypětí."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bylinna-fytoterapie",
+      "name": "Bylinná fytoterapie na míru",
+      "category": "tradicni-cinska-medicina",
+      "annotation": "Byliny jsou pilířem vnitřní očisty a regenerace. Judita Halvová staví na originálních recepturách získaných během dlouhodobé praxe u MUDr. Penga přímo v Číně. Pro každého klienta předepisujeme individuální bylinné odvary a směsi z přísně testovaných, certifikovaných surovin, které vyživují krev, čistí tkáně a doplňují životní energii.",
+      "annotationLink": "Více o fytoterapii na míru →",
+      "title": "Fytoterapie by JuditH: Autentická síla bylinných receptur na míru",
+      "perex": "V tradiční čínské medicíně je bylinná fytoterapie považována za nejhlubší pilíř vnitřní přeměny. Zatímco akupunktura energii v těle směruje a uvolňuje její blokády, byliny mají moc dodat tělu to, co mu chybí – vyživit krev, doplnit esenci a očistit tkáně. Bylinné odvary na míru staví Judita Halvová na původních formulích, které studovala během dlouhodobých odborných stáží přímo u MUDr. Penga v Číně. Jsou individuálně předepisovány každému klientovi na míru, na základě diagnostiky dle TCM.",
+      "seo": {
+        "title": "Bylinná fytoterapie | Herbs by JuditH Praha",
+        "description": "Autentická bylinná fytoterapie a směsi na míru Chinese Herbs Formula by JuditH v Praze. Čisté certifikované byliny TCM pro hloubkovou léčbu a regeneraci.",
+        "keywords": "čínská fytoterapie Praha, Chinese Herbs Formula by JuditH, bylinné odvary TCM, byliny na míru Praha, Judita Halvová byliny, léčivé houby TCM"
+      },
+      "ctaSuggestion": "Objednat konzultaci k bylinám",
+      "sections": [
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "V čem je fytoterapie by JuditH výjimečná?",
+          "points": [
+            ["Receptury připravené výhradně pro vás", "Každá bylinná směs je namíchána na základě vaší individuální pulzové a jazykové diagnostiky."],
+            ["Přísná certifikace a čistota surovin", "Používáme byliny nejvyšší terapeutické jakosti, které procházejí přísnými laboratorními testy v akreditovaných laboratořích v EU. Jsou garantovaně bez těžkých kovů, pesticidů, mikrobiální kontaminace a plísní."],
+            ["Synergie tradice a vědy", "Tradiční čínské postupy zpracování kombinujeme s moderními standardy bezpečnosti a čistoty."],
+            ["Dynamická úprava receptur", "Jak se vaše tělo pod vlivem léčby uzdravuje a proměňuje, složení směsí na pravidelných kontrolách upravujeme tak, aby odpovídalo vašim aktuálním potřebám."]
+          ]
+        },
+        {
+          "type": "points",
+          "style": "headings",
+          "heading": "S čím individuální bylinné směsi pomáhají nejvíce?",
+          "points": [
+            ["Chronické dermatologické potíže", "Odstraňují vnitřní toxiny a „patogenní horkost“, čistí zažívací trakt a přinášejí dlouhodobou úlevu od těžkých ekzémů, akné v dospělosti, periorální dermatitidy i lupénky."],
+            ["Vnitřní výživa pro růst vlasů", "Dle TCM jsou vlasy odrazem vitality ledvin a dostatku krve. Bylinné směsi vyživují vlasové kořínky zevnitř tam, kde klasické doplňky stravy a produkty na péči o vlasy nestačí."],
+            ["Hormonální a gynekologická rovnováha", "Podpora pravidelného cyklu, tlumení projevů PMS, posílení endometria a podpora vitality pro přirozené početí."],
+            ["Podpůrná péče pro onkologické pacienty a rekonvalescence", "Pomáháme mírnit vyčerpání organismu způsobené náročnou konvenční léčbou, harmonizujeme žaludek a posilujeme imunitní systém."]
+          ]
+        },
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Naše formy bylinných přípravků",
+          "points": [
+            ["Tradiční odvary na míru", "Koncentrované odvary z bylin a kořenů s nejrychlejším nástupem účinku."],
+            ["Chinese Herbs Formula by JuditH", "Naše prémiová řada cílených bylinných receptur a vyvíjených doplňků stravy (včetně nově vyvinutého speciálního bylinného proteinu pro regeneraci a posílení imunity)."]
+          ]
+        },
+        {
+          "type": "points",
+          "style": "steps",
+          "heading": "Jak probíhá sestavení vaší bylinné směsi?",
+          "points": [
+            ["Osobní konzultace s Juditou Halvovou", "Vyšetření pulzu a jazyka."],
+            ["Návrh receptury", "Sestavení přesného poměru bylin pro vyrovnání vaší specifické disbalance."],
+            ["Příprava směsi", "Certifikované namíchání z prověřených surovin a doručení přímo k vám nebo k vyzvednutí na klinice."],
+            ["Kontrola", "Po dobrání předepsané kombinace bylin (obvykle 3 až 4 týdny) vyhodnotíme posun a směs přizpůsobíme další fázi léčby."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chinese-herbs-formula",
+      "name": "Chinese Herbs Formula",
+      "category": "tradicni-cinska-medicina",
+      "annotation": "Kolekce bylinných tablet z čistých, přírodních a laboratorně testovaných ingrediencí, navržených tak, aby harmonizovaly tělo i mysl v každodenním životě.",
+      "title": "Chinese Herbs Formula by JuditH: Autentická síla čínských bylin pro každý den",
+      "perex": "Proč vznikla Herbs by JuditH? Odpověď je jednoduchá. S narůstajícím počtem dotazů od lidí z celé republiky vznikla myšlenka dopřát autentickou sílu čínských bylin i těm, kteří nemohou pravidelně docházet osobně na naši pražskou kliniku. Tak se zrodila řada Chinese Herbs Formula by JuditH.",
+      "seo": {
+        "title": "Chinese Herbs Formula by JuditH | Bylinné tablety z čínských bylin",
+        "description": "Bylinné tablety Chinese Herbs Formula by JuditH podle receptur tradiční čínské medicíny. Čisté, laboratorně testované byliny pro každodenní rovnováhu těla i mysli."
+      },
+      "sections": [
+        {
+          "type": "text",
+          "heading": "Zrození řady Chinese Herbs Formula by JuditH",
+          "markdown": "Jde o kolekci bylinných tablet vyrobených z čistých, přírodních a laboratorně testovaných ingrediencí, navržených tak, aby harmonizovaly tělo i mysl v každodenním životě. Ve spolupráci s předními českými výrobci jsme vytvořili receptury plné čínských bylin v té nejvyšší možné kvalitě a koncentraci.\n\nProtože věříme, že zdraví je komplexní, zaměřili jsme se na podporu nejčastějších obtíží moderního člověka. Vznikla tak jedinečná **zlatá řada (Gold Edition)** s produkty *Antistress, Energy, Allergy, Skin, Slim, Hair, Digestive* a *Immunity*, doplněná o **akutní řadu** (*Tussi Acute, Viro Acute, Runny Nose Acute* a *Uro Acute*). Další specializované receptury (včetně vyvíjeného bylinného proteinu pro podporu imunity a regenerace) jsou v přípravě a portfolio budeme i nadále rozšiřovat."
+        },
+        {
+          "type": "productRail",
+          "heading": "Zlatá řada (Gold Edition)",
+          "category": "gold-edition",
+          "limit": 8,
+          "linkLabel": "Celá zlatá řada"
+        },
+        {
+          "type": "productRail",
+          "heading": "Akutní řada",
+          "category": "acute",
+          "limit": 8,
+          "linkLabel": "Celá akutní řada"
+        },
+        {
+          "type": "text",
+          "heading": "Studium pod vedením mistrů v Číně",
+          "markdown": "Receptury pro přípravu bylinných směsí vycházejí z původních předpisů starých čínských mistrů. Judita si jejich autentickou přípravu i přesnou diagnostiku osvojila přímo v Číně pod vedením jednoho z celosvětově nejuznávanějších fytoterapeutů, **Dr. Penga**. S ním dodnes pokračuje v pravidelném týdenním online studiu a společně konzultují kazuistiky těch nejsložitějších klinických případů."
+        }
+      ]
+    },
+    {
+      "slug": "injekcni-aplikace",
+      "name": "Injekční aplikace",
+      "category": "zapadni-medicina",
+      "annotation": "Zaměřujeme se na bioremodelaci a obnovu kolagenu bez chirurgického zásahu. Využíváme prémiové kolagenové stimulátory Radiesse® či RRS® Long Lasting, hloubkový skinbooster s glycerolem Belotero® Revive i cílenou mezoterapii pro oční okolí (RRS® HA Eyes) a zastavení padání vlasů (XL Hair®).",
+      "annotationLink": "Prohlédnout injekční ošetření →",
+      "title": "Injekční aplikace a bioremodelace pleti v Praze: Přirozené omlazení bez ztráty mimiky",
+      "perex": "Moderní estetická dermatologie v pojetí Clinic by JuditH nestojí na umělém přidávání objemu ani na znehybnění rysů. Věříme v buněčnou biostimulaci, hloubkovou hydrataci a respekt k přirozené anatomii tváře.\n\nVeškeré injekční zákroky u nás provádějí zkušení lékaři nebo certifikovaný zdravotnický personál. Používáme výhradně originální, biokompatibilní preparáty nejvyšší švýcarské a německé kvality, které tělo stimulují k vlastní tvorbě kolagenu a elastinu.",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
+      "sections": [
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Proč podstoupit injekční ošetření v Clinic by JuditH?",
+          "points": [
+            ["Lékařský dohled a bezpečnost", "Zákroky provádějí výhradně certifikovaní lékaři a zdravotnický personál s dokonalou znalostí anatomie a citem pro detail."],
+            ["Přirozený výsledek bez nadsázky", "Naším cílem je, abyste vypadali odpočatě, svěže a mladistvě – nikoliv aby se vám změnil výraz či rysy tváře."],
+            ["Synergie se zdravím", "Injekční procedury můžeme v rámci celostního konceptu by JuditH doplnit o vnitřní bylinnou fytoterapii Herbs by JuditH, která podpoří hojení a tvorbu kolagenu zevnitř."]
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Objednejte se na konzultaci",
+          "markdown": "Nevíte, který preparát je pro vaši pleť nejvhodnější? Při osobní konzultaci lékař zhodnotí stav vaší pokožky a sestaví individuální plán na míru."
+        }
+      ]
+    },
+    {
+      "slug": "mezoterapie-regenerace-pleti",
+      "name": "Biostimulace a mezoterapie",
+      "parent": "injekcni-aplikace",
+      "annotation": "Kolagenové stimulátory Radiesse® a RRS® HA Long Lasting, hloubkový skinbooster Belotero® Revive, mezoterapie očního okolí RRS® HA Eyes, vlasová mezoterapie XL Hair® a léčba podkožního akné.",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
+      "sections": [
+        {
+          "type": "preparation",
+          "name": "Radiesse® – Kolagenový stimulátor a tekutý lifting kontur",
+          "points": [
+            ["Princip", "Inovativní dermální stimulátor na bázi hydroxyapatitu vápenatého."],
+            ["Účinek", "Nejde o pouhou výplň. Radiesse funguje jako kolagenové lešení, které v hlubokých vrstvách podkoží spouští tvorbu nového kolagenu typu I a elastinu."],
+            ["Ideální pro", "Zpevnění povadlé linie spodní čelisti (jawline), obnovu kontur lícních kostí, vyhlazení hlubokých nosoretních vrásek, zpevnění ochablého krku, dekoltu a omlazení hřbetů rukou."],
+            ["Výsledek", "Přirozený zpevňující efekt přetrvává **12 až 18 měsíců**."]
+          ]
+        },
+        {
+          "type": "preparation",
+          "name": "RRS® HA Long Lasting – Hybridní biostimulační lifting",
+          "points": [
+            ["Princip", "Synergické spojení vysokomolekulární zesíťované kyseliny hyaluronové s komplexem 15 aminokyselin a biomimetických peptidů."],
+            ["Účinek", "Aplikuje se **speciální technikou** do přesně daných zón na každé straně obličeje. Poskytuje okamžitý jemný lifting, zpevňuje ochablou tkáň a dodává pleti okamžitou pružnost."],
+            ["Ideální pro", "Unavenou, povadlou pleť se ztrátou elasticity, která potřebuje okamžitý restart a remodelaci bez dlouhé rekonvalescence."]
+          ]
+        },
+        {
+          "type": "preparation",
+          "name": "Belotero® Revive („Summer Glow“) – Hloubkový skinbooster s glycerolem",
+          "points": [
+            ["Princip", "Špičkový švýcarský skinbooster propojující zasíťovanou kyselinu hyaluronovou patentované technologie CPM® s **čistým glycerolem**."],
+            ["Účinek", "Glycerol působí jako mimořádně silný magnet na vláhu. Pleť získává neuvěřitelnou šťavnatost, sjednocenou texturu a ikonický „glow“ efekt (přirozený zářivý jas) bez přidání nežádoucího objemu."],
+            ["Ideální pro", "Dehydrovanou pleť, pokožku namáhanou sluncem, sjednocení jemných linek a redukci začervenání na obličeji. Efekt přetrvává až 9 měsíců."]
+          ]
+        },
+        {
+          "type": "preparation",
+          "name": "RRS® HA Eyes – Rozjasnění očního okolí a redukce únavy",
+          "points": [
+            ["Princip", "Speciální mezoterapeutický koktejl navržený exkluzivně pro tenkou, jemnou a citlivou kůži v oblasti očí. Obsahuje nezasíťovanou kyselinu hyaluronovou, flavonoidy, vitamíny a peptidy podporující mikrocirkulaci."],
+            ["Účinek", "Zlepšuje lymfatický odtok, zpevňuje kůži a prosvětluje oční okolí."],
+            ["Ideální pro", "Tmavé kruhy pod očima, ranní otoky a jemné mimické vrásky kolem očí."]
+          ]
+        },
+        {
+          "type": "preparation",
+          "name": "XL Hair® – Intenzivní vlasová mezoterapie proti padání vlasů",
+          "points": [
+            ["Princip", "Medicinální biorevitalizační roztok kombinující kyselinu hyaluronovou s 28 aktivními složkami (růstové faktory, aminokyseliny, antioxidanty a vitamíny skupiny B)."],
+            ["Účinek", "Aplikuje se přímo k vlasovým kořínkům. Zlepšuje prokrvení pokožky hlavy, prodlužuje růstovou fázi vlasu a probouzí spící folikuly."],
+            ["Ideální pro", "Zastavení difúzního a hormonálního padání vlasů, podporu léčby alopecie u mužů i žen a zahuštění řídnoucích vlasů."]
+          ]
+        },
+        {
+          "type": "preparation",
+          "name": "Mezoterapeutická léčba podkožního akné a zánětů",
+          "tagline": "Cílené řešení pro hluboká zánětlivá ložiska, cystické akné a regeneraci jizev.",
+          "points": [
+            ["Problém", "Podkožní, cystické a chronicky se vracející akné vzniká v hlubokých vrstvách dermis, kam běžné krémy ani povrchové čištění nedosáhnou. Často zanechává bolestivá ztvrdlá ložiska a následně atrofické jizvičky či nerovnoměrnou texturu pokožky."],
+            ["Mechanismus účinku Tensor Lift", "**Tensor Lift** je vysoce koncentrovaný medicinální mezoterapeutický roztok s výrazným protizánětlivým, stahujícím a tkáňově rekonstrukčním efektem. Obsahuje kombinaci **DMAE (dimetylaminoetanolu)**, křemíku (silanolů) a biomimetických regeneračních látek:\n\n- **Okamžité zklidnění zánětlivých procesů:** Látky působí přímo v centru podkožního zánětu, kde zastavují množení bakterií a redukují otok.\n- **Zpevnění a stažení tkáně (liftingový efekt):** DMAE posiluje buněčné membrány, tonizuje podkoží a stahuje rozšířené póry i uvolněné kontury narušené vleklým zánětem.\n- **Prevence a vyhlazení jizev:** Organický křemík stimuluje fibroblasty k tvorbě nových pevných kolagenových vláken, čímž brání propadání tkáně a vzniku trvalých jizviček po zhojeném ložisku."],
+            ["Hlavní přínosy ošetření", "- Cílené zastavení hlubokých zánětů bez nutnosti celkového nasazení antibiotik.\n- Urychlení vstřebávání podkožních zatvrdlin a zarudlých stop.\n- Zpevnění ochablé pokožky a vyrovnání kožního reliéfu."],
+            ["Synergie v konceptu by JuditH", "Lokální injekční ošetření přípravkem Tensor Lift v **Clinic by JuditH** doporučujeme kombinovat s vnitřní očistnou fytoterapií **Herbs by JuditH**, případně spojit s aplikací permanentní akupunktury. Bylinné odvary na míru odvádějí z těla patogenní vnitřní horkost a toxiny z krve, čímž zabraňují vzniku nových ložisek, zatímco Tensor Lift okamžitě léčí a regeneruje kůži zvenčí."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aplikace-botulotoxinu",
+      "name": "Baby botox",
+      "parent": "injekcni-aplikace",
+      "title": "Baby botox a jemná relaxace mimiky",
+      "annotation": "Na rozdíl od starších metod nezpůsobuje výraz tváře bez mimiky. Pouze jemně zklidňuje hyperaktivní svalová vlákna, díky čemuž se pokožka přirozeně vyhladí a nevznikají trvalé zlomy.",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
+      "sections": [
+        {
+          "type": "preparation",
+          "name": "Baby botox",
+          "points": [
+            ["Princip", "Aplikace certifikované látky uvolňující mimické svaly ve velmi nízkých, cílených mikrodávkách (tzv. **Baby botox**)."],
+            ["Účinek", "Na rozdíl od starších metod nezpůsobuje výraz tváře bez mimiky. Pouze jemně zklidňuje hyperaktivní svalová vlákna, díky čemuž se pokožka přirozeně vyhladí a nevznikají trvalé zlomy."],
+            ["Ideální pro", "Vyhlazení mračivky mezi obočím, horizontálních vrásek na čele a jemných vějířků kolem očí při zachování přirozené hybnosti svalů."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "modelace-rtu",
+      "name": "Modelace rtů",
+      "parent": "injekcni-aplikace",
+      "title": "Modelace a hydratace rtů Neauvia®",
+      "annotation": "Rty získají jemnou plnost, precizní kontury a hloubkovou hydrataci. Zákrok nezpůsobuje nepřirozený „kachní“ efekt – dbáme na harmonii horního a dolního rtu i anatomii vašeho obličeje.",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
+      "sections": [
+        {
+          "type": "preparation",
+          "name": "Neauvia®",
+          "points": [
+            ["Princip", "Prémiová organická kyselina hyaluronová síťovaná bezpečným polymerem."],
+            ["Účinek", "Rty získají jemnou plnost, precizní kontury a hloubkovou hydrataci. Zákrok nezpůsobuje nepřirozený „kachní“ efekt – dbáme na harmonii horního a dolního rtu i anatomii vašeho obličeje."],
+            ["Ideální pro", "Zvýraznění kontur rtů, jemné zvětšení objemu, korekci asymetrie a vyhlazení drobných periorálních vrásek."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pristrojove-osetreni",
+      "name": "Přístrojová ošetření",
+      "category": "zapadni-medicina",
+      "annotation": "Věříme zlatým standardům v oboru světové dermatologie. Provádíme originální medicinální mikrojehličkování Dermapen™ 4 pro vyhlazení jizev po akné. Pro zpevnění pleti používáme neinvazivní ultrazvukový lifting Ultherapy® Prime, který je zárukou obnovy kontur obličeje bez operace, a výborné zkušenosti máme s plazmovou mikrochirurgií Plexr® pro bezskalpelové odstranění kožních lézí.",
+      "annotationLink": "Prohlédnout přístrojová ošetření →",
+      "title": "Špičková přístrojová ošetření v Praze: Technologie pro přirozené mládí",
+      "perex": "V Clinic by JuditH sázíme na technologie, které nenahrazují přirozenou strukturu tkáně, ale stimulují kůži k samoozdravné a omlazující aktivitě. Investujeme výhradně do celosvětově certifikovaných originálních přístrojů (zlatých standardů lékařské dermatologie), u kterých je bezpečnost i klinická účinnost podložena desítkami mezinárodních studií.\n\nNaší absolutní vlajkovou lodí je nejmodernější ultrazvukový lifting Ultherapy® Prime, doplněný o precizní mikrojehličkování Dermapen™ 4 a plazmovou mikrochirurgii Plexr®.",
+      "ctaSuggestion": "Objednat se na konzultaci k přístrojovému ošetření",
+      "sections": [
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Proč zvolit přístrojovou péči v Clinic by JuditH?",
+          "points": [
+            ["Pouze certifikované originály", "Nikdy nepoužíváme levné kopie či neověřené náhražky – pracujeme výhradně se špičkovými technologiemi s certifikací CE a FDA."],
+            ["Vedení zkušeným zdravotnickým týmem", "Nastavení parametrů Ultherapy®, Dermapenu i Plexru vždy přizpůsobujeme tloušťce a stavu vaší pokožky."],
+            ["Okamžitý návrat do života", "Naše přístrojové metody poskytují maximální liftingový a regenerační efekt s nulovou nebo minimální dobou hojení."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ultherapy-prime",
+      "name": "Ultherapy® Prime",
+      "parent": "pristrojove-osetreni",
+      "title": "Ultherapy® Prime v Praze: Budoucnost liftingu bez skalpelu a rekonvalescence",
+      "perex": "Zastavte čas s nejpřesnější a nejbezpečnější technologií současné lékařské estetiky. Ultherapy® Prime představuje jediné neinvazivní ošetření s prestižní certifikací americké FDA, které díky mikro-fokusovanému ultrazvuku zpevňuje a pozvedá povadlou pleť ve stejné hloubce, jaké dříve dosahoval pouze chirurgický facelift.",
+      "annotation": "Zlatý standard světové estetické medicíny v nové, ještě výkonnější a přesnější generaci.",
+      "ctaSuggestion": "Objednat nezávaznou konzultaci k Ultherapy® Prime",
+      "sections": [
+        {
+          "type": "text",
+          "markdown": [
+            "**Jedno jediné ošetření. Žádné řezy, žádné jizvy, žádná narkóza a okamžitý návrat do běžného života.**",
+            {
+              "iconList": {
+                "heading": "Klíčové benefity na první pohled",
+                "items": [
+                  {
+                    "title": "Působí přímo v hloubce 4,5 mm (vrstva SMAS)",
+                    "text": "Hluboko pod kůží."
+                  },
+                  {
+                    "title": "Ultrazvuková kontrola v reálném čase DeepSEE™",
+                    "text": "Pro maximální bezpečnost."
+                  },
+                  {
+                    "title": "Výsledky přetrvávají 1,5 až 2 roky",
+                    "text": "Nastupují postupně a zrají 2–3 měsíce."
+                  },
+                  {
+                    "title": "Přirozený výsledek",
+                    "text": "Díky stimulaci vlastního kolagenu bez změny mimiky."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Proč je Ultherapy® Prime zlatým standardem světového liftingu?",
+          "markdown": [
+            "Zatímco běžné metody působí pouze na povrchu pokožky, nová generace **Ultherapy® Prime** posouvá hranice ještě dál – je rychlejší, komfortnější a mimořádně přesná.",
+            {
+              "iconList": {
+                "items": [
+                  {
+                    "title": "Chirurgická hloubka bez skalpelu (vrstva SMAS)",
+                    "text": "Jako jediná neinvazivní technologie na světě proniká do hloubky až 4,5 mm. Právě zde se nachází vazivově-svalová vrstva SMAS, kterou plastičtí chirurgové napínají při klasické operaci obličeje. Ultherapy tuto vrstvu tepelnými mikropulzemi smršťuje a zpevňuje bez porušení povrchu kůže."
+                  },
+                  {
+                    "title": "Bezpečnost pod ultrazvukovou kontrolou (DeepSEE™)",
+                    "text": "Certifikovaná zdravotní sestra díky patentovanému zobrazení vidí na monitoru jednotlivé vrstvy vaší tkáně v reálném čase. Každý impulz energie směřuje s absolutní přesností do kolagenových struktur a zcela se vyhýbá kostem, cévám či nervům."
+                  },
+                  {
+                    "title": "Nastartování vlastní tvorby kolagenu a elastinu",
+                    "text": "Nejde o umělou výplň ani dočasné znehybnění svalů. Termální koagulační body vyvolají masivní neokolagenezi – vaše tělo začne tvořit nová, pevná kolagenová vlákna. Tvář si zachovává 100% přirozenou mimiku."
+                  },
+                  {
+                    "title": "Rychlejší a příjemnější ošetření (Prime generace)",
+                    "text": "Nová verze Prime zkracuje čas zákroku o 20 % a díky optimalizovanému přenosu vln je pocitově podstatně komfortnější než předchozí generace."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "comparisonTable",
+          "heading": "Srovnání: Originální Ultherapy® Prime vs. běžné kopie",
+          "intro": "Trh je zaplaven levnými přístroji označovanými obecně jako „HIFU“. Zde je důvod, proč v Clinic by JuditH pracujeme výhradně s certifikovaným originálem:",
+          "columns": ["Parametr", "Originální Ultherapy® Prime", "Běžné neznačkové přístroje (HIFU)"],
+          "rows": [
+            ["Certifikace bezpečnosti", "Přísná americká certifikace FDA a CE Class III", "Často bez klinického ověření a certifikací"],
+            ["Vizualizace tkáně (DeepSEE™)", "ANO – lékař vidí vrstvy kůže v reálném čase", "NE – aplikace probíhá „naslepo“"],
+            ["Riziko poškození nervů / popálení", "Minimální díky přímé kontrole hloubky", "Vysoké riziko popálení kůže či zasažení kosti"],
+            ["Počet potřebných návštěv", "Pouze 1 ošetření s dlouhodobým efektem", "Nutnost 3–5 opakování s nejistým výsledkem"],
+            ["Klinické studie", "Více než 50 nezávislých lékařských studií", "Minimum nebo žádné doložené studie"]
+          ],
+          "highlightColumn": 2
+        },
+        {
+          "type": "text",
+          "heading": "Jaké partie dokáže Ultherapy® Prime ošetřit?",
+          "markdown": [
+            {
+              "iconList": {
+                "items": [
+                  {
+                    "title": "Lower Face",
+                    "subtitle": "Zpevnění spodních kontur",
+                    "text": "Pozvednutí povadlých tváří, zpevnění linie spodní čelisti (jawline) a vyrýsování ostrých rysů obličeje."
+                  },
+                  {
+                    "title": "Chin & Double Chin",
+                    "subtitle": "Podbradek a linie brady",
+                    "text": "Odstranění nevzhledného podbradku a redukce povolené tkáně pod bradou."
+                  },
+                  {
+                    "title": "Brow Lift",
+                    "subtitle": "Pozvednutí obočí a otevření očí",
+                    "text": "Neinvazivní zvednutí linie obočí, vyhlazení jemných vrásek očního okolí a odstranění unaveného výrazu."
+                  },
+                  {
+                    "title": "Neck Lift",
+                    "subtitle": "Vyhlazení krku",
+                    "text": "Zpevnění povolené kůže na krku a redukce vodorovných vrásek."
+                  },
+                  {
+                    "title": "Decollete",
+                    "subtitle": "Revitalizace dekoltu",
+                    "text": "Vyhlazení hlubších vrásčitých vějířků v oblasti hrudníku způsobených spánkem na boku a sluncem."
+                  },
+                  {
+                    "title": "Full Face",
+                    "subtitle": "Kompletní neinvazivní facelift",
+                    "text": "Celkové zpevnění všech partií obličeje a podbradku pro maximální omlazující efekt v rámci jedné návštěvy."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "heading": "Reálná zkušenost a světová reference",
+          "text": "Vždycky jsem pevně věřila v sílu energie, a proto jsem nadšená ze své zkušenosti s Ultherapy® Prime. Je to pokročilá péče, která využívá mikrofokusovaný ultrazvuk a zobrazení tkáně v reálném čase. Dává mi přirozeně vypadající lifting, který vydrží rok i déle. Ultherapy® Prime působí přesně ve správných vrstvách pokožky, aktivuje regenerační potenciál a zvyšuje mou vlastní tvorbu kolagenu. Nejlepší na tom je, že jde o jediné sezení a není potřeba žádná rekonvalescence.",
+          "author": "Salma Hayek",
+          "role": "globální ambasadorka Ultherapy® Prime"
+        },
+        {
+          "type": "text",
+          "heading": "Jak probíhá ošetření v Clinic by JuditH?",
+          "markdown": "1. **Osobní konzultace:** Zhodnotíme elasticitu vaší pleti, určíme vhodné zóny a naplánujeme přesný počet ultrazvukových linií.\n2. **Přesné zacílení s DeepSEE™:** Na pokožku naneseme ultrazvukový gel a pomocí sondy promítneme strukturu tkáně na obrazovku.\n3. **Aplikace mikropulzů:** Hlavice vysílá cílené tepelné impulzy do hloubky 1,5 mm, 3,0 mm a 4,5 mm. Ošetření trvá 30 až 90 minut dle rozsahu partie.\n4. **Ihned zpět do života:** Kůže může být bezprostředně po zákroku lehce narůžovělá, což během 1–2 hodin zcela odezní. Můžete se okamžitě nalíčit a pokračovat v denním programu."
+        },
+        {
+          "type": "text",
+          "heading": "Jaký je rozdíl mezi protokolem Prime a Prime Plus?",
+          "markdown": "Při vstupním vyšetření posoudíme rozsah povadlosti tkáně a doporučíme nejvhodnější variantu:\n\n**Ultherapy® Prime (standardní cílený protokol):** Zaměřuje se na cílené zpevnění v klíčových hloubkách tkáně (zpravidla 3,0 mm a 4,5 mm SMAS). Je ideální volbou při prvních až středních známkách stárnutí, pro prevenci poklesu kontur a zpevnění vybraných partií (např. spodní čelist nebo lifting obočí).\n\n**Ultherapy® Prime Plus (maximální 3D protokol):** Intenzivní terapeutický protokol s vysokou hustotou ultrazvukových linií aplikovaných **ve všech třech vrstvách kůže současně (1,5 mm, 3,0 mm i 4,5 mm)**.\n\n- **1,5 mm:** Vyhlazení jemných povrchových linek a textury pokožky v dermis.\n- **3,0 mm:** Zpevnění a zahuštění hluboké kolagenové vrstvy.\n- **4,5 mm:** Hluboké zkrácení a ukotvení svalově-vazivového aparátu SMAS.\n\nProtokol **Prime Plus** volíme u výraznější ochablosti kůže a při požadavku na maximální dlouhodobý efekt celoobličejového liftingu."
+        },
+        {
+          "type": "text",
+          "heading": "Ceník a zvýhodněné balíčky ošetření",
+          "markdown": "*Cena ošetření se odvíjí od velikosti ošetřované zóny a přesného počtu aplikovaných linií. Při vstupní konzultaci obdržíte přesný cenový návrh přizpůsobený anatomii vaší tváře.*"
+        }
+      ],
+      "seo": {
+        "title": "Ultherapy® Prime Praha | Neinvazivní lifting | Clinic by JuditH",
+        "description": "Originální Ultherapy® Prime v Praze. Zpevnění kontur a lifting SMAS bez operace a rekonvalescence. Jediné ošetření s FDA a DeepSEE™. Rezervujte si konzultaci.",
+        "keywords": "Ultherapy Prime Praha, Ultherapy Praha, neinvazivní lifting obličeje, ultrazvukový lifting Praha, neinvazivní facelift, zpevnění podbradku, lifting obočí bez operace, SMAS lifting Praha"
+      }
+    },
+    {
+      "slug": "dermapen-world",
+      "name": "Dermapen™ 4",
+      "parent": "pristrojove-osetreni",
+      "title": "Dermapen™ 4 – Medicinální mikrojehličkování nové generace",
+      "perex": "Jediný originální Dermapen určený pro lékařskou léčbu jizev, akné a zkvalitnění struktury pleti.",
+      "annotation": "Jediný originální Dermapen určený pro lékařskou léčbu jizev, akné a zkvalitnění struktury pleti.",
+      "ctaSuggestion": "Objednat se na konzultaci k přístrojovému ošetření",
+      "sections": [
+        {
+          "type": "preparation",
+          "name": "Dermapen™ 4",
+          "points": [
+            ["Princip ošetření", "Původní patentovaný přístroj Dermapen™ 4 vytváří pomocí mikroskopických jehliček až 1 920 mikrokanálků za sekundu. Tím spouští kaskádu přirozeného hojení a masivní tvorbu kolagenu a elastinu."],
+            ["Hloubková infuze účinných látek", "Mikroskopickými kanálky vpravujeme hluboko do dermis vysoce koncentrovaná mezoterapeutická séra s kyselinou hyaluronovou, peptidy a antioxidanty, přesně na míru potřebám vaší pleti."],
+            ["Ideální pro", "Vyhlazení jizviček po akné, stažení rozšířených pórů, zjemnění jemných linek a redukci pigmentových skvrn na obličeji, krku i dekoltu. Pleť je po regeneraci hladká a sjednocená."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "plexr",
+      "name": "Plexr®",
+      "parent": "pristrojove-osetreni",
+      "title": "Plexr® – Plazmové bezkontaktní odstranění výrůstků a lézí",
+      "perex": "Přesná mikrochirurgie čtvrtým skupenstvím hmoty – plazmou.",
+      "annotation": "Plexr® je ideální pro rychlé, bezkrevné a sterilní odstranění fibromů, bradaviček, xantelazmat (tukových polštářků na víčkách) a keratóz i v těch nejjemnějších partiích.",
+      "ctaSuggestion": "Objednat se na konzultaci k přístrojovému ošetření",
+      "sections": [
+        {
+          "type": "preparation",
+          "name": "Plexr®",
+          "points": [
+            ["Princip ošetření", "Přístroj generuje mikroskopický plazmový výboj mezi hrotem aplikátoru a pokožkou. Dochází k tzv. sublimaci (okamžitému odpaření) cílové tkáně, aniž by paprsek pronikal do hlubokých vrstev kůže nebo způsobil krvácení."],
+            ["Nejšetrnější řešení pro kožní výrůstky", "Plexr® je ideální pro rychlé, bezkrevné a sterilní odstranění fibromů, bradaviček, xantelazmat (tukových polštářků na víčkách) a keratóz i v těch nejjemnějších partiích."],
+            ["Výsledek", "Zákrok nezanechává jizvy ani nutnost šití. Na místě ošetření vznikne drobný stroupek, který během 5–7 dnů přirozeně odpadne."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "plasticka-chirurgie",
+      "name": "Plastická chirurgie",
+      "category": "zapadni-medicina",
+      "annotation": "Zákroky v oblasti obličeje vyžadují mimořádnou chirurgickou preciznost a estetický cit. Plastické a korektivní výkony na naší klinice vede vyhledávaný plastický chirurg MUDr. Boris Jegorov. Specializujeme se na ambulantní blefaroplastiku (korekci horních a dolních očních víček) prováděnou v šetrné lokální anestezii. Precizně vedený mikrořez v záhybu víčka odstraní převislou kůži i unavený pohled, zanechává téměř neviditelnou jizvu a navrací očím otevřený, mladistvý a odpočatý výraz.",
+      "annotationLink": "Více o plastické chirurgii a MUDr. Jegorovovi →",
+      "title": "Plastická chirurgie v Praze: Lékařská preciznost s citem pro přirozenost",
+      "perex": "Plastická chirurgie v Clinic by JuditH nevytváří uniformní rysy. Vnímáme ji jako špičkové mikrochirurgické řemeslo, jehož cílem je odstranit známky únavy, ulevit od funkčních potíží a navrátit obličeji jeho přirozenou harmonii a svěžest.\n\nChirurgické výkony na naší klinice vede vyhledávaný lékař MUDr. Boris Jegorov. U nás na Clinic by JuditH se zaměřuje na šetrné ambulantní zákroky prováděné v lokální anestezii, které zaručují maximální komfort, bezpečnost a téměř neviditelné zhojení bez nutnosti hospitalizace.",
+      "seo": {
+        "title": "Plastická chirurgie Praha | Blefaroplastika | Clinic by JuditH",
+        "description": "Ambulantní plastická chirurgie v Praze vedená MUDr. Borisem Jegorovem. Šetrná blefaroplastika horních i dolních víček a kožní excize v lokální anestezii.",
+        "keywords": "plastická chirurgie Praha, blefaroplastika Praha, operace očních víček Praha, MUDr. Boris Jegorov, operace horních víček, operace dolních víček, kožní excize Praha, odstranění znamének chirurgicky"
+      },
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "sections": [
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Pooperační péče v konceptu by JuditH",
+          "intro": "Díky propojení s celostní medicínou u nás chirurgický výkon nekončí odchodem ze sálu:",
+          "points": [
+            ["Hojení bez zbytečných modřin", "K zákroku doporučujeme specifické bylinné receptury z řady Herbs by JuditH, které čistí krev, tlumí vnitřní zánět a dramaticky zkracují dobu vstřebávání pooperačních otoků a krevních podlitin."],
+            ["Stehy", "Odstraňují se po 5 až 7 dnech přímo na klinice."]
+          ]
+        },
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Proč svěřit chirurgický zákrok Clinic by JuditH?",
+          "points": [
+            ["Odbornost MUDr. Borise Jegorova", "Zkušený chirurg s mimořádným citem pro detail, empatií a klidným lidským přístupem."],
+            ["Ambulantní komfort bez narkózy", "Odpadá zátěž spojená s celkovou anestezií, zákroky probíhají v přátelském privátním prostředí."],
+            ["Integrativní podpora hojení", "Jako součást konceptu by JuditH umíme pooperační fázi podpořit cílenou bylinnou fytoterapií a případně stimulací pomocí biorevitalizačního laseru, což výrazně tlumí tvorbu modřin a zkracuje otoky na minimum."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "blefaroplastika",
+      "name": "Blefaroplastika",
+      "parent": "plasticka-chirurgie",
+      "title": "Blefaroplastika – Korekce horních a dolních očních víček",
+      "perex": "Oči jsou ústředním bodem tváře, ale pokožka kolem nich stárne nejrychleji. Převislá kůže horních víček a tukové váčky pod očima nepřidávají pouze unavený a starší výraz, ale často způsobují i pocit tíhy, slzení, pálení a zúžení zorného pole.",
+      "annotation": "Ambulantní korekce horních a dolních očních víček v šetrné lokální anestezii. Precizně vedený mikrořez v záhybu víčka odstraní převislou kůži i unavený pohled, zanechává téměř neviditelnou jizvu a navrací očím otevřený, mladistvý a odpočatý výraz.",
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "sections": [
+        {
+          "type": "points",
+          "style": "labels",
+          "points": [
+            ["Operace horních víček", "Šetrné odstranění nadbytečného kožního záhybu a redukce tukových prolapsů. Řez je precizně veden v přirozeném ohybu víčka, takže výsledná jizvička je při otevřeném oku zcela neviditelná."],
+            ["Operace dolních víček", "Odstranění nevzhledných tukových polštářků („pytlů pod očima“) a napnutí povadlé kůže těsně pod linií řas."],
+            ["Průběh zákroku", "Ošetření trvá 45–60 minut v jemné lokální anestezii, je zcela bezbolestné a po krátkém odpočinku odcházíte přímo domů. Stehy se odstraňují za 5 až 7 dní."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chirurgicka-excize",
+      "name": "Chirurgická excize",
+      "parent": "plasticka-chirurgie",
+      "title": "Chirurgické kožní excize (odstranění mateřských znamének a lézí)",
+      "perex": "Bezpečné a precizní chirurgické snesení kožních útvarů, u kterých je žádoucí histologické ověření nebo které vystupují v mechanicky drážděných místech (pod ramínky, v pase, ve vousech).",
+      "annotation": "Bezpečné a precizní chirurgické snesení kožních útvarů, u kterých je žádoucí histologické ověření nebo které vystupují v mechanicky drážděných místech (pod ramínky, v pase, ve vousech).",
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "sections": [
+        {
+          "type": "points",
+          "style": "labels",
+          "points": [
+            ["Plasticko-chirurgický přístup", "Lékař vede řez s ohledem na přirozené štěpné linie kůže a tkáň uzavírá jemným plastickým mikrostehem. Tím se minimalizuje riziko vzniku nápadných jizev."],
+            ["Histologická jistota", "Veškerý odstraněný materiál odesíláme na standardní bioptické vyšetření k vyloučení buněčných změn."],
+            ["Rychlost a pohodlí", "Zákrok trvá zhruba 15–20 minut bez nutnosti rekonvalescence."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "primy-brow-lift",
+      "name": "Přímý browlift",
+      "parent": "plasticka-chirurgie",
+      "title": "Přímý browlift (chirurgické pozvednutí obočí)",
+      "perex": "Často bývá problém unaveného očního okolí mylně přisuzován pouze víčkům, ačkoliv je primární příčinou pokleslé obočí.",
+      "annotation": "Často bývá problém unaveného očního okolí mylně přisuzován pouze víčkům, ačkoliv je primární příčinou pokleslé obočí.",
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "sections": [
+        {
+          "type": "points",
+          "style": "labels",
+          "points": [
+            ["Problém a anatomie", "S věkem dochází k ochabnutí čelních a spánkových tkání, což vede k poklesu obočí (ptóze), zejména v jeho vnější třetině. Pokleslé obočí tlačí kůži dolů na horní víčka, zmenšuje prostor oka a vytváří přísný, smutný či zamračený výraz. Pokud je obočí výrazně sestoupené, samotná operace víček problém zcela nevyřeší."],
+            ["Princip zákroku (Direct Brow Lift)", "Chirurgický řez vede MUDr. Boris Jegorov těsně nad horní hranicí chloupků obočí. Následně odstraní přesně vyměřený proužek nadbytečné kůže a podkoží a obočí fixuje v anatomicky správné výšce. Tkáň se sešívá speciálním plastickým mikrostehem."],
+            ["Kombinace s blefaroplastikou", "U klientů s výrazným přebytkem kůže na víčkách i poklesem obočí provádí MUDr. Jegorov oba výkony současně v rámci jednoho sezení, což znamená jednu lokální anestezii i jedno společné hojení."]
+          ]
+        },
+        {
+          "type": "points",
+          "style": "labels",
+          "heading": "Hlavní benefity přímého browliftu",
+          "points": [
+            ["Přesná korekce asymetrie", "Umožňuje zvednout každou stranu obočí nezávisle na milimetr přesně a dorovnat vrozenou či získanou asymetrii."],
+            ["Nenápadná jizva", "Řez je veden přímo v horním okraji obočí, kde časem dokonale splyne s linií chloupků."],
+            ["Lokální anestezie bez hospitalizace", "Rychlý, ambulantní zákrok (cca 45 minut) bez nutnosti celkové narkózy."],
+            ["Výrazné projasnění pohledu", "Obočí se vrátí na své původní místo, uvolní se tlak na horní víčka a tvář získá přirozeně odpočatý výraz."]
+          ]
+        }
+      ]
+    }
+  ]
+}

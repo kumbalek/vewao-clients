@@ -269,3 +269,21 @@ test("an image alone counts as content; text-free states do not", () => {
   assert.equal(lexicalHasContent(doc({ type: "paragraph", children: [{ type: "text", text: "Text", format: 0 }] })), true)
   assert.equal(lexicalHasContent(null), false)
 })
+
+const iconList = { type: "block", version: 2, fields: { id: "b1", blockType: "iconList", heading: "Klíčové složky", items: [{ title: "Kozinec blanitý" }] } }
+
+test("content blocks render through the block option; without it, or malformed, nothing shows", () => {
+  const rendered = renderToStaticMarkup(createElement(Fragment, null, renderLexical(doc(iconList), {
+    block: (block, key) => createElement("section", { key }, `${block.blockType}: ${block.items[0].title}`),
+  })))
+  assert.equal(rendered, "<section>iconList: Kozinec blanitý</section>")
+  assert.equal(markup(doc(iconList)), "")
+  assert.equal(markup(doc({ type: "block", fields: { heading: "no blockType" } })), "")
+  // A renderer that does not know the block declines: nothing, never a throw.
+  assert.equal(renderToStaticMarkup(createElement(Fragment, null, renderLexical(doc(iconList), { block: () => undefined }))), "")
+})
+
+test("a content block alone counts as content (a main description of just an icon list shows)", () => {
+  assert.equal(lexicalHasContent(doc(iconList)), true)
+  assert.equal(lexicalHasContent(doc({ type: "block", fields: {} })), false)
+})

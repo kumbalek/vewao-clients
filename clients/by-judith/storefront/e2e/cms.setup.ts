@@ -54,6 +54,7 @@ setup("procedure fixtures", async ({ request }) => {
     name: "Injekční aplikace",
     category: west,
     ctaLabel: "Rezervovat konzultaci",
+    ctaHref: "/content/contact",
   })
   await ensureDoc(request, auth, "procedures", "slug", "modelace-rtu", {
     ...published,

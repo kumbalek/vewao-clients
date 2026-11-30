@@ -1,10 +1,11 @@
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 
-import { articleExcerpt, articleImage, type Article } from "@lib/data/magazin"
+import { articleExcerpt, articleImage, imagePositionClass, type Article } from "@lib/data/magazin"
 import { tagLabel } from "@lib/util/magazin"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Heading, MediaFrame, Text } from "@modules/design-system"
+import Thumbnail from "@modules/products/components/thumbnail"
 
 // The title link stretches over the whole card: one link, named by the title.
 const stretchedLink =
@@ -25,7 +26,7 @@ export function ArticleMeta({ article, featured = false }: { article: Article; f
   ) : null
 }
 
-/** Teaser image; decorative, since the title names the link. */
+/** The featured article's wide teaser; decorative, since the title names the link. */
 function Teaser({ article, sizes }: { article: Article; sizes: string }) {
   const image = articleImage(article)
   return (
@@ -36,13 +37,18 @@ function Teaser({ article, sizes }: { article: Article; sizes: string }) {
           alt=""
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+          className={`object-cover ${imagePositionClass[article.imagePosition]} transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none`}
         />
       )}
     </MediaFrame>
   )
 }
 
+/**
+ * An article in a list. The photo is the product card's: the same frame, 29:34
+ * ratio and width, so magazine and shop grids match (owner, 2026-11-30, #97).
+ * The editor chooses which part of the cropped photo stays visible.
+ */
 export default function ArticleCard({
   article,
   headingLevel = 3,
@@ -51,18 +57,25 @@ export default function ArticleCard({
   headingLevel?: 2 | 3
 }) {
   return (
-    <article className="group relative flex h-full flex-col gap-4" data-testid="article-card">
-      <Teaser article={article} sizes="(min-width: 1024px) 400px, (min-width: 512px) 50vw, 100vw" />
-      <div className="flex flex-col gap-2 px-2">
-        <ArticleMeta article={article} />
-        <Heading level={headingLevel} size="md">
-          <LocalizedClientLink href={`/magazin/${article.slug}`} className={stretchedLink}>
-            {article.title}
-          </LocalizedClientLink>
-        </Heading>
-        <Text size="sm" tone="subtle" className="line-clamp-3">
-          {articleExcerpt(article)}
-        </Text>
+    <article className="group relative h-full" data-testid="article-card">
+      <div className="mx-auto flex h-full w-[90%] flex-col">
+        <Thumbnail
+          thumbnail={articleImage(article)?.url}
+          size="full"
+          ratio="product"
+          imagePositionClass={imagePositionClass[article.imagePosition]}
+        />
+        <div className="mt-3 flex flex-col gap-2 px-4">
+          <ArticleMeta article={article} />
+          <Heading level={headingLevel} size="md">
+            <LocalizedClientLink href={`/magazin/${article.slug}`} className={stretchedLink}>
+              {article.title}
+            </LocalizedClientLink>
+          </Heading>
+          <Text size="sm" tone="subtle" className="line-clamp-3">
+            {articleExcerpt(article)}
+          </Text>
+        </div>
       </div>
     </article>
   )

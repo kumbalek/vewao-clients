@@ -1,26 +1,31 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { previewGrantFor } from "@lib/cms/client"
+import { getCmsPage, previewGrantFor } from "@lib/cms/client"
 import { clip } from "@lib/data/content"
 import { getProcedurePage } from "@lib/data/procedures"
 import PreviewBar from "@modules/cms/components/preview-bar"
 import ProcedureTemplate from "@modules/clinic/templates/procedure"
 import ProcedureCategoryTemplate from "@modules/clinic/templates/procedure-category"
-import { fullSiteOnly, isShopOnly } from "@lib/site-mode"
+import CmsPageView, { cmsPageMetadata } from "@modules/cms/templates/cms-page"
+import { isShopOnly } from "@lib/site-mode"
 
 type Props = { params: Promise<{ countryCode: string; slug: string }> }
 
 /**
- * Procedure categories, procedures and sub-procedures, all at /<slug> (#43).
+ * Procedure categories, procedures and sub-procedures (#43) and the CMS pages
+ * such as microsites (#103), all at /<slug>; the CMS keeps their slugs apart.
  * The shop's own pages (cenik, magazin, …) are folders beside this one and
- * take precedence; the CMS refuses those names as slugs.
+ * take precedence; the CMS refuses those names as slugs. The shop-only site
+ * has no procedures, but it has the pages.
  */
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  if (isShopOnly()) return {}
   const { slug } = await props.params
-  const page = await getProcedurePage(slug).catch(() => null)
-  if (!page) return {}
+  const page = isShopOnly() ? null : await getProcedurePage(slug).catch(() => null)
+  if (!page) {
+    const cmsPage = await getCmsPage(slug, false).catch(() => null)
+    return cmsPage ? cmsPageMetadata(cmsPage) : {}
+  }
 
   const entry = page.kind === "category" ? page.branch.category : page.procedure
   const title = entry.seo.title || entry.title
@@ -36,14 +41,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 }
 
-export default async function ProcedurePage(props: Props) {
-  fullSiteOnly()
+export default async function FlatPage(props: Props) {
   const { countryCode, slug } = await props.params
   const path = `/${countryCode}/${slug}`
   // A signed CMS preview of this page shows its latest draft.
   const grant = await previewGrantFor(path)
-  const page = await getProcedurePage(slug, Boolean(grant))
-  if (!page) notFound()
+  const page = isShopOnly() ? null : await getProcedurePage(slug, Boolean(grant))
+  if (!page) {
+    const cmsPage = await getCmsPage(slug, Boolean(grant)).catch(() => null)
+    if (!cmsPage) notFound()
+    return <CmsPageView page={cmsPage} countryCode={countryCode} path={path} grant={grant} />
+  }
   const edit = grant?.mode === "edit"
   const editHref =
     page.kind === "category"

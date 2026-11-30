@@ -197,7 +197,9 @@
     "agreeLink": "Obchodní podmínky",
     "placeOrder": "Objednat s povinností platby",
     "selectPaymentMethod": "Zvolte si platební metodu",
-    "agreeText": "Před odesláním objednávky si prosím přečtěte naše Obchodní podmínky."
+    "agreeText": "Před odesláním objednávky si prosím přečtěte naše Obchodní podmínky.",
+    "createAccount": "Vytvořit zákaznický účet",
+    "createAccountHint": "Po objednávce vám pošleme e-mail s odkazem pro nastavení hesla. V účtu pak uvidíte své objednávky."
   },
   "confirm": {
     "thankYou": "Děkujeme,",
@@ -253,7 +255,8 @@
     "includedOption": "Zahrnuté {option}",
     "included": "zahrnuto",
     "notIncluded": "nezahrnuto",
-    "priceFrom": "Od"
+    "priceFrom": "Od",
+    "mainDescription": "Popis produktu"
   },
   "payment": {
     "title": "Zpracováváme vaši platbu. Vyčkejte prosím."
@@ -316,7 +319,8 @@
     "gallery": "Fotogalerie",
     "photo": "{title} – fotografie {n} z {total}",
     "newsletterTitle": "Chcete zasílat magazín?",
-    "related": "Související články"
+    "related": "Související články",
+    "newsletterText": "Nové články z magazínu, novinky z kliniky a akce vám pošleme e-mailem."
   },
   "about": {
     "title": "O nás",
@@ -327,13 +331,10 @@
   "procedures": {
     "home": "Hlavní stránka",
     "offer": "Co vám nabízíme?",
-    "book": "Rezervovat",
-    "bookProcedure": "Rezervovat proceduru",
     "detail": "Detail",
     "price": "Cena",
     "duration": "Délka",
     "priceList": "Ceník",
-    "voucher": "Koupit jako poukaz",
     "faq": "Nejčastější otázky a odpovědi",
     "benefits": "Přínosy",
     "expect": "Co očekávat",
@@ -419,6 +420,30 @@
     "registerFailed": "Účet se nepodařilo založit. Pokud už u nás účet máte, přihlaste se nebo si obnovte heslo.",
     "orderEmail": "E-mail objednávky",
     "fulfillmentStatus": "{status, select, not_fulfilled {Přijata} partially_fulfilled {Částečně připravena} fulfilled {Připravena} partially_shipped {Částečně odeslána} shipped {Odeslána} partially_delivered {Částečně doručena} delivered {Doručena} canceled {Zrušena} other {Zpracovává se}}",
-    "paymentStatusValue": "{status, select, not_paid {Nezaplaceno} awaiting {Čeká na platbu} requires_action {Čeká na platbu} authorized {Čeká na úhradu} partially_authorized {Čeká na platbu} captured {Zaplaceno} partially_captured {Částečně zaplaceno} partially_refunded {Částečně vráceno} refunded {Vráceno} canceled {Zrušeno} other {Zpracovává se}}"
+    "paymentStatusValue": "{status, select, not_paid {Nezaplaceno} awaiting {Čeká na platbu} requires_action {Čeká na platbu} authorized {Čeká na úhradu} partially_authorized {Čeká na platbu} captured {Zaplaceno} partially_captured {Částečně zaplaceno} partially_refunded {Částečně vráceno} refunded {Vráceno} canceled {Zrušeno} other {Zpracovává se}}",
+    "setupTitle": "Založení účtu",
+    "setupText": "Zvolte si heslo k zákaznickému účtu. Objednávku v něm najdete hned po přihlášení.",
+    "setupSave": "Založit účet",
+    "setupExists": "Účet s tímto e-mailem už existuje. Přihlaste se, případně si obnovte heslo.",
+    "setupInvalid": "Odkaz je neplatný nebo vypršel. Účet si můžete založit registrací.",
+    "setupSignIn": "Přihlásit se"
+  },
+  "newsletter": {
+    "text": "Nové články z magazínu, novinky z kliniky a akce e-mailem.",
+    "emailLabel": "Váš e-mail",
+    "fieldLabel": "Adresa pro novinky",
+    "submit": "Odebírat",
+    "consent": "Odesláním souhlasíte se zasíláním novinek e-mailem. Odhlásit se můžete v každém e-mailu. Více v",
+    "privacy": "Zásadách ochrany osobních údajů",
+    "sent": "Děkujeme! Poslali jsme vám e-mail. Odběr prosím potvrďte kliknutím na odkaz v něm.",
+    "invalid": "Zadejte prosím platný e-mail.",
+    "error": "Přihlášení k odběru se nepodařilo. Zkuste to prosím znovu.",
+    "confirmTitle": "Potvrzení odběru novinek",
+    "confirmText": "Potvrďte prosím, že chcete dostávat naše novinky e-mailem.",
+    "confirmButton": "Potvrdit odběr",
+    "confirmed": "Hotovo, odběr novinek je potvrzený. Děkujeme!",
+    "confirmInvalid": "Odkaz je neplatný nebo vypršel. Přihlaste se k odběru prosím znovu.",
+    "toHome": "Zpět na úvodní stránku",
+    "registerCheckbox": "Chci odebírat novinky"
   }
 }

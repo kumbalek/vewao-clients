@@ -11,6 +11,7 @@ export const RESERVED_SLUGS = [
   "cms",
   "content",
   "magazin",
+  "newsletter",
   "novinky",
   "o-nas",
   "odstoupeni-od-smlouvy",

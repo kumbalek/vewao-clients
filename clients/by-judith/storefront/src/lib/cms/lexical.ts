@@ -19,9 +19,21 @@ export type LexicalState = { root: LexicalNode } | null | undefined
 /** An image from the CMS media collection, as an upload node carries it once populated. */
 export type LexicalMedia = { url: string; alt: string; width?: number; height?: number }
 
+/** A content block placed in rich text (Payload's BlocksFeature), e.g. the icon list. */
+export type LexicalBlock = { blockType: string; [field: string]: unknown }
+
 export type LexicalRenderOptions = {
   /** Renders an image, e.g. with next/image; `undefined` falls back to a plain <img>. */
   image?: (media: LexicalMedia, key: number) => ReactNode | undefined
+  /** Renders a content block; without it, or for an unknown block, nothing is shown. */
+  block?: (block: LexicalBlock, key: number) => ReactNode | undefined
+}
+
+function blockFields(node: LexicalNode): LexicalBlock | null {
+  const fields = node.fields
+  return fields && typeof fields === "object" && typeof (fields as LexicalBlock).blockType === "string"
+    ? (fields as LexicalBlock)
+    : null
 }
 
 // Lexical text format bitmask, in nesting order (bold outermost).
@@ -166,6 +178,11 @@ function renderNode(node: LexicalNode, key: number, options: LexicalRenderOption
       })
     }
 
+    case "block": {
+      const block = blockFields(node)
+      return block ? (options.block?.(block, key) ?? null) : null
+    }
+
     default:
       // Unknown node type: keep its children, never throw.
       return node.children?.length ? renderSiblings(node.children, options) : null
@@ -185,11 +202,13 @@ export function lexicalToPlainText(state: LexicalState): string {
   return parts.join("").replace(/\s+/g, " ").trim()
 }
 
-/** Whether the state shows anything: text, or an image that would render. */
+/** Whether the state shows anything: text, an image that would render, or a content block. */
 export function lexicalHasContent(state: LexicalState): boolean {
   if (lexicalToPlainText(state)) return true
   const walk = (node: LexicalNode): boolean =>
-    (node.type === "upload" && uploadMedia(node) !== null) || (node.children ?? []).some(walk)
+    (node.type === "upload" && uploadMedia(node) !== null) ||
+    (node.type === "block" && blockFields(node) !== null) ||
+    (node.children ?? []).some(walk)
   return Boolean(state?.root && walk(state.root))
 }
 
