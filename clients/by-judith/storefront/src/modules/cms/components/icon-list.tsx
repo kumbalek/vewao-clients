@@ -13,6 +13,17 @@ export type IconListItem = {
 
 export type IconListBlock = { blockType: "iconList"; heading?: string | null; items?: IconListItem[] | null }
 
+/**
+ * Up to four items share one row, also in a procedure's text column; more
+ * fall into three even columns (six: 3 + 3). Tailwind needs literal classes.
+ */
+const columns: Record<number, string> = {
+  1: "small:grid-cols-1",
+  2: "small:grid-cols-2",
+  3: "small:grid-cols-3",
+  4: "small:grid-cols-4",
+}
+
 const iconUrl = (icon: IconListItem["icon"]) =>
   icon && typeof icon === "object" && typeof icon.url === "string" && /^(\/(?![/\\])|https?:\/\/)/i.test(icon.url)
     ? sameOriginPath(icon.url)
@@ -36,7 +47,7 @@ export default function IconList({ block }: { block: IconListBlock }) {
       {block.heading && <h3 className="mb-6 text-xl leading-snug text-ink">{block.heading}</h3>}
       <ul
         role="list"
-        className="!mt-0 grid !list-none gap-6 !pl-0 small:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] small:gap-10"
+        className={`!mt-0 grid !list-none gap-6 !pl-0 small:gap-8 ${columns[items.length] ?? "small:grid-cols-3"}`}
       >
         {items.map((item, index) => {
           const src = iconUrl(item.icon)
