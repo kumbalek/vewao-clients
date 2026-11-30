@@ -1,7 +1,8 @@
 import Image from "next/image"
 
-import { renderLexical, type LexicalMedia, type LexicalState } from "@lib/cms/lexical"
+import { renderLexical, type LexicalBlock, type LexicalMedia, type LexicalState } from "@lib/cms/lexical"
 import { sameOriginPath } from "@lib/cms/media-url"
+import IconList, { type IconListBlock } from "./icon-list"
 
 /** An image in CMS rich text, resized by next/image. Without known dimensions the renderer's plain <img> applies. */
 function cmsImage(media: LexicalMedia, key: number) {
@@ -19,7 +20,13 @@ function cmsImage(media: LexicalMedia, key: number) {
   )
 }
 
-/** CMS rich text (Payload Lexical), images included. Works in server and client components. */
+/** Content blocks editors place in rich text (vewao-clients#101). */
+function cmsBlock(block: LexicalBlock, key: number) {
+  if (block.blockType === "iconList") return <IconList key={key} block={block as IconListBlock} />
+  return undefined
+}
+
+/** CMS rich text (Payload Lexical), images and content blocks included. Works in server and client components. */
 export default function CmsRichText({ state }: { state: LexicalState }) {
-  return <>{renderLexical(state, { image: cmsImage })}</>
+  return <>{renderLexical(state, { image: cmsImage, block: cmsBlock })}</>
 }

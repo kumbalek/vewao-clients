@@ -255,7 +255,8 @@
     "includedOption": "Zahrnuté {option}",
     "included": "zahrnuto",
     "notIncluded": "nezahrnuto",
-    "priceFrom": "Od"
+    "priceFrom": "Od",
+    "mainDescription": "Popis produktu"
   },
   "payment": {
     "title": "Zpracováváme vaši platbu. Vyčkejte prosím."

@@ -16,12 +16,15 @@ export type ProductPageTexts = {
 const fromDoc = (doc: CmsProduct): ProductTexts => ({
   subtitle: doc.subtitle?.trim() || null,
   description: doc.description as LexicalState,
+  mainDescription: doc.mainDescription as LexicalState,
   dosage: doc.dosage as LexicalState,
   ingredients: doc.ingredients as LexicalState,
   information: doc.information as LexicalState,
 })
 
-const EMPTY: ProductTexts = { subtitle: null, description: null, dosage: null, ingredients: null, information: null }
+const EMPTY: ProductTexts = {
+  subtitle: null, description: null, mainDescription: null, dosage: null, ingredients: null, information: null,
+}
 
 /**
  * The texts on a product page come from Payload (vewao-clients#50). Until the

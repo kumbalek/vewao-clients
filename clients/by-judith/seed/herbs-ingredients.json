@@ -1,0 +1,75 @@
+{
+  "source": "Owner's Google Doc \"Herbs – klíčové složky\" (1SI5DSDpEojreNQ_Mo44qX3Y4WEadXqh3KrRGLyoaDVw), read 2026-11-30",
+  "corrections": [
+    "Huang Hi → Huang Qi (kozinec, 2×)",
+    "Astragalus menbranaceus → Astragalus membranaceus (2×)",
+    "Pi Pa Ya → Pi Pa Ye",
+    "Xantium sibiricum → Xanthium sibiricum",
+    "Cang er zi → Cang Er Zi",
+    "Lilie brownova → Lilie Brownova",
+    "schopnost harmonizaci organismu → schopnost harmonizace organismu",
+    "V Tradiční čínské medicíně → V tradiční čínské medicíně (2×)",
+    "“zvnitřňuje” → „zvnitřňuje“",
+    "Morušovník: comma after „zahrad“, closing dash after „Sang Bai Pi“",
+    "Sádrovec (extrakt) → title Sádrovec, subtitle Extrakt"
+  ],
+  "heading": "Klíčové složky",
+  "products": {
+    "allergy": [
+      { "title": "Kozinec blanitý", "part": "Extrakt z kořene", "latin": "Astragalus membranaceus", "chinese": "Huang Qi",
+        "text": "Tato vytrvalá bylina je v tradiční čínské medicíně užívána po tisíce let především jako energetické tonikum, afrodisiakum a adaptogen na podporu obranyschopnosti, pro celkové zvýšení energie organismu." },
+      { "title": "Schizonepeta tenkolistá", "part": "Extrakt z natě", "latin": "Herba schizonepetae", "chinese": "Jing Jie",
+        "text": "Drobná bylina, která se používá v mnoha směsích pro svou schopnost vypudit škodlivinu z povrchových vrstev organismu. Své uplatnění nachází nejen v přípravcích na léčbu sezónních viróz a oslabeného organismu." },
+      { "title": "Šácholan olysalý", "part": "Extrakt z květu", "latin": "Flos magnoliae immaturus", "chinese": "Xin Yi Hua",
+        "text": "Nádherné květy u nás rozšířeného keře či stromu jsou účinnou bylinou s protizánětlivými antimikrobiotickými účinky. Je královnou mezi bylinami, které řeší potíže spojené s alergickou rýmou." }
+    ],
+    "antistress": [
+      { "title": "Děhel čínský", "part": "Extrakt z kořene", "latin": "Angelica sinensis", "chinese": "Dang Gui",
+        "text": "Pomáhá při nedostatečnosti krve (Xue) a zlepšuje krevní oběh, působí jako antioxidant a adaptogen, který pomáhá tělu zvládat stres a podporuje celkovou vitalitu. Kořen rostliny obsahuje účinné látky jako ligustilid a fytoestrogeny, které přispívají k jejímu účinku.\nTéto bylině je dobré se vyhnout při plánování početí.\nKontraindikace: těhotenství, plánované těhotenství." },
+      { "title": "Lilie Brownova", "part": "Extrakt z cibule", "latin": "Bulbus lilii", "chinese": "Bai He",
+        "text": "V Číně jí též říkají Divoká lilie. Umí účinně asistovat v léčbě deprese. Zejména, je-li provázena úzkostí. Ale díky své schopnosti doplnit Yin je skvělá i na plicní potíže." },
+      { "title": "Pivoňka bělokvětá", "part": "Extrakt z bílého kořene", "latin": "Radix paeoniae", "chinese": "Bai Shao",
+        "text": "Pivoňka je v Číně považována za posvátnou rostlinu. Symbolizuje bohatství, proto málokdy chybí v čínské zahradě. Je vyhledávaná pro schopnost harmonizace organismu." }
+    ],
+    "energy": [
+      { "title": "Ženšen pravý", "part": "Extrakt z kořene", "latin": "Radix ginseng", "chinese": "Ren Shen",
+        "text": "Nenahraditelný tam, kde potřebujeme vyživit i ukotvit ducha Shen, čímž se mimo jiné zlepší schopnost příjmu a zpracování informací, jejich analýza i uložení do dlouhodobé paměti." },
+      { "title": "Pornatka kokosová", "part": "Extrakt z plodnice", "latin": "Sclerotium poriae", "chinese": "Fu Ling",
+        "text": "Cizopasná houba s širokým záběrem použití. Má pozitivní vliv na nervovou soustavu." },
+      { "title": "Kozinec blanitý", "part": "Extrakt z kořene", "latin": "Astragalus membranaceus", "chinese": "Huang Qi",
+        "text": "Tato vytrvalá bylina je v tradiční čínské medicíně užívána po tisíce let především jako energetické tonikum, afrodisiakum a adaptogen na podporu obranyschopnosti, pro celkové zvýšení energie organismu." }
+    ],
+    "skin": [
+      { "title": "Mušlovina", "part": null, "latin": null, "chinese": null,
+        "text": "V tradiční čínské medicíně se mušlovina používá k ochlazování horka, rozpouštění hlenu a úpravě oběhu Qi a Krve. Mušlovina má schopnost snížit nadměrné horko v těle, což se může projevovat různými symptomy, které se mohou projevovat až na povrchu kůže.\nHarmonizuje energetické dráhy v těle, což přispívá k celkové rovnováze." },
+      { "title": "Rehmanie lepkavá", "part": "Extrakt z kořene", "latin": "Radix rehmanniae preparata", "chinese": "Di Huang",
+        "text": "Upravený kořen Rehmanie lepkavé je silnou bylinou, která vyživuje tělo a zpomaluje proces stárnutí. Kořen je upravený s vínem, což „zvnitřňuje“ jeho účinek. Často používaná léčivka v rámci různých bylinných směsí." },
+      { "title": "Zlatice převislá", "part": "Extrakt z plodu", "latin": "Fructus forsythiae", "chinese": "Lian Qiao",
+        "text": "V tradiční čínské medicíně se Zlatice převislá používá jako jedna z padesáti základních bylin. Odstraňuje toxiny." }
+    ],
+    "tussi-acute": [
+      { "title": "Meruňka obecná", "part": "Extrakt ze semene", "latin": "Semen armeniacae", "chinese": "Xing Ren",
+        "text": "Semeno meruňky je skvělým parťákem ve směsích, které pracují s plicními onemocněními. Kromě přeměny hlenu dokáže uvolňovat plicní Qi." },
+      { "title": "Mišpulník japonský", "part": "Extrakt z listu", "latin": "Folium eriobotryae", "chinese": "Pi Pa Ye",
+        "text": "Listy Mišpulníku jsou často používanou léčivkou na zvládnutí odhlenění organismu." },
+      { "title": "Morušovník bílý", "part": "Extrakt z kůry kořene", "latin": "Cortex mori radicis", "chinese": "Sang Bai Pi",
+        "text": "Strom, který si z Číny našel cestu i do našich zahrad, nám dává nejen chutné ovoce, ale také hned několik výborných léčivek. Jedna z nich – Sang Bai Pi – si umí dokonale poradit s dýchacími obtížemi." }
+    ],
+    "viro-acute": [
+      { "title": "Sádrovec", "part": "Extrakt", "latin": "Gypsum fibrosum", "chinese": "Shi Gao",
+        "text": "Je velkým pomocníkem při celé řadě nemocí z horka. Zdrojem léčivky je gypsum – neboli dihydrát síranu vápenatého. Jeho naleziště jsou po celém světě včetně ČR. Vyznačuje se velmi chladnou povahou a sladkou a ostrou chutí." },
+      { "title": "Děhel dahurský", "part": "Extrakt z kořene", "latin": "Radix angelicae dahuricae", "chinese": "Bai Zhi",
+        "text": "Extrémně aromatický kořen Děhelu přispívá k osvěžení těla a je výborný antioxidant." },
+      { "title": "Perila křovitá", "part": "Extrakt z listu", "latin": "Folium perillae", "chinese": "Zi Su Ye",
+        "text": "Připomíná něco mezi mátou a kopřivou. Je nejen léčivkou, ale také výborným kořením, které se zabydlelo v pokrmech čínské, japonské a vietnamské kuchyně." }
+    ],
+    "runny-nose-acute": [
+      { "title": "Šácholan olysalý", "part": "Extrakt z květu", "latin": "Flos magnoliae immaturus", "chinese": "Xin Yi Hua",
+        "text": "Nádherné květy u nás rozšířeného keře či stromu jsou účinnou bylinou s protizánětlivými antimikrobiotickými účinky." },
+      { "title": "Děhel dahurský", "part": "Extrakt z kořene", "latin": "Radix angelicae dahuricae", "chinese": "Bai Zhi",
+        "text": "Extrémně aromatický kořen děhelu si umí poradit odvedením toxinu a je skvělý antioxidant." },
+      { "title": "Řepeň sibiřská", "part": "Extrakt z plodu", "latin": "Xanthium sibiricum", "chinese": "Cang Er Zi",
+        "text": "V tradiční čínské medicíně se Řepeň sibiřská používá k pročištění dýchacích cest od „chladného větru Feng/Han Xie Qi“. Je sladké, hořké a zahřívající povahy a vstupuje do hlavních drah organismu." }
+    ]
+  }
+}

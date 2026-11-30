@@ -248,7 +248,28 @@ export interface Product {
    * Krátký text pod názvem produktu.
    */
   subtitle?: string | null;
+  /**
+   * Vpravo pod tlačítkem Do košíku. Pár vět o tom, co produkt je a komu pomůže.
+   */
   description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Celá šířka stránky pod fotografií a nákupem, nad souvisejícími produkty. Sem patří podrobný text a seznamy s ikonami (např. klíčové složky).
+   */
+  mainDescription?: {
     root: {
       type: string;
       children: {
@@ -1172,6 +1193,7 @@ export interface ProductsSelect<T extends boolean = true> {
   shareLink?: T;
   subtitle?: T;
   description?: T;
+  mainDescription?: T;
   dosage?: T;
   ingredients?: T;
   information?: T;

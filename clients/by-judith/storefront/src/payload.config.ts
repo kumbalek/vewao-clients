@@ -1,11 +1,12 @@
 import { postgresAdapter } from "@payloadcms/db-postgres"
-import { lexicalEditor } from "@payloadcms/richtext-lexical"
+import { BlocksFeature, lexicalEditor } from "@payloadcms/richtext-lexical"
 import { s3Storage } from "@payloadcms/storage-s3"
 import { cs } from "@payloadcms/translations/languages/cs"
 import { en } from "@payloadcms/translations/languages/en"
 import path from "path"
 import { buildConfig, type Payload } from "payload"
 
+import { IconList } from "./cms/blocks/icon-list"
 import { Articles } from "./cms/collections/Articles"
 import { Media } from "./cms/collections/Media"
 import { News } from "./cms/collections/News"
@@ -69,7 +70,10 @@ export default buildConfig({
   // runs outside any request, where Next cannot expire cached pages, so a
   // scheduled publish shows within the 5-minute cache lifetime (lib/cms/client).
   jobs: { autoRun: [{ cron: "* * * * *", queue: "default" }] },
-  editor: lexicalEditor(),
+  // Every rich text can hold the content blocks below (vewao-clients#101).
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: [IconList] })],
+  }),
   secret: process.env.PAYLOAD_SECRET || "",
   cors: trustedOrigins,
   csrf: trustedOrigins,

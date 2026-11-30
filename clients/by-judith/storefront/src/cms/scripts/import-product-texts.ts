@@ -8,7 +8,8 @@ import { lexicalHasContent, type LexicalState } from "@lib/cms/lexical"
 
 /**
  * Writes product texts from a JSON file into Payload's product documents
- * (vewao-clients#64), e.g. seed/dp-texts.json:
+ * (vewao-clients#64), e.g. seed/dp-texts.json, or the Herbs' key ingredients in
+ * seed/herbs-texts.json (main description, vewao-clients#102):
  *
  *   pnpm payload run src/cms/scripts/import-product-texts.ts ../seed/dp-texts.json
  *
@@ -17,13 +18,14 @@ import { lexicalHasContent, type LexicalState } from "@lib/cms/lexical"
  * skips a document with an editor's pending draft: editors' texts always stay.
  */
 
-type ProductTexts = { subtitle?: string | null; description?: LexicalState | null }
+type ProductTexts = { subtitle?: string | null; description?: LexicalState | null; mainDescription?: LexicalState | null }
 type ProductDoc = {
   id: number
   handle: string
   _status?: "draft" | "published" | null
   subtitle?: string | null
   description?: LexicalState | null
+  mainDescription?: LexicalState | null
 }
 
 async function main() {
@@ -56,6 +58,9 @@ async function main() {
     const data: Record<string, unknown> = {}
     if (texts.subtitle && !doc.subtitle?.trim()) data.subtitle = texts.subtitle
     if (texts.description && !(doc.description && lexicalHasContent(doc.description))) data.description = texts.description
+    if (texts.mainDescription && !(doc.mainDescription && lexicalHasContent(doc.mainDescription))) {
+      data.mainDescription = texts.mainDescription
+    }
     if (!Object.keys(data).length) {
       counts.unchanged++
       continue
