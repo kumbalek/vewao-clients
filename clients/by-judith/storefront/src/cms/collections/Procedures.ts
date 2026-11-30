@@ -1,6 +1,7 @@
 import { APIError, type CollectionBeforeDeleteHook, type CollectionBeforeValidateHook, type CollectionConfig, type Validate, type Where } from 'payload'
 
 import { isEditor, publishedOrPreview } from '../access/roles'
+import { ComparisonTable, ProductFeature, ProductRail, Quote } from '../blocks'
 import { procedureSections } from '../blocks/sections'
 import { previewAdmin, shareLinkField } from '../fields/preview'
 import { procedurePath, procedureSlugField } from '../fields/procedure-slug'
@@ -107,7 +108,13 @@ export const Procedures: CollectionConfig = {
             { name: 'title', label: 'Nadpis stránky (H1)', type: 'text', admin: { description: 'Prázdné = název v menu.' } },
             { name: 'perex', label: 'Perex', type: 'textarea' },
             { name: 'image', label: 'Obrázek', type: 'upload', relationTo: 'media' },
-            { name: 'sections', label: 'Obsah stránky', type: 'blocks', blocks: procedureSections },
+            // Procedures also take the microsites' sections, merged into them (owner, 2026-11-30).
+            {
+              name: 'sections',
+              label: 'Obsah stránky',
+              type: 'blocks',
+              blocks: [...procedureSections, Quote, ComparisonTable, ProductFeature, ProductRail],
+            },
             // No default button: the clinic has no online booking and vouchers for
             // only some procedures, so editors place each button (owner, 2026-11-30).
             {

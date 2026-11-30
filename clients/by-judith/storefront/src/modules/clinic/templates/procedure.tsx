@@ -47,7 +47,7 @@ export default async function ProcedureTemplate({
       </Section>
 
       <Section spacing="md">
-        <div className="grid items-start gap-10 small:grid-cols-[3fr_2fr] small:gap-16">
+        <div className="grid items-start gap-10 small:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] small:gap-16">
           <Card tone="outline" className={clx("small:order-last", pinBox && "small:sticky small:top-28")}>
             <Heading level={1} size="lg">
               {procedure.title}
@@ -92,7 +92,8 @@ export default async function ProcedureTemplate({
             )}
           </Card>
 
-          <div className="flex flex-col gap-10">
+          {/* min-w-0: a wide comparison table scrolls in its box instead of widening the page. */}
+          <div className="flex min-w-0 flex-col gap-10">
             {procedure.image && (
               <MediaFrame ratio="landscape">
                 <Image
@@ -110,7 +111,7 @@ export default async function ProcedureTemplate({
                 {procedure.perex}
               </Text>
             )}
-            {procedure.sections.length > 0 && <ProcedureSections sections={procedure.sections} />}
+            {procedure.sections.length > 0 && <ProcedureSections sections={procedure.sections} countryCode={countryCode} />}
           </div>
         </div>
       </Section>

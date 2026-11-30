@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs"
 
-import { richText } from "./payload/rich-text.ts"
+import { richText, type RichTextPart } from "./payload/rich-text.ts"
 
 /**
  * The procedure texts (vewao-clients#43) from procedures.json into
@@ -12,7 +12,10 @@ import { richText } from "./payload/rich-text.ts"
  */
 
 type Section =
-  | { type: "text"; heading?: string; markdown: string }
+  | { type: "text"; heading?: string; markdown: string | RichTextPart[] }
+  | { type: "quote"; heading?: string; text: string; author: string; role?: string }
+  | { type: "comparisonTable"; heading?: string; intro?: string; columns: string[]; rows: string[][]; highlightColumn?: number }
+  | { type: "productRail"; heading?: string; category: string; limit?: number; linkLabel?: string }
   | { type: "points"; style: "headings" | "labels" | "steps"; heading?: string; intro?: string; points: [string, string][] }
   | { type: "preparation"; name: string; tagline?: string; points: [string, string][] }
 type Seo = { title?: string; description?: string; keywords?: string }
@@ -25,10 +28,25 @@ type Procedure = Page & {
 }
 type Source = { source: string; categories: Category[]; procedures: Procedure[] }
 
-function section(section: Section): Record<string, unknown> {
+function section(section: Section, key: string): Record<string, unknown> {
   switch (section.type) {
     case "text":
-      return { blockType: "textSection", heading: section.heading ?? null, content: richText(section.markdown) }
+      return { blockType: "textSection", heading: section.heading ?? null, content: richText(section.markdown, key) }
+    case "quote":
+      return { blockType: "quote", heading: section.heading ?? null, text: section.text, author: section.author, role: section.role ?? null }
+    case "comparisonTable":
+      if (section.rows.some((row) => row.length !== section.columns.length)) throw new Error(`${key}: a row's cells must match the columns`)
+      return {
+        blockType: "comparisonTable", heading: section.heading ?? null, intro: section.intro ?? null,
+        columns: section.columns.map((label) => ({ label })),
+        rows: section.rows.map((cells) => ({ cells: cells.map((text) => ({ text })) })),
+        highlightColumn: section.highlightColumn ?? null,
+      }
+    case "productRail":
+      return {
+        blockType: "productRail", heading: section.heading ?? null, category: section.category,
+        limit: section.limit ?? 8, linkLabel: section.linkLabel ?? null,
+      }
     case "points":
       return {
         blockType: "pointsSection", heading: section.heading ?? null, intro: section.intro ?? null, style: section.style,
@@ -47,7 +65,7 @@ const page = (p: Page) => ({
   slug: p.slug,
   title: p.title ?? null,
   perex: p.perex ?? null,
-  sections: (p.sections ?? []).map(section),
+  sections: (p.sections ?? []).map((item, index) => section(item, `${p.slug}/${index}`)),
   seo: { title: p.seo?.title ?? null, description: p.seo?.description ?? null, keywords: p.seo?.keywords ?? null },
 })
 

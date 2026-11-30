@@ -7,6 +7,7 @@ import * as migration_20261130_142531_article_image_position from './20261130_14
 import * as migration_20261130_145344_product_main_description from './20261130_145344_product_main_description';
 import * as migration_20261130_211208_pages_microsites from './20261130_211208_pages_microsites';
 import * as migration_20261130_213247_procedure_cta_href from './20261130_213247_procedure_cta_href';
+import * as migration_20261130_214448_procedure_microsite_sections from './20261130_214448_procedure_microsite_sections';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261130_213247_procedure_cta_href.up,
     down: migration_20261130_213247_procedure_cta_href.down,
-    name: '20261130_213247_procedure_cta_href'
+    name: '20261130_213247_procedure_cta_href',
+  },
+  {
+    up: migration_20261130_214448_procedure_microsite_sections.up,
+    down: migration_20261130_214448_procedure_microsite_sections.down,
+    name: '20261130_214448_procedure_microsite_sections'
   },
 ];

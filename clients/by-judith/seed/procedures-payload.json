@@ -108,6 +108,106 @@
       "perex": "Západní medicína často rozděluje tělo na jednotlivé orgány a zaměřuje se na potlačení konkrétního příznaku. V Acupuncture by JuditH se na vaše zdraví díváme jako na ucelený příběh. Než navrhneme jakýkoliv terapeutický krok, musíme vaše tělo do hloubky pochopit. Vstupní diagnostika tradiční čínské medicíny (TCM) přímo u Judity Halvové představuje první a nejdůležitější krok na cestě k obnovení vnitřní rovnováhy a trvalého zdraví.",
       "sections": [
         {
+          "blockType": "textSection",
+          "heading": null,
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Trápí vás atopický ekzém, padání vlasů (alopecie), bolesti zad a kloubů, migrény, ženské potíže nebo vleklá onemocnění, se kterými si váš lékař už neví rady?",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Máme řešení, které neléčí pouze symptomy, ale odstraňuje skutečnou příčinu.",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Vstupní diagnostika v konceptu ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "by JuditH",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": " představuje klíč k pochopení toho, proč vaše tělo vysílá varovné signály. Propojujeme autentické diagnostické postupy ověřené tisíciletími s bylinnou léčbou na míru a cílenou akupunkturou.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "quote",
+          "heading": "Proč právě diagnostika u Judity Halvové?",
+          "text": "Během své dlouhodobé stáže v nemocnici čisté tradiční čínské medicíny v Číně u MUDr. Penga jsem si uvědomila zásadní věc: základem úspěchu vyléčení jakéhokoliv zdravotního problému je detailní vstupní diagnostika. Teprve když přesně určíme kořen nerovnováhy, můžeme sestavit cílenou recepturu bylinných odvarů na míru a zvolit správné akupunkturní body. Díky této přesnosti vidíme u klientů výrazné zlepšení stavu již po několika málo aplikacích.",
+          "author": "Judita Halvová",
+          "role": "zakladatelka konceptu by JuditH"
+        },
+        {
           "blockType": "pointsSection",
           "heading": "Jak diagnostika TCM funguje? Čtyři pilíře poznání těla",
           "intro": "V tradiční čínské medicíně nevyužíváme mechanické přístroje, ale léty vytříbené diagnostické metody, které čtou jemné signály lidského těla dříve, než se nerovnováha promění v chronické onemocnění:",
@@ -130,12 +230,292 @@
               "text": "Tón hlasu, jas očí, barva a pružnost pleti či struktura vlasů – to vše jsou střípky skládačky, které dotvářejí celkový energetický obraz vašeho organismu."
             }
           ]
+        },
+        {
+          "blockType": "textSection",
+          "heading": "S jakými problémy vám dokážeme pomoci?",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Naše specializace se zaměřuje na stavy, kde běžná medicína často naráží na limity a opakovaně nasazuje kortikoidy či analgetika:",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                },
+                {
+                  "type": "block",
+                  "version": 2,
+                  "format": "",
+                  "fields": {
+                    "id": "d048d12dba2b9a462bc7ce81",
+                    "blockName": "",
+                    "blockType": "iconList",
+                    "heading": null,
+                    "items": [
+                      {
+                        "id": "a0a36fd632569163b1c685c8",
+                        "title": "Kožní onemocnění",
+                        "subtitle": null,
+                        "text": "Atopický ekzém, akné v dospělosti, lupénka, periorální dermatitida."
+                      },
+                      {
+                        "id": "553bf285a79b38d91522ab1e",
+                        "title": "Péče o vlasy",
+                        "subtitle": null,
+                        "text": "Difúzní padání vlasů, ložisková i androgenní alopecie."
+                      },
+                      {
+                        "id": "b0fff8bb305d43c1fe3fa9d6",
+                        "title": "Bolesti těla a hlavy",
+                        "subtitle": null,
+                        "text": "Chronické bolesti zad a šíje, migrény, záněty šlach a kloubů."
+                      },
+                      {
+                        "id": "e30d64b70994ecf99f2e89af",
+                        "title": "Ženské a hormonální potíže",
+                        "subtitle": null,
+                        "text": "Bolestivá a nepravidelná menstruace, projevy PMS, příprava na početí, klimakterium."
+                      },
+                      {
+                        "id": "6d5f74cfe99ef28a46623d90",
+                        "title": "Psychosomatika a imunita",
+                        "subtitle": null,
+                        "text": "Chronická únava, nespavost, oslabená imunita, trávicí disbalance."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "textSection",
+          "heading": "Co přesně osobní diagnostika TCM obsahuje?",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Během konzultace získáte komplexní obraz o fungování svého organismu:",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                },
+                {
+                  "type": "list",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Diagnostika z pulzu:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Čtení stavu vnitřních orgánových okruhů, hladiny životní energie Qi a kvality krve.",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 1
+                    },
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Diagnostika z jazyka:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Vyhodnocení barvy, tvaru, rýh a povlaku, které odhalují přítomnost toxinů, vnitřní horkosti či vlhkosti v těle.",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 2
+                    },
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Podrobný rozbor životního stylu a symptomů:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Prověření stravovacích návyků, spánku, termoregulace těla a emoční zátěže.",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 3
+                    },
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Individuální léčebný plán:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Návrh přesné receptury bylinných odvarů ",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Herbs by JuditH",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " a doporučení frekvence tradiční či permanentní akupunktury ",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Acupuncture by JuditH",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": ".",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 4
+                    }
+                  ],
+                  "listType": "number",
+                  "tag": "ol",
+                  "start": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "quote",
+          "heading": "Reálné výsledky a zkušenosti klientů",
+          "text": "Dlouholeté trápení s atopickým ekzémem vyřešila až akupunktura a bylinné odvary na míru. Bála jsem se strašlivě, ale hned při první návštěvě jsem pochopila, že tenoučké jehličky v rukou paní majitelky nejsou můj nepřítel. Naopak! Vpichy většinou téměř nepostřehnete a výsledky se dostavují rychlostí blesku – ať už jde o ekzém, kde v akutní fázi cítíte úlevu do pár dní, nebo o ztrátu hlasu, kdy už večer odzpíváte náročný muzikál. Ze srdce děkuji za péči a pravidelné chvíle relaxu.",
+          "author": "Denisa Nesvačilová",
+          "role": "herečka a zpěvačka"
         }
       ],
       "seo": {
         "title": "Diagnostika TCM Praha | Acupuncture by JuditH",
         "description": "Vstupní diagnostika tradiční čínské medicíny u Judity Halvové v Praze. Odhalte skutečnou příčinu zdravotních potíží pomocí pulzu, jazyka a celostního rozboru.",
-        "keywords": null
+        "keywords": "diagnostika TCM Praha, tradiční čínská medicína Praha, vyšetření čínská medicína, Judita Halvová, léčba ekzému čínská medicína, bylinné odvary na míru, akupunktura Praha"
       },
       "category": "tradicni-cinska-medicina",
       "parent": null,
@@ -572,6 +952,253 @@
       "parent": null,
       "annotation": "Byliny jsou pilířem vnitřní očisty a regenerace. Judita Halvová staví na originálních recepturách získaných během dlouhodobé praxe u MUDr. Penga přímo v Číně. Pro každého klienta předepisujeme individuální bylinné odvary a směsi z přísně testovaných, certifikovaných surovin, které vyživují krev, čistí tkáně a doplňují životní energii.",
       "annotationLink": "Více o fytoterapii na míru →"
+    },
+    {
+      "name": "Chinese Herbs Formula",
+      "slug": "chinese-herbs-formula",
+      "title": "Chinese Herbs Formula by JuditH: Autentická síla čínských bylin pro každý den",
+      "perex": "Proč vznikla Herbs by JuditH? Odpověď je jednoduchá. S narůstajícím počtem dotazů od lidí z celé republiky vznikla myšlenka dopřát autentickou sílu čínských bylin i těm, kteří nemohou pravidelně docházet osobně na naši pražskou kliniku. Tak se zrodila řada Chinese Herbs Formula by JuditH.",
+      "sections": [
+        {
+          "blockType": "textSection",
+          "heading": "Zrození řady Chinese Herbs Formula by JuditH",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Jde o kolekci bylinných tablet vyrobených z čistých, přírodních a laboratorně testovaných ingrediencí, navržených tak, aby harmonizovaly tělo i mysl v každodenním životě. Ve spolupráci s předními českými výrobci jsme vytvořili receptury plné čínských bylin v té nejvyšší možné kvalitě a koncentraci.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                },
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Protože věříme, že zdraví je komplexní, zaměřili jsme se na podporu nejčastějších obtíží moderního člověka. Vznikla tak jedinečná ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "zlatá řada (Gold Edition)",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": " s produkty ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Antistress, Energy, Allergy, Skin, Slim, Hair, Digestive",
+                      "format": 2,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": " a ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Immunity",
+                      "format": 2,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": ", doplněná o ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "akutní řadu",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": " (",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Tussi Acute, Viro Acute, Runny Nose Acute",
+                      "format": 2,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": " a ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Uro Acute",
+                      "format": 2,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "). Další specializované receptury (včetně vyvíjeného bylinného proteinu pro podporu imunity a regenerace) jsou v přípravě a portfolio budeme i nadále rozšiřovat.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "productRail",
+          "heading": "Zlatá řada (Gold Edition)",
+          "category": "gold-edition",
+          "limit": 8,
+          "linkLabel": "Celá zlatá řada"
+        },
+        {
+          "blockType": "productRail",
+          "heading": "Akutní řada",
+          "category": "acute",
+          "limit": 8,
+          "linkLabel": "Celá akutní řada"
+        },
+        {
+          "blockType": "textSection",
+          "heading": "Studium pod vedením mistrů v Číně",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Receptury pro přípravu bylinných směsí vycházejí z původních předpisů starých čínských mistrů. Judita si jejich autentickou přípravu i přesnou diagnostiku osvojila přímo v Číně pod vedením jednoho z celosvětově nejuznávanějších fytoterapeutů, ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Dr. Penga",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": ". S ním dodnes pokračuje v pravidelném týdenním online studiu a společně konzultují kazuistiky těch nejsložitějších klinických případů.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "seo": {
+        "title": "Chinese Herbs Formula by JuditH | Bylinné tablety z čínských bylin",
+        "description": "Bylinné tablety Chinese Herbs Formula by JuditH podle receptur tradiční čínské medicíny. Čisté, laboratorně testované byliny pro každodenní rovnováhu těla i mysli.",
+        "keywords": null
+      },
+      "category": "tradicni-cinska-medicina",
+      "parent": null,
+      "annotation": "Kolekce bylinných tablet z čistých, přírodních a laboratorně testovaných ingrediencí, navržených tak, aby harmonizovaly tělo i mysl v každodenním životě.",
+      "annotationLink": null
     },
     {
       "name": "Injekční aplikace",
@@ -1956,245 +2583,464 @@
     {
       "name": "Ultherapy® Prime",
       "slug": "ultherapy-prime",
-      "title": "Ultherapy® Prime – Vlajková loď neinvazivního liftingu",
-      "perex": "Zlatý standard světové estetické medicíny v nové, ještě výkonnější a přesnější generaci.",
+      "title": "Ultherapy® Prime v Praze: Budoucnost liftingu bez skalpelu a rekonvalescence",
+      "perex": "Zastavte čas s nejpřesnější a nejbezpečnější technologií současné lékařské estetiky. Ultherapy® Prime představuje jediné neinvazivní ošetření s prestižní certifikací americké FDA, které díky mikro-fokusovanému ultrazvuku zpevňuje a pozvedá povadlou pleť ve stejné hloubce, jaké dříve dosahoval pouze chirurgický facelift.",
       "sections": [
         {
-          "blockType": "preparation",
-          "name": "Ultherapy® Prime",
-          "tagline": null,
-          "points": [
-            {
-              "label": "Princip ošetření",
-              "text": {
-                "root": {
-                  "type": "root",
+          "blockType": "textSection",
+          "heading": null,
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
                   "version": 1,
                   "format": "",
                   "indent": 0,
                   "direction": "ltr",
                   "children": [
                     {
-                      "type": "paragraph",
+                      "type": "text",
                       "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Ultherapy® Prime využívá mikrofokusovaný ultrazvuk s vizualizací v reálném čase (MFU-V). Jako jediná neinvazivní technologie na světě dokáže bezpečně zacílit do hloubky ",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "4,5 mm – přímo do tkáňové vrstvy SMAS",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": ", což je hloubka, se kterou dosud pracovala pouze klasická plastická chirurgie (facelift).",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
+                      "text": "Jedno jediné ošetření. Žádné řezy, žádné jizvy, žádná narkóza a okamžitý návrat do běžného života.",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
                     }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Bezkonkurenční bezpečnost a přesnost",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                },
+                {
+                  "type": "block",
+                  "version": 2,
                   "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Lékař na obrazovce přesně vidí jednotlivé vrstvy vaší kůže a ultrazvukové impulsy směruje přesně tam, kde přinesou maximální efekt bez poškození okolní tkáně.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
+                  "fields": {
+                    "id": "b0a7548e1565e3a50b478e23",
+                    "blockName": "",
+                    "blockType": "iconList",
+                    "heading": "Klíčové benefity na první pohled",
+                    "items": [
+                      {
+                        "id": "6968c4b14a799be40823835b",
+                        "title": "Působí přímo v hloubce 4,5 mm (vrstva SMAS)",
+                        "subtitle": null,
+                        "text": "Hluboko pod kůží."
+                      },
+                      {
+                        "id": "bccfb4652f084e834f25b4f7",
+                        "title": "Ultrazvuková kontrola v reálném čase DeepSEE™",
+                        "subtitle": null,
+                        "text": "Pro maximální bezpečnost."
+                      },
+                      {
+                        "id": "82929fef74f49ee1cbda2c4c",
+                        "title": "Výsledky přetrvávají 1,5 až 2 roky",
+                        "subtitle": null,
+                        "text": "Nastupují postupně a zrají 2–3 měsíce."
+                      },
+                      {
+                        "id": "9f7ca69780f5a79664fa39e4",
+                        "title": "Přirozený výsledek",
+                        "subtitle": null,
+                        "text": "Díky stimulaci vlastního kolagenu bez změny mimiky."
+                      }
+                    ]
+                  }
                 }
-              }
-            },
-            {
-              "label": "Co Ultherapy® Prime dokáže",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "list",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "listitem",
-                          "version": 1,
-                          "format": "",
-                          "indent": 0,
-                          "direction": "ltr",
-                          "children": [
-                            {
-                              "type": "text",
-                              "version": 1,
-                              "text": "Výrazné zpevnění spodní čelisti a vyhlazení podbradku (kontury obličeje).",
-                              "format": 0,
-                              "detail": 0,
-                              "mode": "normal",
-                              "style": ""
-                            }
-                          ],
-                          "value": 1
-                        },
-                        {
-                          "type": "listitem",
-                          "version": 1,
-                          "format": "",
-                          "indent": 0,
-                          "direction": "ltr",
-                          "children": [
-                            {
-                              "type": "text",
-                              "version": 1,
-                              "text": "Neinvazivní lifting obočí a otevření očního okolí.",
-                              "format": 0,
-                              "detail": 0,
-                              "mode": "normal",
-                              "style": ""
-                            }
-                          ],
-                          "value": 2
-                        },
-                        {
-                          "type": "listitem",
-                          "version": 1,
-                          "format": "",
-                          "indent": 0,
-                          "direction": "ltr",
-                          "children": [
-                            {
-                              "type": "text",
-                              "version": 1,
-                              "text": "Vypnutí povadlé a vrásčité pokožky na krku a v dekoltu.",
-                              "format": 0,
-                              "detail": 0,
-                              "mode": "normal",
-                              "style": ""
-                            }
-                          ],
-                          "value": 3
-                        }
-                      ],
-                      "listType": "bullet",
-                      "tag": "ul",
-                      "start": 1
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Výsledek",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Stačí jediné ošetření bez skalpelu a bez rekonvalescence.",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Kůže postupně vytváří novou pevnou kolagenovou síť, liftingový efekt nastupuje během 2–3 měsíců a přetrvává ",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "1,5 až 2 roky",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": ".",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
+              ]
             }
-          ]
+          }
+        },
+        {
+          "blockType": "textSection",
+          "heading": "Proč je Ultherapy® Prime zlatým standardem světového liftingu?",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Zatímco běžné metody působí pouze na povrchu pokožky, nová generace ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Ultherapy® Prime",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    },
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": " posouvá hranice ještě dál – je rychlejší, komfortnější a mimořádně přesná.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                },
+                {
+                  "type": "block",
+                  "version": 2,
+                  "format": "",
+                  "fields": {
+                    "id": "49dff56abfb338ae180239d1",
+                    "blockName": "",
+                    "blockType": "iconList",
+                    "heading": null,
+                    "items": [
+                      {
+                        "id": "d9e2775d634780a2ffd621f5",
+                        "title": "Chirurgická hloubka bez skalpelu (vrstva SMAS)",
+                        "subtitle": null,
+                        "text": "Jako jediná neinvazivní technologie na světě proniká do hloubky až 4,5 mm. Právě zde se nachází vazivově-svalová vrstva SMAS, kterou plastičtí chirurgové napínají při klasické operaci obličeje. Ultherapy tuto vrstvu tepelnými mikropulzemi smršťuje a zpevňuje bez porušení povrchu kůže."
+                      },
+                      {
+                        "id": "d03cfa75d73bb1d87b96a306",
+                        "title": "Bezpečnost pod ultrazvukovou kontrolou (DeepSEE™)",
+                        "subtitle": null,
+                        "text": "Certifikovaná zdravotní sestra díky patentovanému zobrazení vidí na monitoru jednotlivé vrstvy vaší tkáně v reálném čase. Každý impulz energie směřuje s absolutní přesností do kolagenových struktur a zcela se vyhýbá kostem, cévám či nervům."
+                      },
+                      {
+                        "id": "c97f9c2d6c5135000104e669",
+                        "title": "Nastartování vlastní tvorby kolagenu a elastinu",
+                        "subtitle": null,
+                        "text": "Nejde o umělou výplň ani dočasné znehybnění svalů. Termální koagulační body vyvolají masivní neokolagenezi – vaše tělo začne tvořit nová, pevná kolagenová vlákna. Tvář si zachovává 100% přirozenou mimiku."
+                      },
+                      {
+                        "id": "7b48519a228f54b9bff2a37d",
+                        "title": "Rychlejší a příjemnější ošetření (Prime generace)",
+                        "subtitle": null,
+                        "text": "Nová verze Prime zkracuje čas zákroku o 20 % a díky optimalizovanému přenosu vln je pocitově podstatně komfortnější než předchozí generace."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "comparisonTable",
+          "heading": "Srovnání: Originální Ultherapy® Prime vs. běžné kopie",
+          "intro": "Trh je zaplaven levnými přístroji označovanými obecně jako „HIFU“. Zde je důvod, proč v Clinic by JuditH pracujeme výhradně s certifikovaným originálem:",
+          "columns": [
+            {
+              "label": "Parametr"
+            },
+            {
+              "label": "Originální Ultherapy® Prime"
+            },
+            {
+              "label": "Běžné neznačkové přístroje (HIFU)"
+            }
+          ],
+          "rows": [
+            {
+              "cells": [
+                {
+                  "text": "Certifikace bezpečnosti"
+                },
+                {
+                  "text": "Přísná americká certifikace FDA a CE Class III"
+                },
+                {
+                  "text": "Často bez klinického ověření a certifikací"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "text": "Vizualizace tkáně (DeepSEE™)"
+                },
+                {
+                  "text": "ANO – lékař vidí vrstvy kůže v reálném čase"
+                },
+                {
+                  "text": "NE – aplikace probíhá „naslepo“"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "text": "Riziko poškození nervů / popálení"
+                },
+                {
+                  "text": "Minimální díky přímé kontrole hloubky"
+                },
+                {
+                  "text": "Vysoké riziko popálení kůže či zasažení kosti"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "text": "Počet potřebných návštěv"
+                },
+                {
+                  "text": "Pouze 1 ošetření s dlouhodobým efektem"
+                },
+                {
+                  "text": "Nutnost 3–5 opakování s nejistým výsledkem"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "text": "Klinické studie"
+                },
+                {
+                  "text": "Více než 50 nezávislých lékařských studií"
+                },
+                {
+                  "text": "Minimum nebo žádné doložené studie"
+                }
+              ]
+            }
+          ],
+          "highlightColumn": 2
+        },
+        {
+          "blockType": "textSection",
+          "heading": "Jaké partie dokáže Ultherapy® Prime ošetřit?",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "block",
+                  "version": 2,
+                  "format": "",
+                  "fields": {
+                    "id": "a117c31f9f02a2419b4ae247",
+                    "blockName": "",
+                    "blockType": "iconList",
+                    "heading": null,
+                    "items": [
+                      {
+                        "id": "5eae040d6b759152afda138a",
+                        "title": "Lower Face",
+                        "subtitle": "Zpevnění spodních kontur",
+                        "text": "Pozvednutí povadlých tváří, zpevnění linie spodní čelisti (jawline) a vyrýsování ostrých rysů obličeje."
+                      },
+                      {
+                        "id": "4a0eac488946b96865bfa37d",
+                        "title": "Chin & Double Chin",
+                        "subtitle": "Podbradek a linie brady",
+                        "text": "Odstranění nevzhledného podbradku a redukce povolené tkáně pod bradou."
+                      },
+                      {
+                        "id": "38bd45fe0d3e2bdfcd6a4690",
+                        "title": "Brow Lift",
+                        "subtitle": "Pozvednutí obočí a otevření očí",
+                        "text": "Neinvazivní zvednutí linie obočí, vyhlazení jemných vrásek očního okolí a odstranění unaveného výrazu."
+                      },
+                      {
+                        "id": "8e492cfc56fbd08d50e5ed23",
+                        "title": "Neck Lift",
+                        "subtitle": "Vyhlazení krku",
+                        "text": "Zpevnění povolené kůže na krku a redukce vodorovných vrásek."
+                      },
+                      {
+                        "id": "57252527ec211203bd504214",
+                        "title": "Decollete",
+                        "subtitle": "Revitalizace dekoltu",
+                        "text": "Vyhlazení hlubších vrásčitých vějířků v oblasti hrudníku způsobených spánkem na boku a sluncem."
+                      },
+                      {
+                        "id": "6857a5a35151b35e49229ed5",
+                        "title": "Full Face",
+                        "subtitle": "Kompletní neinvazivní facelift",
+                        "text": "Celkové zpevnění všech partií obličeje a podbradku pro maximální omlazující efekt v rámci jedné návštěvy."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "blockType": "quote",
+          "heading": "Reálná zkušenost a světová reference",
+          "text": "Vždycky jsem pevně věřila v sílu energie, a proto jsem nadšená ze své zkušenosti s Ultherapy® Prime. Je to pokročilá péče, která využívá mikrofokusovaný ultrazvuk a zobrazení tkáně v reálném čase. Dává mi přirozeně vypadající lifting, který vydrží rok i déle. Ultherapy® Prime působí přesně ve správných vrstvách pokožky, aktivuje regenerační potenciál a zvyšuje mou vlastní tvorbu kolagenu. Nejlepší na tom je, že jde o jediné sezení a není potřeba žádná rekonvalescence.",
+          "author": "Salma Hayek",
+          "role": "globální ambasadorka Ultherapy® Prime"
+        },
+        {
+          "blockType": "textSection",
+          "heading": "Jak probíhá ošetření v Clinic by JuditH?",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "list",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Osobní konzultace:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Zhodnotíme elasticitu vaší pleti, určíme vhodné zóny a naplánujeme přesný počet ultrazvukových linií.",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 1
+                    },
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Přesné zacílení s DeepSEE™:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Na pokožku naneseme ultrazvukový gel a pomocí sondy promítneme strukturu tkáně na obrazovku.",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 2
+                    },
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Aplikace mikropulzů:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Hlavice vysílá cílené tepelné impulzy do hloubky 1,5 mm, 3,0 mm a 4,5 mm. Ošetření trvá 30 až 90 minut dle rozsahu partie.",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 3
+                    },
+                    {
+                      "type": "listitem",
+                      "version": 1,
+                      "format": "",
+                      "indent": 0,
+                      "direction": "ltr",
+                      "children": [
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": "Ihned zpět do života:",
+                          "format": 1,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        },
+                        {
+                          "type": "text",
+                          "version": 1,
+                          "text": " Kůže může být bezprostředně po zákroku lehce narůžovělá, což během 1–2 hodin zcela odezní. Můžete se okamžitě nalíčit a pokračovat v denním programu.",
+                          "format": 0,
+                          "detail": 0,
+                          "mode": "normal",
+                          "style": ""
+                        }
+                      ],
+                      "value": 4
+                    }
+                  ],
+                  "listType": "number",
+                  "tag": "ol",
+                  "start": 1
+                }
+              ]
+            }
+          }
         },
         {
           "blockType": "textSection",
@@ -2440,12 +3286,47 @@
               ]
             }
           }
+        },
+        {
+          "blockType": "textSection",
+          "heading": "Ceník a zvýhodněné balíčky ošetření",
+          "content": {
+            "root": {
+              "type": "root",
+              "version": 1,
+              "format": "",
+              "indent": 0,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "version": 1,
+                  "format": "",
+                  "indent": 0,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "version": 1,
+                      "text": "Cena ošetření se odvíjí od velikosti ošetřované zóny a přesného počtu aplikovaných linií. Při vstupní konzultaci obdržíte přesný cenový návrh přizpůsobený anatomii vaší tváře.",
+                      "format": 2,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": ""
+                    }
+                  ],
+                  "textFormat": 0,
+                  "textStyle": ""
+                }
+              ]
+            }
+          }
         }
       ],
       "seo": {
-        "title": null,
-        "description": null,
-        "keywords": null
+        "title": "Ultherapy® Prime Praha | Neinvazivní lifting | Clinic by JuditH",
+        "description": "Originální Ultherapy® Prime v Praze. Zpevnění kontur a lifting SMAS bez operace a rekonvalescence. Jediné ošetření s FDA a DeepSEE™. Rezervujte si konzultaci.",
+        "keywords": "Ultherapy Prime Praha, Ultherapy Praha, neinvazivní lifting obličeje, ultrazvukový lifting Praha, neinvazivní facelift, zpevnění podbradku, lifting obočí bez operace, SMAS lifting Praha"
       },
       "category": null,
       "parent": "pristrojove-osetreni",

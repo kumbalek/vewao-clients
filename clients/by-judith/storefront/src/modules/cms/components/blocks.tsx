@@ -2,12 +2,9 @@ import Image from "next/image"
 
 import { cmsMediaUrl, listCmsNews, type CmsBlock } from "@lib/cms/client"
 import CmsRichText from "./cms-rich-text"
+import { CategoryProducts, ComparisonTable, ProductCard, QuoteFigure } from "./shared-sections"
 import type { LexicalNode, LexicalState } from "@lib/cms/lexical"
-import { getRegion } from "@lib/data/regions"
-import { listProducts } from "@lib/data/products"
 import { ButtonLink, Container, Heading, MediaFrame, Section, Text } from "@modules/design-system"
-import ProductPreview from "@modules/products/components/product-preview"
-import { getCategoryByHandle } from "@lib/data/categories"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 import EditLink from "./edit-link"
@@ -110,15 +107,11 @@ async function CmsBlockView({ block, context, h1 = false }: { block: CmsBlock; c
     }
     case "productFeature": {
       const handle = typeof block.product === "object" ? block.product.handle : null
-      const region = await getRegion(context.countryCode)
-      const product = handle && region
-        ? (await listProducts({ countryCode: context.countryCode, queryParams: { handle, limit: 1 } })).response.products[0]
-        : null
-      if (!product || !region) return null
+      if (!handle) return null
       return (
         <Section spacing="md">
           <Container width="content" className="grid items-center gap-8 small:grid-cols-[1fr_2fr]">
-            <ProductPreview product={product} region={region} />
+            <ProductCard countryCode={context.countryCode} handle={handle} />
             {block.note && <Text size="lead">{block.note}</Text>}
           </Container>
         </Section>
@@ -129,70 +122,21 @@ async function CmsBlockView({ block, context, h1 = false }: { block: CmsBlock; c
         <Section spacing="md">
           <Container width="text" className="flex flex-col gap-6">
             {block.heading && <Heading level={2} size="lg">{block.heading}</Heading>}
-            <figure className="flex flex-col gap-4 rounded-card bg-surface p-8 small:p-10" data-testid="cms-quote">
-              <blockquote className="whitespace-pre-line text-lg italic leading-8 text-ink">„{block.text}“</blockquote>
-              <figcaption className="text-sm text-ink-subtle">
-                <span className="font-medium text-ink">{block.author}</span>
-                {block.role && <>, {block.role}</>}
-              </figcaption>
-            </figure>
+            <QuoteFigure text={block.text} author={block.author} role={block.role} />
           </Container>
         </Section>
       )
-    case "comparisonTable": {
-      const highlight = (block.highlightColumn ?? 0) - 1
+    case "comparisonTable":
       return (
         <Section spacing="md">
           <Container width="content" className="flex flex-col gap-6">
             {block.heading && <Heading level={2} size="lg">{block.heading}</Heading>}
             {block.intro && <Text tone="subtle" className="max-w-3xl">{block.intro}</Text>}
-            <div className="overflow-x-auto" data-testid="cms-comparison">
-              <table className="w-full min-w-[36rem] border-collapse text-left text-sm small:text-base">
-                <thead>
-                  <tr>
-                    {block.columns.map((column, index) => (
-                      <th
-                        key={column.id ?? index}
-                        scope="col"
-                        className={`border-b border-line p-3 font-medium ${index === highlight ? "rounded-t-2xl bg-surface text-ink" : "text-ink-subtle"}`}
-                      >
-                        {column.label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {block.rows.map((row, rowIndex) => (
-                    <tr key={row.id ?? rowIndex}>
-                      {row.cells.map((cell, index) =>
-                        index === 0 ? (
-                          <th key={cell.id ?? index} scope="row" className="border-b border-line p-3 align-top font-medium text-ink">
-                            {cell.text}
-                          </th>
-                        ) : (
-                          <td key={cell.id ?? index} className={`border-b border-line p-3 align-top ${index === highlight ? "bg-surface font-medium text-ink" : "text-ink-subtle"}`}>
-                            {cell.text}
-                          </td>
-                        )
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ComparisonTable columns={block.columns} rows={block.rows} highlightColumn={block.highlightColumn} />
           </Container>
         </Section>
       )
-    }
-    case "productRail": {
-      const region = await getRegion(context.countryCode)
-      const category = region ? await getCategoryByHandle([block.category]).catch(() => undefined) : undefined
-      if (!region || !category?.id) return null
-      const { response } = await listProducts({
-        countryCode: context.countryCode,
-        queryParams: { category_id: [category.id], limit: block.limit ?? 8 },
-      })
-      if (!response.products.length) return null
+    case "productRail":
       return (
         <Section spacing="md">
           <Container width="page" className="flex flex-col gap-8">
@@ -206,17 +150,10 @@ async function CmsBlockView({ block, context, h1 = false }: { block: CmsBlock; c
                 )}
               </div>
             )}
-            <ul className="grid grid-cols-1 gap-x-6 gap-y-8 xsmall:grid-cols-2 small:grid-cols-3 medium:grid-cols-4" data-testid="cms-product-rail">
-              {response.products.map((product) => (
-                <li key={product.id}>
-                  <ProductPreview product={product} region={region} />
-                </li>
-              ))}
-            </ul>
+            <CategoryProducts countryCode={context.countryCode} category={block.category} limit={block.limit} />
           </Container>
         </Section>
       )
-    }
     case "ctaBand": {
       const href = internal(block.buttonHref)
       return (

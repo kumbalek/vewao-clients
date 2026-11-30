@@ -4,7 +4,7 @@ import { markdownToLexical, type LexicalState } from "./markdown-lexical.ts"
 
 /**
  * Payload rich text (Lexical) from a little Markdown, for content files
- * (procedures, microsites): blocks separated by blank lines, each a paragraph,
+ * (procedures): blocks separated by blank lines, each a paragraph,
  * a "## "/"### " heading, a "- " bullet list or a "1. " numbered list, with
  * **bold** and *italic* inside. A part may instead be an icon list, the
  * storefront's "Seznam s ikonami" block (vewao-clients#101).

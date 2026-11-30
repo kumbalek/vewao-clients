@@ -686,6 +686,62 @@ export interface Procedure {
             blockName?: string | null;
             blockType: 'preparation';
           }
+        | {
+            heading?: string | null;
+            text: string;
+            author: string;
+            /**
+             * Např. herečka a zpěvačka.
+             */
+            role?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            intro?: string | null;
+            columns: {
+              label: string;
+              id?: string | null;
+            }[];
+            rows: {
+              cells: {
+                text: string;
+                id?: string | null;
+              }[];
+              id?: string | null;
+            }[];
+            /**
+             * Např. 2 = druhý sloupec, naše nabídka.
+             */
+            highlightColumn?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'comparisonTable';
+          }
+        | {
+            product: number | Product;
+            note?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'productFeature';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Např. gold-edition, acute, ultherapy.
+             */
+            category: string;
+            limit?: number | null;
+            /**
+             * Např. Zobrazit celou řadu. Prázdné = bez odkazu.
+             */
+            linkLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'productRail';
+          }
       )[]
     | null;
   /**
@@ -1280,6 +1336,60 @@ export interface ProceduresSelect<T extends boolean = true> {
                     text?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              author?: T;
+              role?: T;
+              id?: T;
+              blockName?: T;
+            };
+        comparisonTable?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              columns?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    cells?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              highlightColumn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        productFeature?:
+          | T
+          | {
+              product?: T;
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        productRail?:
+          | T
+          | {
+              heading?: T;
+              category?: T;
+              limit?: T;
+              linkLabel?: T;
               id?: T;
               blockName?: T;
             };

@@ -3,23 +3,90 @@ import CmsRichText from "@modules/cms/components/cms-rich-text"
 import type { ProcedureSection } from "@lib/util/procedures"
 import { Prose } from "@modules/common/components/rich-text"
 import { Card, Heading, Text } from "@modules/design-system"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { CategoryProducts, ComparisonTable, ProductCard, QuoteFigure } from "@modules/cms/components/shared-sections"
 
 /**
  * A procedure or category page's content sections (CMS blocks, #43). Each
  * block has one component here, so editors fill in content and never style it.
  */
-export default function ProcedureSections({ sections }: { sections: ProcedureSection[] }) {
+export default function ProcedureSections({
+  sections,
+  countryCode = "cz",
+}: {
+  sections: ProcedureSection[]
+  /** For the product sections' prices and links. */
+  countryCode?: string
+}) {
   return (
     <div className="flex flex-col gap-12" data-testid="procedure-sections">
       {sections.map((section, index) => (
-        <ProcedureSectionView key={section.id ?? index} section={section} />
+        <ProcedureSectionView key={section.id ?? index} section={section} countryCode={countryCode} />
       ))}
     </div>
   )
 }
 
-function ProcedureSectionView({ section }: { section: ProcedureSection }) {
+function ProcedureSectionView({ section, countryCode }: { section: ProcedureSection; countryCode: string }) {
   switch (section.blockType) {
+    // The microsites' sections (vewao-clients#103), sized for the text column.
+    case "quote":
+      return (
+        <section className="flex flex-col gap-4">
+          {section.heading && (
+            <Heading level={2} size="md">
+              {section.heading}
+            </Heading>
+          )}
+          <QuoteFigure text={section.text} author={section.author} role={section.role} />
+        </section>
+      )
+
+    case "comparisonTable":
+      return (
+        <section className="flex flex-col gap-4">
+          {section.heading && (
+            <Heading level={2} size="md">
+              {section.heading}
+            </Heading>
+          )}
+          {section.intro && <Text>{section.intro}</Text>}
+          <ComparisonTable columns={section.columns} rows={section.rows} highlightColumn={section.highlightColumn} />
+        </section>
+      )
+
+    case "productFeature": {
+      const handle = typeof section.product === "object" ? section.product?.handle : null
+      if (!handle) return null
+      return (
+        <section className="grid items-center gap-6 xsmall:grid-cols-[minmax(0,16rem)_1fr]">
+          <ProductCard countryCode={countryCode} handle={handle} />
+          {section.note && <Text size="lead">{section.note}</Text>}
+        </section>
+      )
+    }
+
+    case "productRail":
+      return (
+        <section className="flex flex-col gap-6">
+          {(section.heading || section.linkLabel) && (
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              {section.heading && (
+                <Heading level={2} size="md">
+                  {section.heading}
+                </Heading>
+              )}
+              {section.linkLabel && (
+                <LocalizedClientLink href={`/categories/${section.category}`} className="text-sm underline underline-offset-4">
+                  {section.linkLabel}
+                </LocalizedClientLink>
+              )}
+            </div>
+          )}
+          <CategoryProducts countryCode={countryCode} category={section.category} limit={section.limit} column />
+        </section>
+      )
+
     case "textSection":
       return (
         <section className="flex flex-col gap-4">
