@@ -19,6 +19,18 @@ export type ArticleImage = {
   height?: number | null
 }
 
+/** Which part of a cropped image stays visible (vewao-clients#97). */
+export type ImagePosition = "center" | "top" | "bottom" | "left" | "right"
+
+/** Tailwind needs the class names spelled out. */
+export const imagePositionClass: Record<ImagePosition, string> = {
+  center: "object-center",
+  top: "object-top",
+  bottom: "object-bottom",
+  left: "object-left",
+  right: "object-right",
+}
+
 export type Article = {
   id: number
   slug: string
@@ -28,6 +40,7 @@ export type Article = {
   /** Topic names, lower-case ("atopický ekzém"). */
   topics: string[]
   image: ArticleImage | null
+  imagePosition: ImagePosition
   gallery: ArticleImage[]
   body: LexicalState
 }
@@ -46,6 +59,7 @@ function toArticle(doc: CmsArticle): Article {
     publishedAt: doc.publishedAt ?? null,
     topics: (doc.topics ?? []).flatMap((topic) => (typeof topic === "object" ? [topic.name] : [])),
     image: image(doc.image),
+    imagePosition: doc.imagePosition ?? "center",
     gallery: (doc.gallery ?? []).flatMap((media) => image(media) ?? []),
     body: doc.body ?? null,
   }

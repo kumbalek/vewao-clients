@@ -255,7 +255,8 @@ test("the footer shows the real contact details and no placeholders", async ({
     "alt",
     "Podporované platební metody: Comgate, Visa, Mastercard, Google Pay a Apple Pay"
   )
-  // No placeholders: the brand text, social links and newsletter are not in this version (owner, 2026-11-22).
+  // No placeholders: the brand text and social links are not in this version (owner, 2026-11-22).
   await expect(footer.locator("[data-placeholder]")).toHaveCount(0)
-  await expect(footer.getByText("Newsletter", { exact: false })).toHaveCount(0)
+  // The newsletter sign-up is (#98, owner 2026-11-30).
+  await expect(footer.getByRole("textbox", { name: "Adresa pro novinky" })).toBeVisible()
 })

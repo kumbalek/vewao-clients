@@ -110,10 +110,10 @@ test.describe("the magazine from the CMS", () => {
     await expect(body.locator("strong").first()).toHaveText("Jak jste se k nám dostala?")
     await expect(body.getByRole("link", { name: "doporučení" })).toHaveAttribute("rel", /noopener/)
 
-    // No newsletter provider yet: the sign-up is a marked placeholder, not a fake form.
+    // The newsletter sign-up (#98): a real form, no placeholder.
     const newsletter = page.getByRole("complementary", { name: "Chcete zasílat magazín?" })
-    await expect(newsletter.locator("[data-placeholder]")).toHaveCount(1)
-    await expect(newsletter.getByRole("textbox")).toHaveCount(0)
+    await expect(newsletter.locator("[data-placeholder]")).toHaveCount(0)
+    await expect(newsletter.getByRole("textbox", { name: "Adresa pro novinky" })).toBeVisible()
 
     // An article sharing the "akupunktura" topic comes first.
     const related = page.getByRole("region", { name: "Související články" })

@@ -2,12 +2,10 @@ import { clx } from "@medusajs/ui"
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
-import { bookingPath } from "content/site"
 import { getBaseURL } from "@lib/util/env"
 import { breadcrumbs, type Located } from "@lib/util/procedures"
 import EditLink from "@modules/cms/components/edit-link"
 import Breadcrumbs from "@modules/common/components/breadcrumbs"
-import { Placeholder } from "@modules/common/components/placeholder"
 import ProcedureCard from "@modules/clinic/components/procedure-card"
 import ProcedureSections from "@modules/clinic/components/procedure-sections"
 import { ButtonLink, Card, Heading, MediaFrame, Section, Text } from "@modules/design-system"
@@ -49,7 +47,7 @@ export default async function ProcedureTemplate({
       </Section>
 
       <Section spacing="md">
-        <div className="grid items-start gap-10 small:grid-cols-[3fr_2fr] small:gap-16">
+        <div className="grid items-start gap-10 small:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] small:gap-16">
           <Card tone="outline" className={clx("small:order-last", pinBox && "small:sticky small:top-28")}>
             <Heading level={1} size="lg">
               {procedure.title}
@@ -69,14 +67,14 @@ export default async function ProcedureTemplate({
                 ))}
               </dl>
             )}
-            <div className="mt-8 flex flex-col items-center gap-3">
-              <ButtonLink href={bookingPath} size="lg" fullWidth>
-                {procedure.ctaLabel || t("bookProcedure")}
-              </ButtonLink>
-              <Placeholder compact className="text-sm">
-                {t("voucher")}
-              </Placeholder>
-            </div>
+            {/* Only the button an editor placed (owner, 2026-11-30): no booking yet. */}
+            {procedure.ctaLabel && procedure.ctaHref && (
+              <div className="mt-8">
+                <ButtonLink href={procedure.ctaHref} size="lg" fullWidth data-testid="procedure-cta">
+                  {procedure.ctaLabel}
+                </ButtonLink>
+              </div>
+            )}
             {prices.length > 0 && (
               <div className="mt-8">
                 <Heading level={2} size="sm">
@@ -94,7 +92,8 @@ export default async function ProcedureTemplate({
             )}
           </Card>
 
-          <div className="flex flex-col gap-10">
+          {/* min-w-0: a wide comparison table scrolls in its box instead of widening the page. */}
+          <div className="flex min-w-0 flex-col gap-10">
             {procedure.image && (
               <MediaFrame ratio="landscape">
                 <Image
@@ -112,7 +111,7 @@ export default async function ProcedureTemplate({
                 {procedure.perex}
               </Text>
             )}
-            {procedure.sections.length > 0 && <ProcedureSections sections={procedure.sections} />}
+            {procedure.sections.length > 0 && <ProcedureSections sections={procedure.sections} countryCode={countryCode} />}
           </div>
         </div>
       </Section>

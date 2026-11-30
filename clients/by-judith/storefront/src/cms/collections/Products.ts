@@ -42,7 +42,25 @@ export const Products: CollectionConfig = {
     { name: 'title', label: 'Název (z Medusy)', type: 'text', required: true, access: { update: medusaField }, admin: { readOnly: true } },
     shareLinkField(productPath, 'handle'),
     { name: 'subtitle', label: 'Podnadpis', type: 'textarea', access: { update: editorField }, admin: { description: 'Krátký text pod názvem produktu.' } },
-    { name: 'description', label: 'Popis', type: 'richText', access: { update: editorField } },
+    // Split on the owner's request, 2026-11-30 (vewao-clients#100): the short text
+    // stays beside the buy button, the main one runs full width under both columns.
+    {
+      name: 'description',
+      label: 'Krátký popis',
+      type: 'richText',
+      access: { update: editorField },
+      admin: { description: 'Vpravo pod tlačítkem Do košíku. Pár vět o tom, co produkt je a komu pomůže.' },
+    },
+    {
+      name: 'mainDescription',
+      label: 'Hlavní popis',
+      type: 'richText',
+      access: { update: editorField },
+      admin: {
+        description:
+          'Celá šířka stránky pod fotografií a nákupem, nad souvisejícími produkty. Sem patří podrobný text a seznamy s ikonami (např. klíčové složky).',
+      },
+    },
     { name: 'dosage', label: 'Doporučené dávkování', type: 'richText', access: { update: editorField } },
     {
       name: 'ingredients',

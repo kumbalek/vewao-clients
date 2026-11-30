@@ -31,6 +31,7 @@ export type ProcedureEntry = Page & {
   categoryId: number | null
   parentId: number | null
   ctaLabel: string | null
+  ctaHref: string | null
   annotation: string | null
   annotationLink: string | null
   priceSummary: string | null

@@ -1,8 +1,9 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { useTranslations } from "next-intl"
 
+import Checkbox from "@modules/common/components/checkbox"
 import Input from "@modules/common/components/input"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -19,7 +20,10 @@ type Props = {
 const Register = ({ setCurrentView }: Props) => {
   const t = useTranslations("signIn")
   const tAccount = useTranslations("account")
+  const tNewsletter = useTranslations("newsletter")
   const [message, formAction] = useActionState(signup, null)
+  // Unticked by default: newsletter consent is opt-in (#98).
+  const [newsletter, setNewsletter] = useState(false)
 
   return (
     <div
@@ -72,6 +76,16 @@ const Register = ({ setCurrentView }: Props) => {
             minLength={MIN_PASSWORD_LENGTH}
             data-testid="password-input"
           />
+          <div className="mt-2">
+            <Checkbox
+              id="register-newsletter"
+              label={tNewsletter("registerCheckbox")}
+              name="newsletter"
+              checked={newsletter}
+              onChange={() => setNewsletter((value) => !value)}
+              data-testid="register-newsletter-checkbox"
+            />
+          </div>
         </div>
         <ErrorMessage
           error={typeof message === "string" ? tAccount(message === "registerFailed" ? "registerFailed" : "error") : null}

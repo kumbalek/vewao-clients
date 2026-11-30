@@ -142,6 +142,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Samostatné stránky na /cz/<slug>, např. microsity pro kampaně. Úvodní blok na začátku je nadpis stránky (H1); bez něj je nadpisem Název.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -149,7 +151,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * Např. o-nas. Stránka bude na /cz/cms/<slug>.
+   * Např. ultherapy. Stránka bude na /cz/<slug>.
    */
   slug: string;
   /**
@@ -192,10 +194,37 @@ export interface Page {
           }
         | {
             heading?: string | null;
-            limit?: number | null;
+            text: string;
+            author: string;
+            /**
+             * Např. herečka a zpěvačka.
+             */
+            role?: string | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'newsList';
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            intro?: string | null;
+            columns: {
+              label: string;
+              id?: string | null;
+            }[];
+            rows: {
+              cells: {
+                text: string;
+                id?: string | null;
+              }[];
+              id?: string | null;
+            }[];
+            /**
+             * Např. 2 = druhý sloupec, naše nabídka.
+             */
+            highlightColumn?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'comparisonTable';
           }
         | {
             product: number | Product;
@@ -204,8 +233,53 @@ export interface Page {
             blockName?: string | null;
             blockType: 'productFeature';
           }
+        | {
+            heading?: string | null;
+            /**
+             * Např. gold-edition, acute, ultherapy.
+             */
+            category: string;
+            limit?: number | null;
+            /**
+             * Např. Zobrazit celou řadu. Prázdné = bez odkazu.
+             */
+            linkLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'productRail';
+          }
+        | {
+            heading?: string | null;
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'newsList';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            buttonLabel: string;
+            buttonHref: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBand';
+          }
       )[]
     | null;
+  seo?: {
+    /**
+     * Nejvýš kolem 60 znaků. Prázdné = nadpis stránky.
+     */
+    title?: string | null;
+    /**
+     * Nejvýš kolem 155 znaků. Prázdné = perex.
+     */
+    description?: string | null;
+    /**
+     * Podklad pro SEO od copywritera; na web se nevypisují.
+     */
+    keywords?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -248,7 +322,28 @@ export interface Product {
    * Krátký text pod názvem produktu.
    */
   subtitle?: string | null;
+  /**
+   * Vpravo pod tlačítkem Do košíku. Pár vět o tom, co produkt je a komu pomůže.
+   */
   description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Celá šířka stránky pod fotografií a nákupem, nad souvisejícími produkty. Sem patří podrobný text a seznamy s ikonami (např. klíčové složky).
+   */
+  mainDescription?: {
     root: {
       type: string;
       children: {
@@ -343,6 +438,10 @@ export interface Article {
    */
   excerpt?: string | null;
   image?: (number | null) | Media;
+  /**
+   * Karta v magazínu obrázek ořízne. Vyberte, která část má zůstat vidět, např. „Nahoru“, aby obličeje nebyly useknuté.
+   */
+  imagePosition?: ('center' | 'top' | 'bottom' | 'left' | 'right') | null;
   body: {
     root: {
       type: string;
@@ -587,15 +686,75 @@ export interface Procedure {
             blockName?: string | null;
             blockType: 'preparation';
           }
+        | {
+            heading?: string | null;
+            text: string;
+            author: string;
+            /**
+             * Např. herečka a zpěvačka.
+             */
+            role?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            intro?: string | null;
+            columns: {
+              label: string;
+              id?: string | null;
+            }[];
+            rows: {
+              cells: {
+                text: string;
+                id?: string | null;
+              }[];
+              id?: string | null;
+            }[];
+            /**
+             * Např. 2 = druhý sloupec, naše nabídka.
+             */
+            highlightColumn?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'comparisonTable';
+          }
+        | {
+            product: number | Product;
+            note?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'productFeature';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Např. gold-edition, acute, ultherapy.
+             */
+            category: string;
+            limit?: number | null;
+            /**
+             * Např. Zobrazit celou řadu. Prázdné = bez odkazu.
+             */
+            linkLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'productRail';
+          }
       )[]
     | null;
   /**
-   * Např. Objednat se na tradiční akupunkturu. Prázdné = Rezervovat.
+   * Např. Koupit jako dárkový poukaz.
    */
   ctaLabel?: string | null;
+  /**
+   * Např. /products/<handle poukazu>. Tlačítko se ukáže, jen když je vyplněný text i odkaz.
+   */
+  ctaHref?: string | null;
   annotation?: string | null;
   /**
-   * Např. Více o vstupní diagnostice TČM →
+   * Např. Více o vstupní diagnostice TCM →
    */
   annotationLink?: string | null;
   /**
@@ -944,11 +1103,39 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        newsList?:
+        quote?:
           | T
           | {
               heading?: T;
-              limit?: T;
+              text?: T;
+              author?: T;
+              role?: T;
+              id?: T;
+              blockName?: T;
+            };
+        comparisonTable?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              columns?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    cells?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              highlightColumn?: T;
               id?: T;
               blockName?: T;
             };
@@ -960,6 +1147,41 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        productRail?:
+          | T
+          | {
+              heading?: T;
+              category?: T;
+              limit?: T;
+              linkLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        newsList?:
+          | T
+          | {
+              heading?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ctaBand?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              buttonLabel?: T;
+              buttonHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        keywords?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -977,6 +1199,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   shareLink?: T;
   excerpt?: T;
   image?: T;
+  imagePosition?: T;
   body?: T;
   gallery?: T;
   sourceUrl?: T;
@@ -1116,8 +1339,63 @@ export interface ProceduresSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        quote?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              author?: T;
+              role?: T;
+              id?: T;
+              blockName?: T;
+            };
+        comparisonTable?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              columns?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    cells?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              highlightColumn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        productFeature?:
+          | T
+          | {
+              product?: T;
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        productRail?:
+          | T
+          | {
+              heading?: T;
+              category?: T;
+              limit?: T;
+              linkLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   ctaLabel?: T;
+  ctaHref?: T;
   annotation?: T;
   annotationLink?: T;
   priceSummary?: T;
@@ -1167,6 +1445,7 @@ export interface ProductsSelect<T extends boolean = true> {
   shareLink?: T;
   subtitle?: T;
   description?: T;
+  mainDescription?: T;
   dosage?: T;
   ingredients?: T;
   information?: T;

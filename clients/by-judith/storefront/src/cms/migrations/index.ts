@@ -3,6 +3,11 @@ import * as migration_20261022_144915_magazin from './20261022_144915_magazin';
 import * as migration_20261104_225908_procedures from './20261104_225908_procedures';
 import * as migration_20261112_144334_product_texts from './20261112_144334_product_texts';
 import * as migration_20261123_004929_sales from './20261123_004929_sales';
+import * as migration_20261130_142531_article_image_position from './20261130_142531_article_image_position';
+import * as migration_20261130_145344_product_main_description from './20261130_145344_product_main_description';
+import * as migration_20261130_211208_pages_microsites from './20261130_211208_pages_microsites';
+import * as migration_20261130_213247_procedure_cta_href from './20261130_213247_procedure_cta_href';
+import * as migration_20261130_214448_procedure_microsite_sections from './20261130_214448_procedure_microsite_sections';
 
 export const migrations = [
   {
@@ -28,6 +33,31 @@ export const migrations = [
   {
     up: migration_20261123_004929_sales.up,
     down: migration_20261123_004929_sales.down,
-    name: '20261123_004929_sales'
+    name: '20261123_004929_sales',
+  },
+  {
+    up: migration_20261130_142531_article_image_position.up,
+    down: migration_20261130_142531_article_image_position.down,
+    name: '20261130_142531_article_image_position',
+  },
+  {
+    up: migration_20261130_145344_product_main_description.up,
+    down: migration_20261130_145344_product_main_description.down,
+    name: '20261130_145344_product_main_description',
+  },
+  {
+    up: migration_20261130_211208_pages_microsites.up,
+    down: migration_20261130_211208_pages_microsites.down,
+    name: '20261130_211208_pages_microsites',
+  },
+  {
+    up: migration_20261130_213247_procedure_cta_href.up,
+    down: migration_20261130_213247_procedure_cta_href.down,
+    name: '20261130_213247_procedure_cta_href',
+  },
+  {
+    up: migration_20261130_214448_procedure_microsite_sections.up,
+    down: migration_20261130_214448_procedure_microsite_sections.down,
+    name: '20261130_214448_procedure_microsite_sections'
   },
 ];

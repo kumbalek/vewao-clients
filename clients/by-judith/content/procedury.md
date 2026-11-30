@@ -1,5 +1,11 @@
 # Procedury: texty od copywritera, strukturované
 
+> **Nahrazeno 2026-11-30:** aktuální texty od copywritera a nová struktura
+> (podprocedury Injekčních aplikací, Přístrojových ošetření a Plastické
+> chirurgie) jsou v `seed/procedures.json`; do Payloadu je zapisuje
+> `cms:import-procedures` (vewao-clients#43). Tento soubor zůstává jako
+> záznam původních podkladů, adres a otázek.
+
 Zdroj: `texty.md` od copywritera (2026-11-04). Tento soubor obsahuje jen texty
 k procedurám. Obecné texty o značce, týmu a ostatních položkách menu (ceník,
 galerie, magazín, akce, obchodní podmínky) jsou vynechané.

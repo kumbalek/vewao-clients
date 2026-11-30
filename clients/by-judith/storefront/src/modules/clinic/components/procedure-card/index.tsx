@@ -1,15 +1,14 @@
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 
-import { bookingPath } from "content/site"
 import { clip } from "@lib/data/content"
 import type { ProcedureEntry } from "@lib/util/procedures"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { ButtonLink, Heading, MediaFrame, Text } from "@modules/design-system"
 
 /**
- * A procedure on its category or parent page (wireframe 02): its annotation,
- * then book directly or open the detail.
+ * A procedure on its category or parent page (wireframe 02): its annotation
+ * and a link to its detail.
  */
 export default function ProcedureCard({ procedure }: { procedure: ProcedureEntry }) {
   const t = useTranslations("procedures")
@@ -49,10 +48,8 @@ export default function ProcedureCard({ procedure }: { procedure: ProcedureEntry
           </Text>
         )}
       </div>
+      {/* The detail only: no booking button (owner, 2026-11-30). */}
       <div className="flex flex-wrap gap-2 px-2">
-        <ButtonLink href={bookingPath} size="sm" className="flex-1">
-          {t("book")}
-        </ButtonLink>
         <ButtonLink
           href={procedure.href}
           size="sm"

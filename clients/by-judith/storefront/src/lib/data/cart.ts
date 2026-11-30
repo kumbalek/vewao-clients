@@ -345,8 +345,8 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
     if (!formData) {
       throw new Error("No form data found when setting addresses")
     }
-    const cartId = await getCartId()
-    if (!cartId) {
+    const cart = await retrieveCart()
+    if (!cart) {
       throw new Error("No existing cart found when setting addresses")
     }
 
@@ -364,6 +364,9 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         phone: formData.get("shipping_address.phone"),
       },
       email: formData.get("email"),
+      // A guest's "create an account" tick (#99): carried to the order, whose
+      // e-mail then brings a link to set the password.
+      metadata: { ...(cart.metadata ?? {}), create_account: formData.get("create_account") === "on" },
     } as any
 
     const sameAsBilling = formData.get("same_as_billing")

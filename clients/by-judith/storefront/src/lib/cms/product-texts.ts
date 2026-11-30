@@ -19,7 +19,10 @@ export type MedusaProductText = {
 
 export type ProductTexts = {
   subtitle: string | null
+  /** The short description beside the buy button. */
   description: LexicalState
+  /** The full-width description under the photo and the buy box (vewao-clients#100). */
+  mainDescription: LexicalState
   dosage: LexicalState
   ingredients: LexicalState
   information: LexicalState
@@ -115,6 +118,8 @@ export function productTextsFromMedusa(product: MedusaProductText): ProductTexts
   return {
     subtitle: asText(product.subtitle).trim() || null,
     description: lexicalDoc(paragraphs(asText(product.description), /\n\s*\n/)),
+    // Medusa never had one; editors write it in Payload.
+    mainDescription: null,
     dosage: lexicalDoc(paragraphs(asText(metadata.dose), /;/)),
     ingredients: lexicalDoc(
       ingredients.length

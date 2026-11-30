@@ -25,6 +25,8 @@ type ThumbnailProps = {
    * which product cards use too (owner, 2026-11-25).
    */
   ratio?: "portrait" | "product"
+  /** Which part of a cropped photo stays visible, e.g. "object-top". Default: the centre. */
+  imagePositionClass?: string
 }
 
 const SIZES = "(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
@@ -39,6 +41,7 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   alt = "",
   voucherTitle,
   ratio = "portrait",
+  imagePositionClass,
 }) => {
   const initialImage = thumbnail || images?.[0]?.url
 
@@ -66,7 +69,7 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
       {initialImage && voucherTitle ? (
         <VoucherImage src={initialImage} title={voucherTitle} alt={alt} sizes={SIZES} />
       ) : (
-        <ImageOrPlaceholder image={initialImage} size={size} alt={alt} />
+        <ImageOrPlaceholder image={initialImage} size={size} alt={alt} positionClass={imagePositionClass} />
       )}
     </Container>
   )
@@ -76,12 +79,13 @@ const ImageOrPlaceholder = ({
   image,
   size,
   alt,
-}: Pick<ThumbnailProps, "size"> & { image?: string; alt: string }) => {
+  positionClass = "object-center",
+}: Pick<ThumbnailProps, "size"> & { image?: string; alt: string; positionClass?: string }) => {
   return image ? (
     <Image
       src={image}
       alt={alt}
-      className="absolute inset-0 object-cover object-center"
+      className={clx("absolute inset-0 object-cover", positionClass)}
       draggable={false}
       quality={50}
       sizes={SIZES}

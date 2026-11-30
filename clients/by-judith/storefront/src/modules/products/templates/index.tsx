@@ -21,6 +21,9 @@ import StaticVariants from "@modules/products/components/static-variants"
 import { productCategoryPath } from "@lib/util/category-path"
 import type { SaleLabel } from "@lib/util/sale-labels"
 import SaleLabels from "@modules/common/components/sale-labels"
+import { lexicalHasContent } from "@lib/cms/lexical"
+import CmsRichText from "@modules/cms/components/cms-rich-text"
+import { Prose } from "@modules/common/components/rich-text"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -99,6 +102,15 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         </div>
       </div>
       </VariantOptionsProvider>
+      {/* The main description: under both columns and as wide as they are,
+          above the related products (owner, 2026-11-30, vewao-clients#100). */}
+      {lexicalHasContent(texts.mainDescription) && (
+        <section className="content-container" aria-label={t("mainDescription")} data-testid="product-main-description">
+          <Prose className="mx-auto w-full max-w-[952px] border-t border-line pt-10 small:pt-14">
+            <CmsRichText state={texts.mainDescription} />
+          </Prose>
+        </section>
+      )}
       <div
         className="content-container my-16 small:my-32"
         data-testid="related-products-container"
