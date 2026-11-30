@@ -11,7 +11,9 @@
     "V Tradiční čínské medicíně → V tradiční čínské medicíně (2×)",
     "“zvnitřňuje” → „zvnitřňuje“",
     "Morušovník: comma after „zahrad“, closing dash after „Sang Bai Pi“",
-    "Sádrovec (extrakt) → title Sádrovec, subtitle Extrakt"
+    "Sádrovec (extrakt) → title Sádrovec, subtitle Extrakt",
+    "Di Huang → Shu Di Huang (the prepared root, Radix rehmanniae preparata; owner 2026-11-30)",
+    "antimikrobiotickými → antimikrobiálními (2×, owner 2026-11-30)"
   ],
   "heading": "Klíčové složky",
   "products": {
@@ -21,7 +23,7 @@
       { "title": "Schizonepeta tenkolistá", "part": "Extrakt z natě", "latin": "Herba schizonepetae", "chinese": "Jing Jie",
         "text": "Drobná bylina, která se používá v mnoha směsích pro svou schopnost vypudit škodlivinu z povrchových vrstev organismu. Své uplatnění nachází nejen v přípravcích na léčbu sezónních viróz a oslabeného organismu." },
       { "title": "Šácholan olysalý", "part": "Extrakt z květu", "latin": "Flos magnoliae immaturus", "chinese": "Xin Yi Hua",
-        "text": "Nádherné květy u nás rozšířeného keře či stromu jsou účinnou bylinou s protizánětlivými antimikrobiotickými účinky. Je královnou mezi bylinami, které řeší potíže spojené s alergickou rýmou." }
+        "text": "Nádherné květy u nás rozšířeného keře či stromu jsou účinnou bylinou s protizánětlivými antimikrobiálními účinky. Je královnou mezi bylinami, které řeší potíže spojené s alergickou rýmou." }
     ],
     "antistress": [
       { "title": "Děhel čínský", "part": "Extrakt z kořene", "latin": "Angelica sinensis", "chinese": "Dang Gui",
@@ -42,7 +44,7 @@
     "skin": [
       { "title": "Mušlovina", "part": null, "latin": null, "chinese": null,
         "text": "V tradiční čínské medicíně se mušlovina používá k ochlazování horka, rozpouštění hlenu a úpravě oběhu Qi a Krve. Mušlovina má schopnost snížit nadměrné horko v těle, což se může projevovat různými symptomy, které se mohou projevovat až na povrchu kůže.\nHarmonizuje energetické dráhy v těle, což přispívá k celkové rovnováze." },
-      { "title": "Rehmanie lepkavá", "part": "Extrakt z kořene", "latin": "Radix rehmanniae preparata", "chinese": "Di Huang",
+      { "title": "Rehmanie lepkavá", "part": "Extrakt z kořene", "latin": "Radix rehmanniae preparata", "chinese": "Shu Di Huang",
         "text": "Upravený kořen Rehmanie lepkavé je silnou bylinou, která vyživuje tělo a zpomaluje proces stárnutí. Kořen je upravený s vínem, což „zvnitřňuje“ jeho účinek. Často používaná léčivka v rámci různých bylinných směsí." },
       { "title": "Zlatice převislá", "part": "Extrakt z plodu", "latin": "Fructus forsythiae", "chinese": "Lian Qiao",
         "text": "V tradiční čínské medicíně se Zlatice převislá používá jako jedna z padesáti základních bylin. Odstraňuje toxiny." }
@@ -65,7 +67,7 @@
     ],
     "runny-nose-acute": [
       { "title": "Šácholan olysalý", "part": "Extrakt z květu", "latin": "Flos magnoliae immaturus", "chinese": "Xin Yi Hua",
-        "text": "Nádherné květy u nás rozšířeného keře či stromu jsou účinnou bylinou s protizánětlivými antimikrobiotickými účinky." },
+        "text": "Nádherné květy u nás rozšířeného keře či stromu jsou účinnou bylinou s protizánětlivými antimikrobiálními účinky." },
       { "title": "Děhel dahurský", "part": "Extrakt z kořene", "latin": "Radix angelicae dahuricae", "chinese": "Bai Zhi",
         "text": "Extrémně aromatický kořen děhelu si umí poradit odvedením toxinu a je skvělý antioxidant." },
       { "title": "Řepeň sibiřská", "part": "Extrakt z plodu", "latin": "Xanthium sibiricum", "chinese": "Cang Er Zi",
