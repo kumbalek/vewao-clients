@@ -3,6 +3,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
 
 import { highlights, regionOf, toneOf, type Highlight, type Region, type Tone } from "./regions"
+import { DEFAULT_TUNING, type DiamondTuning } from "./tuning"
 
 /**
  * The logo's diamond in WebGL (owner, 2026-11-25): its 30 facets, read from
@@ -24,9 +25,6 @@ import { highlights, regionOf, toneOf, type Highlight, type Region, type Tone } 
 /** The logo's viewBox. */
 const LOGO_W = 156.96
 const LOGO_H = 198.43
-const DEPTH = 10
-/** The bevel, kept inside the facet's outline so the diamond's seams stay closed. */
-const BEVEL = 0.7
 /**
  * A long lens: from far away a raised facet stays over its place instead of
  * spreading out from the diamond's middle, and keeps its size.
@@ -37,26 +35,14 @@ const MARGIN = 1.12
 
 const INTRO_S = 2.1
 const STAGGER_S = 0.04
-/** How high a raised facet rises towards the camera, in logo units (the diamond is 198 tall). */
-const RISE = 34
 const VIEW_AXIS = new THREE.Vector3(0, 0, 1)
-/**
- * The glass: how much of the colour is lit (and shades under the key light),
- * how much glows. Mostly lit, so the light from the top right models the
- * facets; enough glow that the logo's colours stay true (owner, 2026-11-30).
- */
-const GLASS_BASE = 0.55
-const GLASS_GLOW = 0.26
-/**
- * The resting pose, no sway (owner, 2026-11-30): turned right and tipped up,
- * so a raised facet shows its sides and its lift reads clearly.
- */
-const TILT_RIGHT = THREE.MathUtils.degToRad(15)
-const TILT_UP = THREE.MathUtils.degToRad(5)
 
 type Piece = {
   mesh: THREE.Mesh
   material: THREE.MeshPhysicalMaterial
+  /** The outline and colour it is built from, to rebuild it when thickness or edges change. */
+  shape: THREE.Shape
+  color: THREE.Color
   region: Region
   tone: Tone
   home: THREE.Vector3
@@ -69,6 +55,8 @@ type Piece = {
 
 export type DiamondScene = {
   setHighlight: (highlight: Highlight | null) => void
+  /** Applies tuning at once; thickness and edges rebuild the facets. */
+  setTuning: (tuning: DiamondTuning) => void
   dispose: () => void
 }
 
@@ -77,9 +65,16 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 export async function createDiamondScene(
   container: HTMLElement,
   anchor: HTMLElement,
-  options: { svgUrl: string; reducedMotion: boolean; onReady: () => void; onAssembled: () => void }
+  options: {
+    svgUrl: string
+    reducedMotion: boolean
+    onReady: () => void
+    onAssembled: () => void
+    tuning?: DiamondTuning
+  }
 ): Promise<DiamondScene> {
   const svg = await (await fetch(options.svgUrl)).text()
+  let tuning: DiamondTuning = { ...DEFAULT_TUNING, ...options.tuning }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -100,8 +95,8 @@ export async function createDiamondScene(
   // bottom left) and puts its highlight on the upper facets. In logo units,
   // the diamond's centre at the origin. A faint cool fill from the lower left
   // keeps the shadow side's colour; a warm rim from behind lights the bevels.
-  const key = new THREE.PointLight(0xffffff, 4.6, 0, 0)
-  key.position.set(62, 88, 170)
+  const key = new THREE.PointLight(0xffffff, tuning.keyIntensity, 0, 0)
+  key.position.set(tuning.keyX, tuning.keyY, tuning.keyZ)
   const fill = new THREE.DirectionalLight(0xdfe8ff, 0.22)
   fill.position.set(-2, -1, 1.5)
   scene.add(fill)
@@ -111,59 +106,71 @@ export async function createDiamondScene(
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10)
   const diamond = new THREE.Group()
-  diamond.rotation.set(-TILT_UP, TILT_RIGHT, 0)
+  const pose = () =>
+    diamond.rotation.set(-THREE.MathUtils.degToRad(tuning.tiltUp), THREE.MathUtils.degToRad(tuning.tiltRight), 0)
+  pose()
   scene.add(diamond)
   // The key light belongs to the diamond's space (its upper right), not the screen's.
   diamond.add(key)
 
-  // The facets, each centred on itself so it turns about its own middle.
+  // A facet's solid, centred on itself so it turns about its own middle; the
+  // centre does not depend on the thickness or the edges.
+  const facet = (shape: THREE.Shape) => {
+    const depth = Math.max(tuning.thickness, 0.5)
+    // The bevel stays inside the outline (the seams stay closed) and leaves the
+    // facet some flat side.
+    const bevel = Math.min(Math.max(tuning.edgeRoundness, 0), depth / 2 - 0.1)
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+      depth: depth - 2 * bevel,
+      bevelEnabled: bevel > 0,
+      bevelThickness: bevel,
+      bevelSize: bevel,
+      bevelOffset: -bevel,
+      bevelSegments: 3,
+      curveSegments: 16,
+    })
+    // SVG y runs down. Flipping y and z together is a turn, not a mirror, so
+    // faces keep their winding and only the sides facing the camera draw:
+    // two neighbours' shared edge no longer fights itself.
+    geometry.scale(1, -1, -1)
+    geometry.translate(-LOGO_W / 2, LOGO_H / 2, depth / 2)
+    geometry.computeBoundingBox()
+    const home = geometry.boundingBox!.getCenter(new THREE.Vector3())
+    geometry.translate(-home.x, -home.y, -home.z)
+    geometry.computeVertexNormals()
+    return { geometry, home }
+  }
+
   const pieces: Piece[] = []
-  const geometries: THREE.BufferGeometry[] = []
   for (const path of new SVGLoader().parse(svg).paths) {
     const color = path.color.clone()
     const tone = toneOf(`#${color.getHexString()}`)
     for (const shape of SVGLoader.createShapes(path)) {
-      const geometry = new THREE.ExtrudeGeometry(shape, {
-        depth: DEPTH - 2 * BEVEL,
-        bevelEnabled: true,
-        bevelThickness: BEVEL,
-        bevelSize: BEVEL,
-        bevelOffset: -BEVEL,
-        bevelSegments: 2,
-        curveSegments: 16,
-      })
-      // SVG y runs down. Flipping y and z together is a turn, not a mirror, so
-      // faces keep their winding and only the sides facing the camera draw:
-      // two neighbours' shared edge no longer fights itself.
-      geometry.scale(1, -1, -1)
-      geometry.translate(-LOGO_W / 2, LOGO_H / 2, DEPTH / 2)
-      geometry.computeBoundingBox()
-      const home = geometry.boundingBox!.getCenter(new THREE.Vector3())
-      geometry.translate(-home.x, -home.y, -home.z)
-      geometry.computeVertexNormals()
-      geometries.push(geometry)
+      const { geometry, home } = facet(shape)
 
       // The logo's colour comes from the glass's own glow, which lighting does
       // not shift; a dim lit base and the clear coat add the reflections on top.
+      // Polished and reflective: a clear coat, a gem-like index and the
+      // environment's reflections; a touch of metal tints them.
       const material = new THREE.MeshPhysicalMaterial({
-        color: color.clone().multiplyScalar(GLASS_BASE),
+        color: color.clone().multiplyScalar(tuning.base),
         emissive: color,
-        emissiveIntensity: GLASS_GLOW,
-        // Polished and reflective: a mirror-clear coat, a gem-like index and
-        // strong environment reflections; a touch of metal tints them.
-        metalness: 0.1,
-        roughness: 0.16,
+        emissiveIntensity: tuning.glow,
+        metalness: tuning.metalness,
+        roughness: tuning.roughness,
         clearcoat: 1,
-        clearcoatRoughness: 0.04,
+        clearcoatRoughness: tuning.clearcoatRoughness,
         ior: 1.8,
         specularIntensity: 1,
-        envMapIntensity: 1.7,
+        envMapIntensity: tuning.reflections,
       })
       const mesh = new THREE.Mesh(geometry, material)
       diamond.add(mesh)
       pieces.push({
         mesh,
         material,
+        shape,
+        color,
         // In SVG coordinates (y down), as the regions are defined.
         region: regionOf(home.x + LOGO_W / 2, LOGO_H / 2 - home.y),
         tone,
@@ -189,7 +196,7 @@ export async function createDiamondScene(
     const target = anchor.getBoundingClientRect()
     const centreX = target.left - box.left + target.width / 2
     const centreY = target.top - box.top + target.height / 2
-    const pixelsPerUnit = Math.max(Math.min(target.height / (LOGO_H * MARGIN), target.width / (LOGO_W * MARGIN)), 0.01)
+    const pixelsPerUnit = Math.max(Math.min(target.height / (LOGO_H * MARGIN), target.width / (LOGO_W * MARGIN)) * tuning.size, 0.01)
     const fullWidth = 2 * Math.max(centreX, width - centreX)
     const fullHeight = 2 * Math.max(centreY, height - centreY)
     camera.aspect = fullWidth / fullHeight
@@ -263,7 +270,7 @@ export async function createDiamondScene(
 
       // Raised along the diamond's own axis, so it turns with it; shrunk by
       // exactly what coming closer adds, so it keeps its size.
-      const rise = RISE * piece.rise
+      const rise = tuning.raisedHeight * piece.rise
       piece.mesh.position.z += rise
       piece.mesh.scale.setScalar((frame.distance - rise) / frame.distance)
 
@@ -298,12 +305,35 @@ export async function createDiamondScene(
     setHighlight: (next) => {
       highlight = next
     },
+    setTuning: (next) => {
+      const shapeChanged = next.thickness !== tuning.thickness || next.edgeRoundness !== tuning.edgeRoundness
+      const sizeChanged = next.size !== tuning.size
+      tuning = { ...next }
+      pose()
+      key.intensity = tuning.keyIntensity
+      key.position.set(tuning.keyX, tuning.keyY, tuning.keyZ)
+      for (const piece of pieces) {
+        piece.material.color.copy(piece.color).multiplyScalar(tuning.base)
+        piece.material.emissiveIntensity = tuning.glow
+        piece.material.metalness = tuning.metalness
+        piece.material.roughness = tuning.roughness
+        piece.material.clearcoatRoughness = tuning.clearcoatRoughness
+        piece.material.envMapIntensity = tuning.reflections
+        if (shapeChanged) {
+          piece.mesh.geometry.dispose()
+          piece.mesh.geometry = facet(piece.shape).geometry
+        }
+      }
+      if (sizeChanged) fit()
+    },
     dispose: () => {
       cancelAnimationFrame(animation)
       resize.disconnect()
       intersection.disconnect()
-      for (const geometry of geometries) geometry.dispose()
-      for (const piece of pieces) piece.material.dispose()
+      for (const piece of pieces) {
+        piece.mesh.geometry.dispose()
+        piece.material.dispose()
+      }
       environment.dispose()
       pmrem.dispose()
       renderer.dispose()

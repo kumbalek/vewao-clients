@@ -8,6 +8,8 @@ import { ButtonLink } from "@modules/design-system"
 
 import type { DiamondScene } from "./diamond-scene"
 import type { Highlight } from "./regions"
+import { DEFAULT_TUNING, type DiamondTuning } from "./tuning"
+import TuningPanel from "./tuning-panel"
 
 export type DiamondSlide = {
   key: string
@@ -21,6 +23,9 @@ export type DiamondSlide = {
 }
 
 const REDUCED = "(prefers-reduced-motion: reduce)"
+/** The tuning knobs exist only while developing (owner, 2026-11-30). */
+const TUNING = process.env.NODE_ENV !== "production"
+const TUNING_KEY = "diamond-tuning"
 const AUTOPLAY_MS = 6000
 
 /**
@@ -42,6 +47,30 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
   const [assembled, setAssembled] = useState(false)
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(true)
+  const [tuning, setTuning] = useState<DiamondTuning>(DEFAULT_TUNING)
+  const tuningRef = useRef(tuning)
+  tuningRef.current = tuning
+
+  // The values tuned last time, in this browser.
+  useEffect(() => {
+    if (!TUNING) return
+    try {
+      const stored = window.localStorage.getItem(TUNING_KEY)
+      if (stored) setTuning({ ...DEFAULT_TUNING, ...JSON.parse(stored) })
+    } catch {
+      // Storage blocked or a broken value: the defaults stay.
+    }
+  }, [])
+
+  useEffect(() => {
+    sceneRef.current?.setTuning(tuning)
+    if (!TUNING) return
+    try {
+      window.localStorage.setItem(TUNING_KEY, JSON.stringify(tuning))
+    } catch {
+      // Not kept: the knobs still work.
+    }
+  }, [tuning])
 
   // three.js loads after the page, as its own chunk.
   useEffect(() => {
@@ -56,11 +85,16 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           reducedMotion: window.matchMedia(REDUCED).matches,
           onReady: () => !disposed && setDrawing(true),
           onAssembled: () => !disposed && setAssembled(true),
+          tuning: tuningRef.current,
         })
       )
       .then((scene) => {
         if (disposed) scene.dispose()
-        else sceneRef.current = scene
+        else {
+          sceneRef.current = scene
+          // Values that changed while three.js was loading.
+          scene.setTuning(tuningRef.current)
+        }
       })
       // No WebGL: the static logo stays and the carousel shows at once.
       .catch(() => !disposed && setAssembled(true))
@@ -183,6 +217,7 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           </div>
         </div>
       </div>
+      {TUNING && <TuningPanel value={tuning} onChange={setTuning} onReset={() => setTuning(DEFAULT_TUNING)} />}
     </section>
   )
 }
