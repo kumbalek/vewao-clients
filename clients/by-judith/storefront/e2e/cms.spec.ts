@@ -41,7 +41,7 @@ test.describe("cms publishing", () => {
     expect(res.status()).toBe(201)
     pageId = (await res.json()).doc.id
 
-    await page.goto(`/cz/cms/${slug}`)
+    await page.goto(`/cz/${slug}`)
     await expect(
       page.getByText("Stránka kterou hledáte nebyla nalezena.")
     ).toBeVisible()
@@ -54,7 +54,7 @@ test.describe("cms publishing", () => {
       data: { _status: "published" },
     })
 
-    await page.goto(`/cz/cms/${slug}`)
+    await page.goto(`/cz/${slug}`)
     await expect(page.getByRole("heading", { name: "Koncept 1" })).toBeVisible()
     await expect(page.getByTestId("cms-preview-bar")).toHaveCount(0)
     await expect(page.getByTestId("cms-edit-link")).toHaveCount(0)
@@ -70,7 +70,7 @@ test.describe("cms publishing", () => {
       },
     })
 
-    await page.goto(`/cz/cms/${slug}`)
+    await page.goto(`/cz/${slug}`)
     await expect(page.getByText(`E2E novinka ${slug}`)).toBeVisible()
   })
 
@@ -80,7 +80,7 @@ test.describe("cms publishing", () => {
       data: { layout: layout("Koncept 2") },
     })
 
-    await page.goto(`/cz/cms/${slug}`)
+    await page.goto(`/cz/${slug}`)
     await expect(page.getByRole("heading", { name: "Koncept 1" })).toBeVisible()
     await expect(page.getByText("Koncept 2")).toHaveCount(0)
   })
@@ -97,7 +97,7 @@ test.describe("cms publishing", () => {
     const context = await browser.newContext()
     const page = await context.newPage()
     await page.goto(shareLink)
-    await expect(page).toHaveURL(new RegExp(`/cz/cms/${slug}`))
+    await expect(page).toHaveURL(new RegExp(`/cz/${slug}`))
     await expect(page.getByText("Koncept 2")).toBeVisible()
     await expect(page.getByTestId("cms-preview-bar")).toContainText(
       "Náhled konceptu"
@@ -130,7 +130,7 @@ test.describe("cms publishing", () => {
 
     const context = await browser.newContext()
     const page = await context.newPage()
-    await page.goto(`/cz/cms/${slug}`)
+    await page.goto(`/cz/${slug}`)
     await expect(page.getByRole("heading", { name: "Koncept 2" })).toBeVisible()
     await context.close()
   })

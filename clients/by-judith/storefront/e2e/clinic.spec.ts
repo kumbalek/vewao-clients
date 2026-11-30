@@ -57,7 +57,9 @@ test.describe("procedures", () => {
     await expect(page.getByTestId("procedure-perex")).toHaveText("Perex testovací procedury.")
     await expect(page.getByTestId("procedure-sections").locator("strong")).toHaveText("procedury")
     await expect(page.getByRole("heading", { level: 3 })).toContainText(["Diagnostika", "Ošetření"])
-    await expect(page.getByRole("link", { name: "Rezervovat proceduru" })).toHaveAttribute("href", "/cz/content/contact")
+    // No booking button unless an editor places one (owner, 2026-11-30).
+    await expect(page.getByTestId("procedure-cta")).toHaveCount(0)
+    await expect(page.getByRole("main").getByRole("link", { name: /Rezervovat/ })).toHaveCount(0)
 
     // Hidden rows stay in the CMS.
     const prices = page.getByTestId("price-list")
@@ -73,9 +75,13 @@ test.describe("procedures", () => {
 
   test("a procedure lists its sub-procedures; a sub-procedure sits under it", async ({ page }) => {
     await page.goto("/cz/injekcni-aplikace")
-    await expect(page.getByRole("link", { name: "Rezervovat konzultaci" })).toBeVisible()
+    // The editor's button: its own text and link.
+    await expect(page.getByTestId("procedure-cta")).toHaveText("Rezervovat konzultaci")
+    await expect(page.getByTestId("procedure-cta")).toHaveAttribute("href", "/cz/content/contact")
     const offer = page.getByRole("region", { name: "Co vám nabízíme?" })
     await expect(offer.getByTestId("procedure-card").getByRole("heading", { level: 3 })).toHaveText(["Modelace rtů"])
+    // Cards link to the detail only, no booking.
+    await expect(offer.getByRole("link", { name: /Rezervovat/ })).toHaveCount(0)
 
     await page.goto("/cz/modelace-rtu")
     await expect(page.getByRole("link", { name: "Západní medicína" }).first()).toHaveAttribute("href", "/cz/zapadni-medicina")
