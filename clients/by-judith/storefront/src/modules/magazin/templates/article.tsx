@@ -1,16 +1,15 @@
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
-import { footer } from "content/site"
 import CmsRichText from "@modules/cms/components/cms-rich-text"
 import { articleImage, imagePositionClass, listArticles, type Article } from "@lib/data/magazin"
 import { relatedArticles } from "@lib/util/magazin"
 import Breadcrumbs from "@modules/common/components/breadcrumbs"
-import { CopyText } from "@modules/common/components/placeholder"
 import { Prose } from "@modules/common/components/rich-text"
 import EditLink from "@modules/cms/components/edit-link"
 import { Card, Container, Heading, MediaFrame, Section, Text } from "@modules/design-system"
 import ArticleCard, { ArticleMeta } from "@modules/magazin/components/article-card"
+import NewsletterForm from "@modules/newsletter/components/newsletter-form"
 
 
 /** Magazine article (wireframe 08, article layout). `edit`: a CMS preview with edit links. */
@@ -105,8 +104,9 @@ export default async function ArticleTemplate({ article, edit = false }: { artic
             {t("newsletterTitle")}
           </Heading>
           <Text size="sm" tone="subtle" className="mt-2">
-            <CopyText value={footer.newsletter} />
+            {t("newsletterText")}
           </Text>
+          <NewsletterForm source="magazin" className="mt-4" />
         </Card>
       </Container>
 

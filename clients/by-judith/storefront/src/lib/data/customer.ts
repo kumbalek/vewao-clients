@@ -3,6 +3,7 @@
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
 import { MIN_PASSWORD_LENGTH } from "@lib/util/password"
+import { requestNewsletter } from "./newsletter"
 import { HttpTypes } from "@medusajs/types"
 import { revalidateTag } from "next/cache"
 import { redirect } from "next/navigation"
@@ -99,6 +100,12 @@ export async function signup(_currentState: unknown, formData: FormData) {
 
     await transferCart()
 
+    // The newsletter tick (#98) only sends the confirmation e-mail; a failure
+    // there must not fail the registration.
+    if (formData.get("newsletter") === "on") {
+      await requestNewsletter(customerForm.email, "registration")
+    }
+
     return createdCustomer
   } catch {
     return "registerFailed"
@@ -158,6 +165,40 @@ export async function resetPassword(
   } catch (error) {
     return (error as { status?: number }).status === 401 ? "invalid" : "error"
   }
+}
+
+export type AccountSetupState = "short" | "invalid" | "exists" | "error" | null
+
+/**
+ * Creates the account ordered at checkout (#99) from the e-mailed link: the
+ * platform makes the login and the customer and moves the order to it, then
+ * the customer is signed in with the new password.
+ */
+export async function completeAccountSetup(_state: AccountSetupState, formData: FormData): Promise<AccountSetupState> {
+  const token = String(formData.get("token") ?? "")
+  const password = String(formData.get("password") ?? "")
+  const countryCode = String(formData.get("countryCode") ?? "cz")
+  if (password.length < MIN_PASSWORD_LENGTH) return "short"
+  if (!token) return "invalid"
+  let email: string
+  try {
+    ;({ email } = await sdk.client.fetch<{ email: string }>("/store/account-setup", {
+      method: "POST",
+      body: { token, password },
+    }))
+  } catch (error) {
+    const status = (error as { status?: number }).status
+    return status === 409 ? "exists" : status === 400 ? "invalid" : "error"
+  }
+  try {
+    const loginToken = await sdk.auth.login("customer", "emailpass", { email, password })
+    await setAuthToken(loginToken as string)
+    const customerCacheTag = await getCacheTag("customers")
+    revalidateTag(customerCacheTag, { expire: 0 })
+  } catch {
+    // The account exists; signing in by hand still works.
+  }
+  redirect(`/${countryCode}/account`)
 }
 
 export async function signout(countryCode: string) {

@@ -3,9 +3,10 @@ import { getTranslations } from "next-intl/server"
 import { listArticles } from "@lib/data/magazin"
 import { articleTags, selectArticles } from "@lib/util/magazin"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { Heading, Section, Text, buttonClasses } from "@modules/design-system"
+import { Card, Heading, Section, Text, buttonClasses } from "@modules/design-system"
 import ArticleCard, { FeaturedArticle } from "@modules/magazin/components/article-card"
 import TagFilter from "@modules/magazin/components/tag-filter"
+import NewsletterForm from "@modules/newsletter/components/newsletter-form"
 
 function pageHref(tag: string | undefined, page: number) {
   const params = new URLSearchParams()
@@ -43,6 +44,21 @@ export default async function MagazinOverview({ tag, page }: { tag?: string; pag
           <FeaturedArticle article={selection.featured} />
         </Section>
       )}
+
+      {/* Newsletter sign-up between the newest article and the rest (owner, 2026-11-30, #98). */}
+      <Section spacing="md" width="page" className="pb-0 small:pb-0" aria-labelledby="magazin-newsletter">
+        <Card className="grid items-center gap-4 small:grid-cols-2 small:gap-12">
+          <div>
+            <Heading id="magazin-newsletter" level={2} size="md">
+              {t("newsletterTitle")}
+            </Heading>
+            <Text size="sm" tone="subtle" className="mt-2">
+              {t("newsletterText")}
+            </Text>
+          </div>
+          <NewsletterForm source="magazin" />
+        </Card>
+      </Section>
 
       <Section spacing="lg" width="page">
         {selection.items.length > 0 ? (

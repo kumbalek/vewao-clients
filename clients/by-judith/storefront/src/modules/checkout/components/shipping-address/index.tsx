@@ -5,6 +5,7 @@ import Input from "@modules/common/components/input"
 import { mapKeys } from "lodash"
 import React, { useEffect, useMemo, useState } from "react"
 import { useTranslations } from "next-intl"
+import { Text } from "@modules/design-system"
 import AddressSelect from "../address-select"
 // import CountrySelect from "../country-select"
 
@@ -32,6 +33,7 @@ const ShippingAddress = ({
     "shipping_address.phone": cart?.shipping_address?.phone || "",
     email: cart?.email || "",
   })
+  const [createAccount, setCreateAccount] = useState(cart?.metadata?.create_account === true)
 
   const countriesInRegion = useMemo(
     () => cart?.region?.countries?.map((c) => c.iso_2),
@@ -215,6 +217,23 @@ const ShippingAddress = ({
           data-testid="shipping-phone-input"
         />
       </div>
+      {/* A guest can have an account made with the order; the password is set
+          from an e-mailed link afterwards (owner, 2026-11-30, #99). */}
+      {!customer && (
+        <div className="mb-4 flex flex-col gap-1">
+          <Checkbox
+            id="create-account"
+            label={t("createAccount")}
+            name="create_account"
+            checked={createAccount}
+            onChange={() => setCreateAccount((value) => !value)}
+            data-testid="create-account-checkbox"
+          />
+          <Text size="xs" tone="muted" className="pl-6">
+            {t("createAccountHint")}
+          </Text>
+        </div>
+      )}
     </>
   )
 }
