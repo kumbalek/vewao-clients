@@ -24,7 +24,7 @@ export default async function MagazinOverview({ tag, page }: { tag?: string; pag
 
   return (
     <>
-      <Section spacing="md" className="pb-0 small:pb-0">
+      <Section spacing="md" width="page" className="pb-0 small:pb-0">
         <Heading level={1} size="display">
           {t("title")}
         </Heading>
@@ -39,14 +39,15 @@ export default async function MagazinOverview({ tag, page }: { tag?: string; pag
       </Section>
 
       {selection.featured && (
-        <Section spacing="md" className="pb-0 small:pb-0">
+        <Section spacing="md" width="page" className="pb-0 small:pb-0">
           <FeaturedArticle article={selection.featured} />
         </Section>
       )}
 
-      <Section spacing="lg">
+      <Section spacing="lg" width="page">
         {selection.items.length > 0 ? (
-          <ul className="grid gap-x-6 gap-y-12 xsmall:grid-cols-2 small:grid-cols-3">
+          // The shop's product grid (store/templates/paginated-products), so cards match in size (#97).
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-8 xsmall:grid-cols-2 small:grid-cols-3 medium:grid-cols-4">
             {selection.items.map((article) => (
               <li key={article.id}>
                 <ArticleCard article={article} headingLevel={2} />

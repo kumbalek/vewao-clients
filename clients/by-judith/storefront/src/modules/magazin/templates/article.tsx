@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server"
 
 import { footer } from "content/site"
 import CmsRichText from "@modules/cms/components/cms-rich-text"
-import { articleImage, listArticles, type Article } from "@lib/data/magazin"
+import { articleImage, imagePositionClass, listArticles, type Article } from "@lib/data/magazin"
 import { relatedArticles } from "@lib/util/magazin"
 import Breadcrumbs from "@modules/common/components/breadcrumbs"
 import { CopyText } from "@modules/common/components/placeholder"
@@ -18,7 +18,8 @@ export default async function ArticleTemplate({ article, edit = false }: { artic
   const t = await getTranslations("magazin")
   const image = articleImage(article)
   const gallery = article.gallery
-  const related = relatedArticles(await listArticles(), article)
+  // Four, one row of the shop's grid (#97).
+  const related = relatedArticles(await listArticles(), article, 4)
 
   return (
     <article>
@@ -56,7 +57,14 @@ export default async function ArticleTemplate({ article, edit = false }: { artic
               />
             ) : (
               <div className="relative aspect-[4/3]">
-                <Image src={image.url} alt={image.alt ?? ""} fill priority sizes="768px" className="object-cover" />
+                <Image
+                  src={image.url}
+                  alt={image.alt ?? ""}
+                  fill
+                  priority
+                  sizes="768px"
+                  className={`object-cover ${imagePositionClass[article.imagePosition]}`}
+                />
               </div>
             )}
           </MediaFrame>
@@ -103,11 +111,11 @@ export default async function ArticleTemplate({ article, edit = false }: { artic
       </Container>
 
       {related.length > 0 && (
-        <Section spacing="lg" aria-labelledby="related-articles">
+        <Section spacing="lg" width="page" aria-labelledby="related-articles">
           <Heading id="related-articles" level={2} size="lg">
             {t("related")}
           </Heading>
-          <ul className="mt-8 grid gap-x-6 gap-y-12 xsmall:grid-cols-2 small:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-8 xsmall:grid-cols-2 small:grid-cols-3 medium:grid-cols-4">
             {related.map((item) => (
               <li key={item.id}>
                 <ArticleCard article={item} />

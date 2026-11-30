@@ -32,6 +32,7 @@ export type CmsArticle = {
   topics?: (CmsTopic | number)[] | null
   excerpt?: string | null
   image?: CmsMedia | number | null
+  imagePosition?: "center" | "top" | "bottom" | "left" | "right" | null
   body?: LexicalState
   gallery?: (CmsMedia | number)[] | null
   createdAt: string

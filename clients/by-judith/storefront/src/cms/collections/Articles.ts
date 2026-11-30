@@ -47,6 +47,25 @@ export const Articles: CollectionConfig = {
       admin: { description: 'Úvod pod nadpisem a text na kartě článku. Bez perexu karta ukáže začátek textu.' },
     },
     { name: 'image', label: 'Hlavní obrázek', type: 'upload', relationTo: 'media' },
+    {
+      // Cards crop the image to the shop's portrait format; faces must stay in (vewao-clients#97).
+      name: 'imagePosition',
+      label: 'Zarovnání obrázku',
+      type: 'select',
+      defaultValue: 'center',
+      options: [
+        { label: 'Na střed', value: 'center' },
+        { label: 'Nahoru', value: 'top' },
+        { label: 'Dolů', value: 'bottom' },
+        { label: 'Vlevo', value: 'left' },
+        { label: 'Vpravo', value: 'right' },
+      ],
+      admin: {
+        description:
+          'Karta v magazínu obrázek ořízne. Vyberte, která část má zůstat vidět, např. „Nahoru“, aby obličeje nebyly useknuté.',
+        condition: (data) => Boolean(data?.image),
+      },
+    },
     { name: 'body', label: 'Text článku', type: 'richText', required: true },
     { name: 'gallery', label: 'Galerie', type: 'upload', relationTo: 'media', hasMany: true },
     {

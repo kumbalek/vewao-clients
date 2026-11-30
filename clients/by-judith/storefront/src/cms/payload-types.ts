@@ -343,6 +343,10 @@ export interface Article {
    */
   excerpt?: string | null;
   image?: (number | null) | Media;
+  /**
+   * Karta v magazínu obrázek ořízne. Vyberte, která část má zůstat vidět, např. „Nahoru“, aby obličeje nebyly useknuté.
+   */
+  imagePosition?: ('center' | 'top' | 'bottom' | 'left' | 'right') | null;
   body: {
     root: {
       type: string;
@@ -977,6 +981,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   shareLink?: T;
   excerpt?: T;
   image?: T;
+  imagePosition?: T;
   body?: T;
   gallery?: T;
   sourceUrl?: T;
