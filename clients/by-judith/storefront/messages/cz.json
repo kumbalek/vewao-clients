@@ -445,5 +445,14 @@
     "confirmInvalid": "Odkaz je neplatný nebo vypršel. Přihlaste se k odběru prosím znovu.",
     "toHome": "Zpět na úvodní stránku",
     "registerCheckbox": "Chci odebírat novinky"
+  },
+  "diamondHero": {
+    "label": "Naše nabídka",
+    "slideOf": "{index} z {total}",
+    "show": "Zobrazit nabídku",
+    "previous": "Předchozí",
+    "next": "Další",
+    "pause": "Zastavit přepínání",
+    "play": "Spustit přepínání"
   }
 }

@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
 import { isShopOnly } from "@lib/site-mode"
+import DiamondHero from "@modules/home/components/diamond-hero"
 import ShopFront from "@modules/home/templates/shop-front"
 import HeroAnimation from "@modules/landing/components/hero-animation"
 
@@ -21,5 +22,12 @@ export default async function Home(props: { params: Promise<{ countryCode: strin
     const { countryCode } = await props.params
     return <ShopFront countryCode={countryCode} />
   }
-  return <HeroAnimation />
+  // Polishing on localhost (owner, 2026-11-30): the diamond hero from the
+  // prototype branch above the doctor's scroll story.
+  return (
+    <>
+      <DiamondHero />
+      <HeroAnimation belowContent />
+    </>
+  )
 }

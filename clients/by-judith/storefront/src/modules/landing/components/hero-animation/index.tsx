@@ -119,7 +119,14 @@ const ClaimBlock = ({
  * The landing hero: a frame sequence of the clinic's lead doctor whose gaze is
  * driven by the claims scrolling past her. See ../../README.md.
  */
-const HeroAnimation = () => {
+/**
+ * `belowContent`: another section opens the page above the story (the diamond
+ * hero, polished on localhost 2026-11-30), so the story neither slides under
+ * the header nor turns it transparent.
+ */
+const HeroAnimation = ({ belowContent = false }: { belowContent?: boolean } = {}) => {
+  const placement = belowContent ? "[--stage:100svh]" : underHeader
+  const overlay = belowContent ? {} : { "data-header-overlay": "" }
   const t = useTranslations("layout")
 
   const sectionRef = useRef<HTMLElement>(null)
@@ -185,8 +192,8 @@ const HeroAnimation = () => {
       <section
         data-testid="landing-hero"
         data-motion="reduced"
-        data-header-overlay=""
-        className={`relative bg-black ${underHeader}`}
+        {...overlay}
+        className={`relative bg-black ${placement}`}
       >
         {BEATS.map((beat, index) => (
           <div key={beat.id}>
@@ -198,7 +205,7 @@ const HeroAnimation = () => {
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-              {index === 0 && <HeaderScrim />}
+              {index === 0 && !belowContent && <HeaderScrim />}
             </div>
 
             <div className="mx-auto w-full max-w-8xl px-6 py-16 small:px-12 small:py-24">
@@ -218,8 +225,8 @@ const HeroAnimation = () => {
       ref={sectionRef}
       data-testid="landing-hero"
       data-motion="full"
-      data-header-overlay=""
-      className={`relative bg-black ${underHeader}`}
+      {...overlay}
+      className={`relative bg-black ${placement}`}
     >
       {/* The stage. The only thing that is pinned. */}
       <div
@@ -261,7 +268,7 @@ const HeroAnimation = () => {
           style={{ opacity: direction === "west" ? 0.09 : 0 }}
         />
 
-        <HeaderScrim />
+        {!belowContent && <HeaderScrim />}
 
         {/* Mobile scrim: long and multi-stop, so it never reads as a video player. */}
         <div
