@@ -17,6 +17,7 @@
     "dp:extract": "node --experimental-strip-types extract-dp.ts",
     "dp:texts": "node --experimental-strip-types dp-texts.ts",
     "herbs:texts": "node --experimental-strip-types herbs-texts.ts",
+    "procedures:payload": "node --experimental-strip-types procedures-payload.ts",
     "novinky:setup": "node --experimental-strip-types setup-novinky.ts",
     "catalogue:setup": "node --experimental-strip-types setup-catalogue.ts",
     "test": "node --experimental-strip-types --test pricing.test.ts extract-dp.test.ts magazin/*.test.ts content/*.test.ts payload/*.test.ts",
