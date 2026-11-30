@@ -62,10 +62,10 @@ test("legacy Medusa texts become Payload fields", () => {
 
 test("missing or non-text Medusa values give empty fields", () => {
   assert.deepEqual(productTextsFromMedusa({ subtitle: null, description: "  ", metadata: { dose: 3, ingredients: [] } }), {
-    subtitle: null, description: null, dosage: null, ingredients: null, information: null,
+    subtitle: null, description: null, mainDescription: null, dosage: null, ingredients: null, information: null,
   })
   assert.deepEqual(productTextsFromMedusa({}), {
-    subtitle: null, description: null, dosage: null, ingredients: null, information: null,
+    subtitle: null, description: null, mainDescription: null, dosage: null, ingredients: null, information: null,
   })
 })
 
