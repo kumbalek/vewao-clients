@@ -12,12 +12,13 @@ import { highlights, regionOf, toneOf, type Highlight, type Region, type Tone } 
  * phones). Each carousel slide raises one group of facets out of the diamond
  * towards the camera; they keep their size and shape, and nothing fades.
  *
- * The diamond is one rigid, opaque object: it sways as a whole, and the depth
+ * The diamond is one rigid, opaque object, at rest tilted towards the light;
+ * the depth
  * buffer, not per-object sorting, decides what is in front. Glass here is
  * polished, not see-through: transmission in WebGL shows only what is behind
  * the diamond (the cream backdrop), which would wash out the logo's colours
  * and make raised facets look like holes. The gloss is a clear coat, a studio
- * environment's reflections and bevelled edges that catch them as it sways.
+ * environment's reflections and bevelled edges that catch the top-right light.
  */
 
 /** The logo's viewBox. */
@@ -39,9 +40,19 @@ const STAGGER_S = 0.04
 /** How high a raised facet rises towards the camera, in logo units (the diamond is 198 tall). */
 const RISE = 34
 const VIEW_AXIS = new THREE.Vector3(0, 0, 1)
-/** The glass: how much of the colour is lit (and shades as it turns), how much glows. */
-const GLASS_BASE = 0.26
-const GLASS_GLOW = 0.7
+/**
+ * The glass: how much of the colour is lit (and shades under the key light),
+ * how much glows. Mostly lit, so the light from the top right models the
+ * facets; enough glow that the logo's colours stay true (owner, 2026-11-30).
+ */
+const GLASS_BASE = 0.55
+const GLASS_GLOW = 0.26
+/**
+ * The resting pose, no sway (owner, 2026-11-30): turned right and tipped up,
+ * so a raised facet shows its sides and its lift reads clearly.
+ */
+const TILT_RIGHT = THREE.MathUtils.degToRad(15)
+const TILT_UP = THREE.MathUtils.degToRad(5)
 
 type Piece = {
   mesh: THREE.Mesh
@@ -83,14 +94,27 @@ export async function createDiamondScene(
   const pmrem = new THREE.PMREMGenerator(renderer)
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   scene.environment = environment
-  // A key light from the top left for the bevels' glints.
-  const key = new THREE.DirectionalLight(0xffffff, 1.1)
-  key.position.set(-1, 1.6, 2.2)
-  scene.add(key)
+  // Dramatic light from the top right. The facets lie in one plane, which a
+  // directional light would light evenly; a point light just in front of the
+  // upper right instead falls off across the diamond (bright top right, darker
+  // bottom left) and puts its highlight on the upper facets. In logo units,
+  // the diamond's centre at the origin. A faint cool fill from the lower left
+  // keeps the shadow side's colour; a warm rim from behind lights the bevels.
+  const key = new THREE.PointLight(0xffffff, 4.6, 0, 0)
+  key.position.set(62, 88, 170)
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.22)
+  fill.position.set(-2, -1, 1.5)
+  scene.add(fill)
+  const rim = new THREE.DirectionalLight(0xfff1d6, 1.6)
+  rim.position.set(1.6, 2.2, -2.4)
+  scene.add(rim)
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10)
   const diamond = new THREE.Group()
+  diamond.rotation.set(-TILT_UP, TILT_RIGHT, 0)
   scene.add(diamond)
+  // The key light belongs to the diamond's space (its upper right), not the screen's.
+  diamond.add(key)
 
   // The facets, each centred on itself so it turns about its own middle.
   const pieces: Piece[] = []
@@ -125,13 +149,15 @@ export async function createDiamondScene(
         color: color.clone().multiplyScalar(GLASS_BASE),
         emissive: color,
         emissiveIntensity: GLASS_GLOW,
-        metalness: 0,
-        roughness: 0.12,
+        // Polished and reflective: a mirror-clear coat, a gem-like index and
+        // strong environment reflections; a touch of metal tints them.
+        metalness: 0.1,
+        roughness: 0.16,
         clearcoat: 1,
-        clearcoatRoughness: 0.03,
-        ior: 1.5,
+        clearcoatRoughness: 0.04,
+        ior: 1.8,
         specularIntensity: 1,
-        envMapIntensity: 1,
+        envMapIntensity: 1.7,
       })
       const mesh = new THREE.Mesh(geometry, material)
       diamond.add(mesh)
@@ -152,7 +178,7 @@ export async function createDiamondScene(
 
   // The camera's axis runs through the diamond's middle, wherever the anchor
   // puts it in the hero: the canvas is a window into a larger view centred on
-  // the diamond. So raised facets rise straight up from it, and the sway turns
+  // the diamond. So raised facets rise straight up from it, and its tilt turns
   // it about its own middle.
   const frame = { left: 1, right: 1, top: 1, bottom: 1, distance: 1 }
   const fit = () => {
@@ -221,13 +247,6 @@ export async function createDiamondScene(
     // Damped approach to the targets; immediate with reduced motion.
     const follow = options.reducedMotion ? 1 : 1 - Math.exp(-dt * 5)
 
-    // Once whole, a slow sway of the diamond as one: the raised facets show
-    // their height, and the glass its reflections.
-    if (!options.reducedMotion && elapsed > introEnd) {
-      const idle = (elapsed - introEnd) * 0.5
-      diamond.rotation.y = Math.sin(idle) * 0.22
-      diamond.rotation.x = Math.sin(idle * 0.7) * 0.08
-    }
 
     for (const piece of pieces) {
       const raised = highlight !== null && highlights(highlight, piece)
