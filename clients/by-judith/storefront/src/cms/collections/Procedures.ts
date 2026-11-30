@@ -116,7 +116,7 @@ export const Procedures: CollectionConfig = {
           description: 'Krátké představení na stránce kategorie, u podprocedur na stránce nadřazené procedury.',
           fields: [
             { name: 'annotation', label: 'Anotace', type: 'textarea' },
-            { name: 'annotationLink', label: 'Text odkazu', type: 'text', admin: { description: 'Např. Více o vstupní diagnostice TČM →' } },
+            { name: 'annotationLink', label: 'Text odkazu', type: 'text', admin: { description: 'Např. Více o vstupní diagnostice TCM →' } },
           ],
         },
         {

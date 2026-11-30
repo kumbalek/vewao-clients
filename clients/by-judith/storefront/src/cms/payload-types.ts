@@ -620,7 +620,7 @@ export interface Procedure {
   ctaLabel?: string | null;
   annotation?: string | null;
   /**
-   * Např. Více o vstupní diagnostice TČM →
+   * Např. Více o vstupní diagnostice TCM →
    */
   annotationLink?: string | null;
   /**

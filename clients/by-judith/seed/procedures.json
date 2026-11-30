@@ -2,7 +2,7 @@
   "source": "Copywriter's Google Doc with the updated procedure texts (16LRi10XOpdA3ciC4brwkwlG31SNoFFVuWtL45HEDFk8), read 2026-11-30; structure from its \"Základní struktura\"",
   "notes": [
     "Slugs follow the owner's rule of 2026-11-05 (bbclinic.cz addresses where a page matches, no -praha suffix; content/procedury.md → Adresy).",
-    "Not imported: the PPC microsites (diagnostika TČM, Ultherapy® Prime), O nás, Judita Halvová, MUDr. Boris Jegorov, Herbs by JuditH; Frakční laser (no text); prices (none in the document).",
+    "Not imported: the PPC microsites (diagnostika TCM, Ultherapy® Prime), O nás, Judita Halvová, MUDr. Boris Jegorov, Herbs by JuditH; Frakční laser (no text); prices (none in the document).",
     "Written here, not in the document: the categories' menu descriptions and the annotation of Biostimulace a mezoterapie; Blefaroplastika's annotation is the document's plastic-surgery annotation, shortened. The other annotations quote the document."
   ],
   "corrections": [
@@ -11,7 +11,7 @@
     "péši o vlasy → péči o vlasy",
     "biorevotalizačního → biorevitalizačního",
     "choupků → chloupků",
-    "Revoluční metoda v TCM → v TČM",
+    "TCM → TCM throughout: the shop writes the English abbreviation everywhere (owner, 2026-11-30)",
     "Vám → vám",
     "Vyšetření pulzu, jazyka → Vyšetření pulzu a jazyka.",
     "jehož cílem je odstranění známek únavy, úleva od funkčních potíží a navrátit → odstranit známky únavy, ulevit od funkčních potíží a navrátit",
@@ -25,16 +25,16 @@
     {
       "slug": "tradicni-cinska-medicina",
       "name": "Východní medicína",
-      "menuDescription": "Diagnostika TČM, akupunktura a fytoterapie na míru",
+      "menuDescription": "Diagnostika TCM, akupunktura a fytoterapie na míru",
       "title": "Tradiční čínská medicína: Obnova vnitřní rovnováhy a zdraví organismu",
-      "perex": "Tradiční čínská medicína (TČM) nahlíží na lidské tělo jako na dokonale propojený systém. Pokud se objeví nemoc, bolest, chronický zánět nebo kožní reakce, jde o volání těla o pomoc kvůli narušené rovnováze. U nás v Acupuncture by JuditH nevnímáme symptomy jako nepřítele, kterého je nutné pouze potlačit. Hledáme skutečný pramen potíží a pomáháme organismu nastartovat jeho vlastní samoozdravné procesy.",
+      "perex": "Tradiční čínská medicína (TCM) nahlíží na lidské tělo jako na dokonale propojený systém. Pokud se objeví nemoc, bolest, chronický zánět nebo kožní reakce, jde o volání těla o pomoc kvůli narušené rovnováze. U nás v Acupuncture by JuditH nevnímáme symptomy jako nepřítele, kterého je nutné pouze potlačit. Hledáme skutečný pramen potíží a pomáháme organismu nastartovat jeho vlastní samoozdravné procesy.",
       "seo": {
         "title": "Tradiční čínská medicína Praha | By JuditH",
-        "description": "Celostní východní medicína na klinice v Praze. Odhalte a vyřešte vnitřní příčiny nemocí, ekzémů a únavy díky diagnostice TČM, akupunktuře a fytoterapii."
+        "description": "Celostní východní medicína na klinice v Praze. Odhalte a vyřešte vnitřní příčiny nemocí, ekzémů a únavy díky diagnostice TCM, akupunktuře a fytoterapii."
       },
       "sections": [
         { "type": "text", "heading": "Jak východní medicína pomáhá?",
-          "markdown": "TČM dosahuje mimořádných výsledků u chronických stavů, kde běžná medicína často nabízí pouze dočasná řešení v podobě kortikoidů či analgetik. Naší doménou je léčba atopických ekzémů, akné, alopecie, gynekologických potíží, nespavosti, trávicích obtíží i chronické únavy. Stejně tak poskytujeme empatickou doprovodnou péči pro posílení vitality pacientů procházejících náročnou konvenční léčbou." }
+          "markdown": "TCM dosahuje mimořádných výsledků u chronických stavů, kde běžná medicína často nabízí pouze dočasná řešení v podobě kortikoidů či analgetik. Naší doménou je léčba atopických ekzémů, akné, alopecie, gynekologických potíží, nespavosti, trávicích obtíží i chronické únavy. Stejně tak poskytujeme empatickou doprovodnou péči pro posílení vitality pacientů procházejících náročnou konvenční léčbou." }
       ]
     },
     {
@@ -56,21 +56,21 @@
   "procedures": [
     {
       "slug": "diagnostika-tcm",
-      "name": "Diagnostika TČM",
+      "name": "Diagnostika TCM",
       "category": "tradicni-cinska-medicina",
       "annotation": "Než začneme léčit, musíme vaše tělo do hloubky poznat. Komplexní diagnostika zahrnuje podrobný rozbor anamnézy, životního stylu, detailní pulzovou diagnostiku a diagnostiku dle obrazu jazyka. Díky tomu přesně lokalizujeme energetické blokády, patogenní horkost, vlhkost či oslabení klíčových orgánových okruhů.",
-      "annotationLink": "Více o vstupní diagnostice TČM →",
-      "title": "Diagnostika TČM v Praze: Poznejte skutečnou příčinu svých obtíží",
-      "perex": "Západní medicína často rozděluje tělo na jednotlivé orgány a zaměřuje se na potlačení konkrétního příznaku. V Acupuncture by JuditH se na vaše zdraví díváme jako na ucelený příběh. Než navrhneme jakýkoliv terapeutický krok, musíme vaše tělo do hloubky pochopit. Vstupní diagnostika tradiční čínské medicíny (TČM) přímo u Judity Halvové představuje první a nejdůležitější krok na cestě k obnovení vnitřní rovnováhy a trvalého zdraví.",
+      "annotationLink": "Více o vstupní diagnostice TCM →",
+      "title": "Diagnostika TCM v Praze: Poznejte skutečnou příčinu svých obtíží",
+      "perex": "Západní medicína často rozděluje tělo na jednotlivé orgány a zaměřuje se na potlačení konkrétního příznaku. V Acupuncture by JuditH se na vaše zdraví díváme jako na ucelený příběh. Než navrhneme jakýkoliv terapeutický krok, musíme vaše tělo do hloubky pochopit. Vstupní diagnostika tradiční čínské medicíny (TCM) přímo u Judity Halvové představuje první a nejdůležitější krok na cestě k obnovení vnitřní rovnováhy a trvalého zdraví.",
       "seo": {
-        "title": "Diagnostika TČM Praha | Acupuncture by JuditH",
+        "title": "Diagnostika TCM Praha | Acupuncture by JuditH",
         "description": "Vstupní diagnostika tradiční čínské medicíny u Judity Halvové v Praze. Odhalte skutečnou příčinu zdravotních potíží pomocí pulzu, jazyka a celostního rozboru."
       },
       "sections": [
-        { "type": "points", "style": "headings", "heading": "Jak diagnostika TČM funguje? Čtyři pilíře poznání těla",
+        { "type": "points", "style": "headings", "heading": "Jak diagnostika TCM funguje? Čtyři pilíře poznání těla",
           "intro": "V tradiční čínské medicíně nevyužíváme mechanické přístroje, ale léty vytříbené diagnostické metody, které čtou jemné signály lidského těla dříve, než se nerovnováha promění v chronické onemocnění:",
           "points": [
-            ["Diagnostika z pulzu (čtení vnitřního stavu orgánů)", "Pulzová diagnostika na radiálních tepnách zápěstí je vrcholnou disciplínou TČM. Judita Halvová si tuto dovednost prohlubovala během svých stáží přímo v Číně. Pulz odhaluje aktuální stav energie Qi, kvalitu krve, přítomnost patogenní horkosti, chladu, vlhkosti či skrytých zánětů v jednotlivých orgánových okruzích."],
+            ["Diagnostika z pulzu (čtení vnitřního stavu orgánů)", "Pulzová diagnostika na radiálních tepnách zápěstí je vrcholnou disciplínou TCM. Judita Halvová si tuto dovednost prohlubovala během svých stáží přímo v Číně. Pulz odhaluje aktuální stav energie Qi, kvalitu krve, přítomnost patogenní horkosti, chladu, vlhkosti či skrytých zánětů v jednotlivých orgánových okruzích."],
             ["Diagnostika z jazyka (zrcadlo vnitřního prostředí)", "Jazyk je mapou našeho těla. Hodnotíme nejen jeho barvu a tvar, ale také přítomnost rýh, otisků zubů a charakter povlaku. Jazyk poskytuje okamžitý a objektivní důkaz o stavu hydratace, přetížení jater, oslabení sleziny či hromadění toxinů."],
             ["Podrobný anamnestický rozhovor (dotazování)", "Zajímá nás vše, co moderní diagnostika často přehlíží: kvalita vašeho spánku, termoregulace (zda trpíte na studené končetiny nebo vnitřní horkost), úroveň energie během dne, trávení, chuťové preference i emoční zátěž."],
             ["Pozorování a poslech", "Tón hlasu, jas očí, barva a pružnost pleti či struktura vlasů – to vše jsou střípky skládačky, které dotvářejí celkový energetický obraz vašeho organismu."]
@@ -116,12 +116,12 @@
       "category": "tradicni-cinska-medicina",
       "annotation": "Vedle klasické akupunktury nabízíme naši specializaci – permanentní akupunkturu. Žijeme v dynamické době, kdy je čas tou nejvzácnější hodnotou. Běžná akupunktura vyžaduje pravidelné a časté návštěvy. Judita Halvová proto v rámci konceptu Acupuncture by JuditH přináší inovativní řešení pro 21. století: permanentní akupunkturu. Tato metoda kombinuje hloubku tradičního učení s maximálním komfortem pro klienta – poskytuje tělu trvalý léčebný impuls 24 hodin denně po dobu několika týdnů, aniž byste museli trávit hodiny na opakovaných terapiích. Ta působí v těle nepřetržitě až po dobu 60 dní a vyžaduje návštěvu pouze jednou za 1–2 měsíce, což představuje maximálně efektivní péči pro časově vytížené klienty.",
       "annotationLink": "Více o akupunktuře a permanentní akupunktuře →",
-      "title": "Permanentní akupunktura v Praze: Revoluční metoda v TČM",
+      "title": "Permanentní akupunktura v Praze: Revoluční metoda v TCM",
       "perex": "Žijeme v dynamické době a pro moderního člověka je čas tím nejcennějším. Klasická akupunktura vyžaduje pravidelné a časté návštěvy kliniky. Judita Halvová proto přináší metodu, která spojuje hloubku tradičního učení s maximální efektivitou 21. století: permanentní akupunkturu. Tato metoda poskytuje tělu nepřetržitou terapeutickou péči 24 hodin denně po dobu několika týdnů.",
       "seo": {
         "title": "Permanentní akupunktura Praha | Acupuncture by JuditH",
         "description": "Inovativní permanentní akupunktura v Praze. Nepřetržitá stimulace bodů po 60 dní. Aplikace pouze 1× za 1–2 měsíce. Objednejte se.",
-        "keywords": "permanentní akupunktura Praha, TČM, permanentní akupunktura na hubnutí, léčba alopecie, Judita Halvová"
+        "keywords": "permanentní akupunktura Praha, TCM, permanentní akupunktura na hubnutí, léčba alopecie, Judita Halvová"
       },
       "ctaLabel": "Rezervovat termín diagnostiky",
       "sections": [
@@ -150,11 +150,11 @@
       "annotation": "Byliny jsou pilířem vnitřní očisty a regenerace. Judita Halvová staví na originálních recepturách získaných během dlouhodobé praxe u MUDr. Penga přímo v Číně. Pro každého klienta předepisujeme individuální bylinné odvary a směsi z přísně testovaných, certifikovaných surovin, které vyživují krev, čistí tkáně a doplňují životní energii.",
       "annotationLink": "Více o fytoterapii na míru →",
       "title": "Fytoterapie by JuditH: Autentická síla bylinných receptur na míru",
-      "perex": "V tradiční čínské medicíně je bylinná fytoterapie považována za nejhlubší pilíř vnitřní přeměny. Zatímco akupunktura energii v těle směruje a uvolňuje její blokády, byliny mají moc dodat tělu to, co mu chybí – vyživit krev, doplnit esenci a očistit tkáně. Bylinné odvary na míru staví Judita Halvová na původních formulích, které studovala během dlouhodobých odborných stáží přímo u MUDr. Penga v Číně. Jsou individuálně předepisovány každému klientovi na míru, na základě diagnostiky dle TČM.",
+      "perex": "V tradiční čínské medicíně je bylinná fytoterapie považována za nejhlubší pilíř vnitřní přeměny. Zatímco akupunktura energii v těle směruje a uvolňuje její blokády, byliny mají moc dodat tělu to, co mu chybí – vyživit krev, doplnit esenci a očistit tkáně. Bylinné odvary na míru staví Judita Halvová na původních formulích, které studovala během dlouhodobých odborných stáží přímo u MUDr. Penga v Číně. Jsou individuálně předepisovány každému klientovi na míru, na základě diagnostiky dle TCM.",
       "seo": {
         "title": "Bylinná fytoterapie | Herbs by JuditH Praha",
-        "description": "Autentická bylinná fytoterapie a směsi na míru Chinese Herbs Formula by JuditH v Praze. Čisté certifikované byliny TČM pro hloubkovou léčbu a regeneraci.",
-        "keywords": "čínská fytoterapie Praha, Chinese Herbs Formula by JuditH, bylinné odvary TČM, byliny na míru Praha, Judita Halvová byliny, léčivé houby TČM"
+        "description": "Autentická bylinná fytoterapie a směsi na míru Chinese Herbs Formula by JuditH v Praze. Čisté certifikované byliny TCM pro hloubkovou léčbu a regeneraci.",
+        "keywords": "čínská fytoterapie Praha, Chinese Herbs Formula by JuditH, bylinné odvary TCM, byliny na míru Praha, Judita Halvová byliny, léčivé houby TCM"
       },
       "ctaLabel": "Objednat konzultaci k bylinám",
       "sections": [
@@ -168,7 +168,7 @@
         { "type": "points", "style": "headings", "heading": "S čím individuální bylinné směsi pomáhají nejvíce?",
           "points": [
             ["Chronické dermatologické potíže", "Odstraňují vnitřní toxiny a „patogenní horkost“, čistí zažívací trakt a přinášejí dlouhodobou úlevu od těžkých ekzémů, akné v dospělosti, periorální dermatitidy i lupénky."],
-            ["Vnitřní výživa pro růst vlasů", "Dle TČM jsou vlasy odrazem vitality ledvin a dostatku krve. Bylinné směsi vyživují vlasové kořínky zevnitř tam, kde klasické doplňky stravy a produkty na péči o vlasy nestačí."],
+            ["Vnitřní výživa pro růst vlasů", "Dle TCM jsou vlasy odrazem vitality ledvin a dostatku krve. Bylinné směsi vyživují vlasové kořínky zevnitř tam, kde klasické doplňky stravy a produkty na péči o vlasy nestačí."],
             ["Hormonální a gynekologická rovnováha", "Podpora pravidelného cyklu, tlumení projevů PMS, posílení endometria a podpora vitality pro přirozené početí."],
             ["Podpůrná péče pro onkologické pacienty a rekonvalescence", "Pomáháme mírnit vyčerpání organismu způsobené náročnou konvenční léčbou, harmonizujeme žaludek a posilujeme imunitní systém."]
           ] },
