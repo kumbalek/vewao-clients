@@ -2,6 +2,7 @@
   "source": "Copywriter's Google Doc with the updated procedure texts (16LRi10XOpdA3ciC4brwkwlG31SNoFFVuWtL45HEDFk8), read 2026-11-30; structure from its \"Základní struktura\"",
   "notes": [
     "Slugs follow the owner's rule of 2026-11-05 (bbclinic.cz addresses where a page matches, no -praha suffix; content/procedury.md → Adresy).",
+    "No buttons are imported (owner, 2026-11-30: no online booking, vouchers for only some procedures; editors place each button). The document's button texts are kept as ctaSuggestion.",
     "Not imported: the PPC microsites (diagnostika TCM, Ultherapy® Prime), O nás, Judita Halvová, MUDr. Boris Jegorov, Herbs by JuditH; Frakční laser (no text); prices (none in the document).",
     "Written here, not in the document: the categories' menu descriptions and the annotation of Biostimulace a mezoterapie; Blefaroplastika's annotation is the document's plastic-surgery annotation, shortened. The other annotations quote the document."
   ],
@@ -90,7 +91,7 @@
         "description": "Špičková tradiční akupunktura v Praze pod vedením Judity Halvové. Cílené uvolnění bolesti, regulace hormonů, zmírnění stresu a podpora regenerace těla.",
         "keywords": "akupunktura Praha, tradiční akupunktura, léčba akupunkturou Praha, uvolnění bolesti akupunktura, akupunktura pro ženy, Acupuncture by JuditH"
       },
-      "ctaLabel": "Objednat se na tradiční akupunkturu",
+      "ctaSuggestion": "Objednat se na tradiční akupunkturu",
       "sections": [
         { "type": "text", "heading": "Jak akupunktura působí na lidský organismus?",
           "markdown": "Podle tradiční čínské medicíny vzniká každá bolest či nemoc tam, kde došlo k zástavě nebo oslabení toku energie a krve. Z pohledu moderní neurofyziologie stimulace akupunkturních bodů prokazatelně ovlivňuje centrální nervový systém:\n\n- Vyplavuje endorfiny.\n- Zlepšuje lokální mikrocirkulaci a prokrvení tkání.\n- Reguluje autonomní nervový systém (přepíná tělo ze stresového režimu do stavu regenerace a klidu).\n- Moduluje imunitní odpověď a tlumí zánětlivé procesy." },
@@ -123,7 +124,7 @@
         "description": "Inovativní permanentní akupunktura v Praze. Nepřetržitá stimulace bodů po 60 dní. Aplikace pouze 1× za 1–2 měsíce. Objednejte se.",
         "keywords": "permanentní akupunktura Praha, TCM, permanentní akupunktura na hubnutí, léčba alopecie, Judita Halvová"
       },
-      "ctaLabel": "Rezervovat termín diagnostiky",
+      "ctaSuggestion": "Rezervovat termín diagnostiky",
       "sections": [
         { "type": "text", "heading": "Jak metoda permanentní akupunktury funguje?",
           "markdown": "Během krátkého ambulantního ošetření zavádíme pomocí jemné duté mikrojehličky do vybraných akupunkturních bodů miniaturní sterilní vlákno z medicínského materiálu.\n\nZatímco klasická jehlička stimuluje bod pouze po dobu aplikace, **vlákno zůstává v podkoží a stimuluje daný bod nepřetržitě až po dobu 60 dnů**, dokud se přirozeně a beze zbytku nevstřebá. Tím je zajištěn permanentní tok energie a dlouhodobý léčebný impuls." },
@@ -156,7 +157,7 @@
         "description": "Autentická bylinná fytoterapie a směsi na míru Chinese Herbs Formula by JuditH v Praze. Čisté certifikované byliny TCM pro hloubkovou léčbu a regeneraci.",
         "keywords": "čínská fytoterapie Praha, Chinese Herbs Formula by JuditH, bylinné odvary TCM, byliny na míru Praha, Judita Halvová byliny, léčivé houby TCM"
       },
-      "ctaLabel": "Objednat konzultaci k bylinám",
+      "ctaSuggestion": "Objednat konzultaci k bylinám",
       "sections": [
         { "type": "points", "style": "labels", "heading": "V čem je fytoterapie by JuditH výjimečná?",
           "points": [
@@ -194,7 +195,7 @@
       "annotationLink": "Prohlédnout injekční ošetření →",
       "title": "Injekční aplikace a bioremodelace pleti v Praze: Přirozené omlazení bez ztráty mimiky",
       "perex": "Moderní estetická dermatologie v pojetí Clinic by JuditH nestojí na umělém přidávání objemu ani na znehybnění rysů. Věříme v buněčnou biostimulaci, hloubkovou hydrataci a respekt k přirozené anatomii tváře.\n\nVeškeré injekční zákroky u nás provádějí zkušení lékaři nebo certifikovaný zdravotnický personál. Používáme výhradně originální, biokompatibilní preparáty nejvyšší švýcarské a německé kvality, které tělo stimulují k vlastní tvorbě kolagenu a elastinu.",
-      "ctaLabel": "Rezervovat termín lékařské konzultace",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
       "sections": [
         { "type": "points", "style": "labels", "heading": "Proč podstoupit injekční ošetření v Clinic by JuditH?",
           "points": [
@@ -211,7 +212,7 @@
       "name": "Biostimulace a mezoterapie",
       "parent": "injekcni-aplikace",
       "annotation": "Kolagenové stimulátory Radiesse® a RRS® HA Long Lasting, hloubkový skinbooster Belotero® Revive, mezoterapie očního okolí RRS® HA Eyes, vlasová mezoterapie XL Hair® a léčba podkožního akné.",
-      "ctaLabel": "Rezervovat termín lékařské konzultace",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
       "sections": [
         { "type": "preparation", "name": "Radiesse® – Kolagenový stimulátor a tekutý lifting kontur",
           "points": [
@@ -260,7 +261,7 @@
       "parent": "injekcni-aplikace",
       "title": "Baby botox a jemná relaxace mimiky",
       "annotation": "Na rozdíl od starších metod nezpůsobuje výraz tváře bez mimiky. Pouze jemně zklidňuje hyperaktivní svalová vlákna, díky čemuž se pokožka přirozeně vyhladí a nevznikají trvalé zlomy.",
-      "ctaLabel": "Rezervovat termín lékařské konzultace",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
       "sections": [
         { "type": "preparation", "name": "Baby botox",
           "points": [
@@ -276,7 +277,7 @@
       "parent": "injekcni-aplikace",
       "title": "Modelace a hydratace rtů Neauvia®",
       "annotation": "Rty získají jemnou plnost, precizní kontury a hloubkovou hydrataci. Zákrok nezpůsobuje nepřirozený „kachní“ efekt – dbáme na harmonii horního a dolního rtu i anatomii vašeho obličeje.",
-      "ctaLabel": "Rezervovat termín lékařské konzultace",
+      "ctaSuggestion": "Rezervovat termín lékařské konzultace",
       "sections": [
         { "type": "preparation", "name": "Neauvia®",
           "points": [
@@ -294,7 +295,7 @@
       "annotationLink": "Prohlédnout přístrojová ošetření →",
       "title": "Špičková přístrojová ošetření v Praze: Technologie pro přirozené mládí",
       "perex": "V Clinic by JuditH sázíme na technologie, které nenahrazují přirozenou strukturu tkáně, ale stimulují kůži k samoozdravné a omlazující aktivitě. Investujeme výhradně do celosvětově certifikovaných originálních přístrojů (zlatých standardů lékařské dermatologie), u kterých je bezpečnost i klinická účinnost podložena desítkami mezinárodních studií.\n\nNaší absolutní vlajkovou lodí je nejmodernější ultrazvukový lifting Ultherapy® Prime, doplněný o precizní mikrojehličkování Dermapen™ 4 a plazmovou mikrochirurgii Plexr®.",
-      "ctaLabel": "Objednat se na konzultaci k přístrojovému ošetření",
+      "ctaSuggestion": "Objednat se na konzultaci k přístrojovému ošetření",
       "sections": [
         { "type": "points", "style": "labels", "heading": "Proč zvolit přístrojovou péči v Clinic by JuditH?",
           "points": [
@@ -311,7 +312,7 @@
       "title": "Ultherapy® Prime – Vlajková loď neinvazivního liftingu",
       "perex": "Zlatý standard světové estetické medicíny v nové, ještě výkonnější a přesnější generaci.",
       "annotation": "Zlatý standard světové estetické medicíny v nové, ještě výkonnější a přesnější generaci.",
-      "ctaLabel": "Objednat nezávaznou konzultaci k Ultherapy® Prime",
+      "ctaSuggestion": "Objednat nezávaznou konzultaci k Ultherapy® Prime",
       "sections": [
         { "type": "preparation", "name": "Ultherapy® Prime",
           "points": [
@@ -331,7 +332,7 @@
       "title": "Dermapen™ 4 – Medicinální mikrojehličkování nové generace",
       "perex": "Jediný originální Dermapen určený pro lékařskou léčbu jizev, akné a zkvalitnění struktury pleti.",
       "annotation": "Jediný originální Dermapen určený pro lékařskou léčbu jizev, akné a zkvalitnění struktury pleti.",
-      "ctaLabel": "Objednat se na konzultaci k přístrojovému ošetření",
+      "ctaSuggestion": "Objednat se na konzultaci k přístrojovému ošetření",
       "sections": [
         { "type": "preparation", "name": "Dermapen™ 4",
           "points": [
@@ -348,7 +349,7 @@
       "title": "Plexr® – Plazmové bezkontaktní odstranění výrůstků a lézí",
       "perex": "Přesná mikrochirurgie čtvrtým skupenstvím hmoty – plazmou.",
       "annotation": "Plexr® je ideální pro rychlé, bezkrevné a sterilní odstranění fibromů, bradaviček, xantelazmat (tukových polštářků na víčkách) a keratóz i v těch nejjemnějších partiích.",
-      "ctaLabel": "Objednat se na konzultaci k přístrojovému ošetření",
+      "ctaSuggestion": "Objednat se na konzultaci k přístrojovému ošetření",
       "sections": [
         { "type": "preparation", "name": "Plexr®",
           "points": [
@@ -371,7 +372,7 @@
         "description": "Ambulantní plastická chirurgie v Praze vedená MUDr. Borisem Jegorovem. Šetrná blefaroplastika horních i dolních víček a kožní excize v lokální anestezii.",
         "keywords": "plastická chirurgie Praha, blefaroplastika Praha, operace očních víček Praha, MUDr. Boris Jegorov, operace horních víček, operace dolních víček, kožní excize Praha, odstranění znamének chirurgicky"
       },
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
       "sections": [
         { "type": "points", "style": "labels", "heading": "Pooperační péče v konceptu by JuditH",
           "intro": "Díky propojení s celostní medicínou u nás chirurgický výkon nekončí odchodem ze sálu:",
@@ -394,7 +395,7 @@
       "title": "Blefaroplastika – Korekce horních a dolních očních víček",
       "perex": "Oči jsou ústředním bodem tváře, ale pokožka kolem nich stárne nejrychleji. Převislá kůže horních víček a tukové váčky pod očima nepřidávají pouze unavený a starší výraz, ale často způsobují i pocit tíhy, slzení, pálení a zúžení zorného pole.",
       "annotation": "Ambulantní korekce horních a dolních očních víček v šetrné lokální anestezii. Precizně vedený mikrořez v záhybu víčka odstraní převislou kůži i unavený pohled, zanechává téměř neviditelnou jizvu a navrací očím otevřený, mladistvý a odpočatý výraz.",
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
       "sections": [
         { "type": "points", "style": "labels",
           "points": [
@@ -411,7 +412,7 @@
       "title": "Chirurgické kožní excize (odstranění mateřských znamének a lézí)",
       "perex": "Bezpečné a precizní chirurgické snesení kožních útvarů, u kterých je žádoucí histologické ověření nebo které vystupují v mechanicky drážděných místech (pod ramínky, v pase, ve vousech).",
       "annotation": "Bezpečné a precizní chirurgické snesení kožních útvarů, u kterých je žádoucí histologické ověření nebo které vystupují v mechanicky drážděných místech (pod ramínky, v pase, ve vousech).",
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
       "sections": [
         { "type": "points", "style": "labels",
           "points": [
@@ -428,7 +429,7 @@
       "title": "Přímý browlift (chirurgické pozvednutí obočí)",
       "perex": "Často bývá problém unaveného očního okolí mylně přisuzován pouze víčkům, ačkoliv je primární příčinou pokleslé obočí.",
       "annotation": "Často bývá problém unaveného očního okolí mylně přisuzován pouze víčkům, ačkoliv je primární příčinou pokleslé obočí.",
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem",
+      "ctaSuggestion": "Rezervovat konzultaci s MUDr. Jegorovem",
       "sections": [
         { "type": "points", "style": "labels",
           "points": [

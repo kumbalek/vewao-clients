@@ -331,13 +331,10 @@
   "procedures": {
     "home": "Hlavní stránka",
     "offer": "Co vám nabízíme?",
-    "book": "Rezervovat",
-    "bookProcedure": "Rezervovat proceduru",
     "detail": "Detail",
     "price": "Cena",
     "duration": "Délka",
     "priceList": "Ceník",
-    "voucher": "Koupit jako poukaz",
     "faq": "Nejčastější otázky a odpovědi",
     "benefits": "Přínosy",
     "expect": "Co očekávat",

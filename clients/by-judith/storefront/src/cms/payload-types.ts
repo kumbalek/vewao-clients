@@ -689,9 +689,13 @@ export interface Procedure {
       )[]
     | null;
   /**
-   * Např. Objednat se na tradiční akupunkturu. Prázdné = Rezervovat.
+   * Např. Koupit jako dárkový poukaz.
    */
   ctaLabel?: string | null;
+  /**
+   * Např. /products/<handle poukazu>. Tlačítko se ukáže, jen když je vyplněný text i odkaz.
+   */
+  ctaHref?: string | null;
   annotation?: string | null;
   /**
    * Např. Více o vstupní diagnostice TCM →
@@ -1281,6 +1285,7 @@ export interface ProceduresSelect<T extends boolean = true> {
             };
       };
   ctaLabel?: T;
+  ctaHref?: T;
   annotation?: T;
   annotationLink?: T;
   priceSummary?: T;

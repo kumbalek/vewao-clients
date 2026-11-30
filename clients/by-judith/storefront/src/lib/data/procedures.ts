@@ -53,6 +53,7 @@ const toProcedure = (doc: CmsProcedure): ProcedureEntry => ({
   categoryId: refId(doc.category as Ref),
   parentId: refId(doc.parent as Ref),
   ctaLabel: doc.ctaLabel || null,
+  ctaHref: doc.ctaHref || null,
   annotation: doc.annotation || null,
   annotationLink: doc.annotationLink || null,
   priceSummary: doc.priceSummary || null,

@@ -140,8 +140,7 @@
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Než začneme léčit, musíme vaše tělo do hloubky poznat. Komplexní diagnostika zahrnuje podrobný rozbor anamnézy, životního stylu, detailní pulzovou diagnostiku a diagnostiku dle obrazu jazyka. Díky tomu přesně lokalizujeme energetické blokády, patogenní horkost, vlhkost či oslabení klíčových orgánových okruhů.",
-      "annotationLink": "Více o vstupní diagnostice TCM →",
-      "ctaLabel": null
+      "annotationLink": "Více o vstupní diagnostice TCM →"
     },
     {
       "name": "Tradiční akupunktura",
@@ -329,8 +328,7 @@
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Akupunktura patří k nejstarším, nejprověřenějším a nejhlubším léčebným systémům světa. V sekci Acupuncture by JuditH k ní přistupujeme s absolutním respektem k její autentické tradici, kterou Judita Halvová prohlubovala přímo u mistrů v Číně. Pomocí aplikace sterilních mikrojehliček do přesně definovaných akupunkturních bodů obnovujeme plynulý tok energie Qi, odstraňujeme vnitřní blokády meridiánů a probouzíme v organismu jeho přirozené samoozdravné procesy.",
-      "annotationLink": "Více o akupunktuře a tradiční akupunktuře →",
-      "ctaLabel": "Objednat se na tradiční akupunkturu"
+      "annotationLink": "Více o akupunktuře a tradiční akupunktuře →"
     },
     {
       "name": "Permanentní akupunktura",
@@ -468,8 +466,7 @@
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Vedle klasické akupunktury nabízíme naši specializaci – permanentní akupunkturu. Žijeme v dynamické době, kdy je čas tou nejvzácnější hodnotou. Běžná akupunktura vyžaduje pravidelné a časté návštěvy. Judita Halvová proto v rámci konceptu Acupuncture by JuditH přináší inovativní řešení pro 21. století: permanentní akupunkturu. Tato metoda kombinuje hloubku tradičního učení s maximálním komfortem pro klienta – poskytuje tělu trvalý léčebný impuls 24 hodin denně po dobu několika týdnů, aniž byste museli trávit hodiny na opakovaných terapiích. Ta působí v těle nepřetržitě až po dobu 60 dní a vyžaduje návštěvu pouze jednou za 1–2 měsíce, což představuje maximálně efektivní péči pro časově vytížené klienty.",
-      "annotationLink": "Více o akupunktuře a permanentní akupunktuře →",
-      "ctaLabel": "Rezervovat termín diagnostiky"
+      "annotationLink": "Více o akupunktuře a permanentní akupunktuře →"
     },
     {
       "name": "Bylinná fytoterapie na míru",
@@ -574,8 +571,7 @@
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Byliny jsou pilířem vnitřní očisty a regenerace. Judita Halvová staví na originálních recepturách získaných během dlouhodobé praxe u MUDr. Penga přímo v Číně. Pro každého klienta předepisujeme individuální bylinné odvary a směsi z přísně testovaných, certifikovaných surovin, které vyživují krev, čistí tkáně a doplňují životní energii.",
-      "annotationLink": "Více o fytoterapii na míru →",
-      "ctaLabel": "Objednat konzultaci k bylinám"
+      "annotationLink": "Více o fytoterapii na míru →"
     },
     {
       "name": "Injekční aplikace",
@@ -647,8 +643,7 @@
       "category": "zapadni-medicina",
       "parent": null,
       "annotation": "Zaměřujeme se na bioremodelaci a obnovu kolagenu bez chirurgického zásahu. Využíváme prémiové kolagenové stimulátory Radiesse® či RRS® Long Lasting, hloubkový skinbooster s glycerolem Belotero® Revive i cílenou mezoterapii pro oční okolí (RRS® HA Eyes) a zastavení padání vlasů (XL Hair®).",
-      "annotationLink": "Prohlédnout injekční ošetření →",
-      "ctaLabel": "Rezervovat termín lékařské konzultace"
+      "annotationLink": "Prohlédnout injekční ošetření →"
     },
     {
       "name": "Biostimulace a mezoterapie",
@@ -1649,8 +1644,7 @@
       "category": null,
       "parent": "injekcni-aplikace",
       "annotation": "Kolagenové stimulátory Radiesse® a RRS® HA Long Lasting, hloubkový skinbooster Belotero® Revive, mezoterapie očního okolí RRS® HA Eyes, vlasová mezoterapie XL Hair® a léčba podkožního akné.",
-      "annotationLink": null,
-      "ctaLabel": "Rezervovat termín lékařské konzultace"
+      "annotationLink": null
     },
     {
       "name": "Baby botox",
@@ -1794,8 +1788,7 @@
       "category": null,
       "parent": "injekcni-aplikace",
       "annotation": "Na rozdíl od starších metod nezpůsobuje výraz tváře bez mimiky. Pouze jemně zklidňuje hyperaktivní svalová vlákna, díky čemuž se pokožka přirozeně vyhladí a nevznikají trvalé zlomy.",
-      "annotationLink": null,
-      "ctaLabel": "Rezervovat termín lékařské konzultace"
+      "annotationLink": null
     },
     {
       "name": "Modelace rtů",
@@ -1921,8 +1914,7 @@
       "category": null,
       "parent": "injekcni-aplikace",
       "annotation": "Rty získají jemnou plnost, precizní kontury a hloubkovou hydrataci. Zákrok nezpůsobuje nepřirozený „kachní“ efekt – dbáme na harmonii horního a dolního rtu i anatomii vašeho obličeje.",
-      "annotationLink": null,
-      "ctaLabel": "Rezervovat termín lékařské konzultace"
+      "annotationLink": null
     },
     {
       "name": "Přístrojová ošetření",
@@ -1959,8 +1951,7 @@
       "category": "zapadni-medicina",
       "parent": null,
       "annotation": "Věříme zlatým standardům v oboru světové dermatologie. Provádíme originální medicinální mikrojehličkování Dermapen™ 4 pro vyhlazení jizev po akné. Pro zpevnění pleti používáme neinvazivní ultrazvukový lifting Ultherapy® Prime, který je zárukou obnovy kontur obličeje bez operace, a výborné zkušenosti máme s plazmovou mikrochirurgií Plexr® pro bezskalpelové odstranění kožních lézí.",
-      "annotationLink": "Prohlédnout přístrojová ošetření →",
-      "ctaLabel": "Objednat se na konzultaci k přístrojovému ošetření"
+      "annotationLink": "Prohlédnout přístrojová ošetření →"
     },
     {
       "name": "Ultherapy® Prime",
@@ -2459,8 +2450,7 @@
       "category": null,
       "parent": "pristrojove-osetreni",
       "annotation": "Zlatý standard světové estetické medicíny v nové, ještě výkonnější a přesnější generaci.",
-      "annotationLink": null,
-      "ctaLabel": "Objednat nezávaznou konzultaci k Ultherapy® Prime"
+      "annotationLink": null
     },
     {
       "name": "Dermapen™ 4",
@@ -2586,8 +2576,7 @@
       "category": null,
       "parent": "pristrojove-osetreni",
       "annotation": "Jediný originální Dermapen určený pro lékařskou léčbu jizev, akné a zkvalitnění struktury pleti.",
-      "annotationLink": null,
-      "ctaLabel": "Objednat se na konzultaci k přístrojovému ošetření"
+      "annotationLink": null
     },
     {
       "name": "Plexr®",
@@ -2713,8 +2702,7 @@
       "category": null,
       "parent": "pristrojove-osetreni",
       "annotation": "Plexr® je ideální pro rychlé, bezkrevné a sterilní odstranění fibromů, bradaviček, xantelazmat (tukových polštářků na víčkách) a keratóz i v těch nejjemnějších partiích.",
-      "annotationLink": null,
-      "ctaLabel": "Objednat se na konzultaci k přístrojovému ošetření"
+      "annotationLink": null
     },
     {
       "name": "Plastická chirurgie",
@@ -2767,8 +2755,7 @@
       "category": "zapadni-medicina",
       "parent": null,
       "annotation": "Zákroky v oblasti obličeje vyžadují mimořádnou chirurgickou preciznost a estetický cit. Plastické a korektivní výkony na naší klinice vede vyhledávaný plastický chirurg MUDr. Boris Jegorov. Specializujeme se na ambulantní blefaroplastiku (korekci horních a dolních očních víček) prováděnou v šetrné lokální anestezii. Precizně vedený mikrořez v záhybu víčka odstraní převislou kůži i unavený pohled, zanechává téměř neviditelnou jizvu a navrací očím otevřený, mladistvý a odpočatý výraz.",
-      "annotationLink": "Více o plastické chirurgii a MUDr. Jegorovovi →",
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem"
+      "annotationLink": "Více o plastické chirurgii a MUDr. Jegorovovi →"
     },
     {
       "name": "Blefaroplastika",
@@ -2805,8 +2792,7 @@
       "category": null,
       "parent": "plasticka-chirurgie",
       "annotation": "Ambulantní korekce horních a dolních očních víček v šetrné lokální anestezii. Precizně vedený mikrořez v záhybu víčka odstraní převislou kůži i unavený pohled, zanechává téměř neviditelnou jizvu a navrací očím otevřený, mladistvý a odpočatý výraz.",
-      "annotationLink": null,
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem"
+      "annotationLink": null
     },
     {
       "name": "Chirurgická excize",
@@ -2843,8 +2829,7 @@
       "category": null,
       "parent": "plasticka-chirurgie",
       "annotation": "Bezpečné a precizní chirurgické snesení kožních útvarů, u kterých je žádoucí histologické ověření nebo které vystupují v mechanicky drážděných místech (pod ramínky, v pase, ve vousech).",
-      "annotationLink": null,
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem"
+      "annotationLink": null
     },
     {
       "name": "Přímý browlift",
@@ -2905,8 +2890,7 @@
       "category": null,
       "parent": "plasticka-chirurgie",
       "annotation": "Často bývá problém unaveného očního okolí mylně přisuzován pouze víčkům, ačkoliv je primární příčinou pokleslé obočí.",
-      "annotationLink": null,
-      "ctaLabel": "Rezervovat konzultaci s MUDr. Jegorovem"
+      "annotationLink": null
     }
   ]
 }

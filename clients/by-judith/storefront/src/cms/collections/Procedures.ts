@@ -108,7 +108,22 @@ export const Procedures: CollectionConfig = {
             { name: 'perex', label: 'Perex', type: 'textarea' },
             { name: 'image', label: 'Obrázek', type: 'upload', relationTo: 'media' },
             { name: 'sections', label: 'Obsah stránky', type: 'blocks', blocks: procedureSections },
-            { name: 'ctaLabel', label: 'Text tlačítka rezervace', type: 'text', admin: { description: 'Např. Objednat se na tradiční akupunkturu. Prázdné = Rezervovat.' } },
+            // No default button: the clinic has no online booking and vouchers for
+            // only some procedures, so editors place each button (owner, 2026-11-30).
+            {
+              type: 'row',
+              fields: [
+                { name: 'ctaLabel', label: 'Text tlačítka', type: 'text', admin: { width: '50%', description: 'Např. Koupit jako dárkový poukaz.' } },
+                {
+                  name: 'ctaHref',
+                  label: 'Odkaz tlačítka',
+                  type: 'text',
+                  validate: (value: unknown) =>
+                    !value || /^(\/(?![/\\])|https:\/\/)/.test(String(value)) ? true : 'Odkaz začíná / (stránka e-shopu) nebo https://.',
+                  admin: { width: '50%', description: 'Např. /products/<handle poukazu>. Tlačítko se ukáže, jen když je vyplněný text i odkaz.' },
+                },
+              ],
+            },
           ],
         },
         {

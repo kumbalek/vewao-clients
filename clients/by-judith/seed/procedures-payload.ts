@@ -19,7 +19,9 @@ type Seo = { title?: string; description?: string; keywords?: string }
 type Page = { slug: string; name: string; title?: string; perex?: string; seo?: Seo; sections?: Section[] }
 type Category = Page & { menuDescription?: string }
 type Procedure = Page & {
-  category?: string; parent?: string; annotation?: string; annotationLink?: string; ctaLabel?: string
+  category?: string; parent?: string; annotation?: string; annotationLink?: string
+  /** The document's button text, for the editor who places the button; not imported. */
+  ctaSuggestion?: string
 }
 type Source = { source: string; categories: Category[]; procedures: Procedure[] }
 
@@ -67,7 +69,6 @@ const output = {
     parent: p.parent ?? null,
     annotation: p.annotation ?? null,
     annotationLink: p.annotationLink ?? null,
-    ctaLabel: p.ctaLabel ?? null,
   })),
 }
 writeFileSync(new URL("./procedures-payload.json", import.meta.url), `${JSON.stringify(output, null, 2)}\n`)
