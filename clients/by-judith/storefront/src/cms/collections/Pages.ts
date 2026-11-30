@@ -2,18 +2,22 @@ import type { CollectionConfig } from 'payload'
 
 import { isEditor, publishedOrPreview } from '../access/roles'
 import { pageBlocks } from '../blocks'
-import { previewAdmin, shareLinkField, slugField } from '../fields/preview'
+import { previewAdmin, shareLinkField } from '../fields/preview'
+import { procedurePath, procedureSlugField } from '../fields/procedure-slug'
+import { seoField } from '../fields/seo'
 import { revalidateOnDelete, revalidateOnPublish } from '../hooks/revalidate-storefront'
 
 const tags = (doc: Record<string, unknown>) => (doc.slug ? [`cms:pages:${doc.slug}`] : [])
 // Spike: CMS pages render at /cz/cms/<slug> so they never replace live pages.
-const pathFor = (slug: unknown) => `/cz/cms/${slug}`
+// Microsites and other pages share /cz/<slug> with the procedures (vewao-clients#103).
+const pathFor = procedurePath
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
-  labels: { singular: 'Stránka', plural: 'Stránky' },
+  labels: { singular: 'Stránka', plural: 'Stránky a microsity' },
   admin: {
     useAsTitle: 'title',
+    description: 'Samostatné stránky na /cz/<slug>, např. microsity pro kampaně. Úvodní blok na začátku je nadpis stránky (H1); bez něj je nadpisem Název.',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     ...previewAdmin(pathFor),
   },
@@ -25,8 +29,14 @@ export const Pages: CollectionConfig = {
   hooks: { afterChange: [revalidateOnPublish(tags)], afterDelete: [revalidateOnDelete(tags)] },
   fields: [
     { name: 'title', label: 'Název', type: 'text', required: true },
-    slugField('Např. o-nas. Stránka bude na /cz/cms/<slug>.'),
+    procedureSlugField('pages', 'Např. ultherapy. Stránka bude na /cz/<slug>.'),
     shareLinkField(pathFor),
-    { name: 'layout', label: 'Obsah stránky', type: 'blocks', blocks: pageBlocks },
+    {
+      type: 'tabs',
+      tabs: [
+        { label: 'Obsah', fields: [{ name: 'layout', label: 'Obsah stránky', type: 'blocks', blocks: pageBlocks }] },
+        { label: 'SEO', fields: [seoField] },
+      ],
+    },
   ],
 }

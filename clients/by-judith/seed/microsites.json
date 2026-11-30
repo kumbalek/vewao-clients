@@ -1,0 +1,150 @@
+{
+  "source": "Copywriter's Google Doc (16LRi10XOpdA3ciC4brwkwlG31SNoFFVuWtL45HEDFk8), sections IV (diagnostika), V (Ultherapy® Prime) and VI (Herbs by JuditH), read 2026-11-30",
+  "notes": [
+    "TCM, not TČM (owner, 2026-11-30). Bold in the document's table cells and in the quotes is dropped.",
+    "The buttons lead to /content/contact, as the site's Rezervovat does until a booking provider exists.",
+    "Offers and prices are the shop's live products (product cards), not typed prices: the diagnostics voucher, the Ultherapy® vouchers, the Herbs.",
+    "Chinese Herbs Formula: the document has its texts (section VI) but no H1 or SEO; the hero heading and the meta title and description here are drafts for the copywriter. The hero text and the sections quote the document.",
+    "Not taken over: the photo placeholder („foto ekzém“) under the testimonial.",
+    "Chinese Herbs Formula takes section VI's „Zrození řady…“ and the first paragraph of „Studium pod vedením mistrů v Číně a neustálé prohlubování praxe“ (heading shortened, the oncological acupuncture paragraph left for O nás).",
+    "Ultherapy® Prime: the benefit bullets and the treated areas are split into title and text for the icon lists; their words are the document's."
+  ],
+  "pages": [
+    {
+      "slug": "osobni-diagnostika",
+      "title": "Osobní diagnostika TCM (microsite)",
+      "seo": {
+        "title": "Diagnostika TCM Praha | Osobní vyšetření s Juditou Halvovou",
+        "description": "Trápí vás ekzém, alopecie, migrény či bolesti? Odhalte skutečnou příčinu. Vstupní diagnostika TCM, byliny na míru a akupunktura v Praze. Objednejte se.",
+        "keywords": "diagnostika TCM Praha, tradiční čínská medicína Praha, vyšetření čínská medicína, Judita Halvová, léčba ekzému čínská medicína, bylinné odvary na míru, akupunktura Praha"
+      },
+      "layout": [
+        { "type": "hero", "heading": "Osobní diagnostika tradiční čínské medicíny s Juditou Halvovou v Praze",
+          "text": "Trápí vás atopický ekzém, padání vlasů (alopecie), bolesti zad a kloubů, migrény, ženské potíže nebo vleklá onemocnění, se kterými si váš lékař už neví rady?",
+          "cta": { "label": "Rezervovat termín diagnostiky", "href": "/content/contact" } },
+        { "type": "richText", "content": [
+          "**Máme řešení, které neléčí pouze symptomy, ale odstraňuje skutečnou příčinu.**\n\nVstupní diagnostika v konceptu **by JuditH** představuje klíč k pochopení toho, proč vaše tělo vysílá varovné signály. Propojujeme autentické diagnostické postupy ověřené tisíciletími s bylinnou léčbou na míru a cílenou akupunkturou."
+        ] },
+        { "type": "quote", "heading": "Proč právě diagnostika u Judity Halvové?",
+          "text": "Během své dlouhodobé stáže v nemocnici čisté tradiční čínské medicíny v Číně u MUDr. Penga jsem si uvědomila zásadní věc: základem úspěchu vyléčení jakéhokoliv zdravotního problému je detailní vstupní diagnostika. Teprve když přesně určíme kořen nerovnováhy, můžeme sestavit cílenou recepturu bylinných odvarů na míru a zvolit správné akupunkturní body. Díky této přesnosti vidíme u klientů výrazné zlepšení stavu již po několika málo aplikacích.",
+          "author": "Judita Halvová", "role": "zakladatelka konceptu by JuditH" },
+        { "type": "richText", "content": [
+          "## S jakými problémy vám dokážeme pomoci?\n\nNaše specializace se zaměřuje na stavy, kde běžná medicína často naráží na limity a opakovaně nasazuje kortikoidy či analgetika:",
+          { "iconList": { "items": [
+            { "title": "Kožní onemocnění", "text": "Atopický ekzém, akné v dospělosti, lupénka, periorální dermatitida." },
+            { "title": "Péče o vlasy", "text": "Difúzní padání vlasů, ložisková i androgenní alopecie." },
+            { "title": "Bolesti těla a hlavy", "text": "Chronické bolesti zad a šíje, migrény, záněty šlach a kloubů." },
+            { "title": "Ženské a hormonální potíže", "text": "Bolestivá a nepravidelná menstruace, projevy PMS, příprava na početí, klimakterium." },
+            { "title": "Psychosomatika a imunita", "text": "Chronická únava, nespavost, oslabená imunita, trávicí disbalance." }
+          ] } }
+        ] },
+        { "type": "richText", "content": [
+          "## Co přesně osobní diagnostika TCM obsahuje?\n\nBěhem konzultace získáte komplexní obraz o fungování svého organismu:\n\n1. **Diagnostika z pulzu:** Čtení stavu vnitřních orgánových okruhů, hladiny životní energie Qi a kvality krve.\n2. **Diagnostika z jazyka:** Vyhodnocení barvy, tvaru, rýh a povlaku, které odhalují přítomnost toxinů, vnitřní horkosti či vlhkosti v těle.\n3. **Podrobný rozbor životního stylu a symptomů:** Prověření stravovacích návyků, spánku, termoregulace těla a emoční zátěže.\n4. **Individuální léčebný plán:** Návrh přesné receptury bylinných odvarů **Herbs by JuditH** a doporučení frekvence tradiční či permanentní akupunktury **Acupuncture by JuditH**."
+        ] },
+        { "type": "quote", "heading": "Reálné výsledky a zkušenosti klientů",
+          "text": "Dlouholeté trápení s atopickým ekzémem vyřešila až akupunktura a bylinné odvary na míru. Bála jsem se strašlivě, ale hned při první návštěvě jsem pochopila, že tenoučké jehličky v rukou paní majitelky nejsou můj nepřítel. Naopak! Vpichy většinou téměř nepostřehnete a výsledky se dostavují rychlostí blesku – ať už jde o ekzém, kde v akutní fázi cítíte úlevu do pár dní, nebo o ztrátu hlasu, kdy už večer odzpíváte náročný muzikál. Ze srdce děkuji za péči a pravidelné chvíle relaxu.",
+          "author": "Denisa Nesvačilová", "role": "herečka a zpěvačka" },
+        { "type": "richText", "content": [ "## Zvýhodněná nabídka a objednání" ] },
+        { "type": "productFeature", "productHandle": "vstupni-osobni-diagnostika-judity-halvove",
+          "note": "Osobní diagnostika TCM s Juditou Halvovou." },
+        { "type": "ctaBand", "heading": "Rezervujte si svůj termín ještě dnes",
+          "text": "Zbavte se vleklých potíží a začněte léčbu, která dává smysl vašemu tělu. Kapacity pro osobní diagnostiku s Juditou Halvovou jsou každý týden limitované.",
+          "buttonLabel": "Rezervovat termín diagnostiky", "buttonHref": "/content/contact" }
+      ]
+    },
+    {
+      "slug": "ultherapy",
+      "title": "Ultherapy® Prime (microsite)",
+      "seo": {
+        "title": "Ultherapy® Prime Praha | Neinvazivní lifting | Clinic by JuditH",
+        "description": "Originální Ultherapy® Prime v Praze. Zpevnění kontur a lifting SMAS bez operace a rekonvalescence. Jediné ošetření s FDA a DeepSEE™. Rezervujte si konzultaci.",
+        "keywords": "Ultherapy Prime Praha, Ultherapy Praha, neinvazivní lifting obličeje, ultrazvukový lifting Praha, neinvazivní facelift, zpevnění podbradku, lifting obočí bez operace, SMAS lifting Praha"
+      },
+      "layout": [
+        { "type": "hero", "heading": "Ultherapy® Prime v Praze: Budoucnost liftingu bez skalpelu a rekonvalescence",
+          "text": "Zastavte čas s nejpřesnější a nejbezpečnější technologií současné lékařské estetiky. Ultherapy® Prime představuje jediné neinvazivní ošetření s prestižní certifikací americké FDA, které díky mikro-fokusovanému ultrazvuku zpevňuje a pozvedá povadlou pleť ve stejné hloubce, jaké dříve dosahoval pouze chirurgický facelift.",
+          "cta": { "label": "Objednat nezávaznou konzultaci k Ultherapy® Prime", "href": "/content/contact" } },
+        { "type": "richText", "content": [
+          "**Jedno jediné ošetření. Žádné řezy, žádné jizvy, žádná narkóza a okamžitý návrat do běžného života.**",
+          { "iconList": { "heading": "Klíčové benefity na první pohled", "items": [
+            { "title": "Působí přímo v hloubce 4,5 mm (vrstva SMAS)", "text": "Hluboko pod kůží." },
+            { "title": "Ultrazvuková kontrola v reálném čase DeepSEE™", "text": "Pro maximální bezpečnost." },
+            { "title": "Výsledky přetrvávají 1,5 až 2 roky", "text": "Nastupují postupně a zrají 2–3 měsíce." },
+            { "title": "Přirozený výsledek", "text": "Díky stimulaci vlastního kolagenu bez změny mimiky." }
+          ] } }
+        ] },
+        { "type": "richText", "content": [
+          "## Proč je Ultherapy® Prime zlatým standardem světového liftingu?\n\nZatímco běžné metody působí pouze na povrchu pokožky, nová generace **Ultherapy® Prime** posouvá hranice ještě dál – je rychlejší, komfortnější a mimořádně přesná.",
+          { "iconList": { "items": [
+            { "title": "Chirurgická hloubka bez skalpelu (vrstva SMAS)", "text": "Jako jediná neinvazivní technologie na světě proniká do hloubky až 4,5 mm. Právě zde se nachází vazivově-svalová vrstva SMAS, kterou plastičtí chirurgové napínají při klasické operaci obličeje. Ultherapy tuto vrstvu tepelnými mikropulzemi smršťuje a zpevňuje bez porušení povrchu kůže." },
+            { "title": "Bezpečnost pod ultrazvukovou kontrolou (DeepSEE™)", "text": "Certifikovaná zdravotní sestra díky patentovanému zobrazení vidí na monitoru jednotlivé vrstvy vaší tkáně v reálném čase. Každý impulz energie směřuje s absolutní přesností do kolagenových struktur a zcela se vyhýbá kostem, cévám či nervům." },
+            { "title": "Nastartování vlastní tvorby kolagenu a elastinu", "text": "Nejde o umělou výplň ani dočasné znehybnění svalů. Termální koagulační body vyvolají masivní neokolagenezi – vaše tělo začne tvořit nová, pevná kolagenová vlákna. Tvář si zachovává 100% přirozenou mimiku." },
+            { "title": "Rychlejší a příjemnější ošetření (Prime generace)", "text": "Nová verze Prime zkracuje čas zákroku o 20 % a díky optimalizovanému přenosu vln je pocitově podstatně komfortnější než předchozí generace." }
+          ] } }
+        ] },
+        { "type": "comparisonTable", "heading": "Srovnání: Originální Ultherapy® Prime vs. běžné kopie",
+          "intro": "Trh je zaplaven levnými přístroji označovanými obecně jako „HIFU“. Zde je důvod, proč v Clinic by JuditH pracujeme výhradně s certifikovaným originálem:",
+          "columns": ["Parametr", "Originální Ultherapy® Prime", "Běžné neznačkové přístroje (HIFU)"],
+          "rows": [
+            ["Certifikace bezpečnosti", "Přísná americká certifikace FDA a CE Class III", "Často bez klinického ověření a certifikací"],
+            ["Vizualizace tkáně (DeepSEE™)", "ANO – lékař vidí vrstvy kůže v reálném čase", "NE – aplikace probíhá „naslepo“"],
+            ["Riziko poškození nervů / popálení", "Minimální díky přímé kontrole hloubky", "Vysoké riziko popálení kůže či zasažení kosti"],
+            ["Počet potřebných návštěv", "Pouze 1 ošetření s dlouhodobým efektem", "Nutnost 3–5 opakování s nejistým výsledkem"],
+            ["Klinické studie", "Více než 50 nezávislých lékařských studií", "Minimum nebo žádné doložené studie"]
+          ],
+          "highlightColumn": 2 },
+        { "type": "richText", "content": [
+          "## Jaké partie dokáže Ultherapy® Prime ošetřit?",
+          { "iconList": { "items": [
+            { "title": "Lower Face", "subtitle": "Zpevnění spodních kontur", "text": "Pozvednutí povadlých tváří, zpevnění linie spodní čelisti (jawline) a vyrýsování ostrých rysů obličeje." },
+            { "title": "Chin & Double Chin", "subtitle": "Podbradek a linie brady", "text": "Odstranění nevzhledného podbradku a redukce povolené tkáně pod bradou." },
+            { "title": "Brow Lift", "subtitle": "Pozvednutí obočí a otevření očí", "text": "Neinvazivní zvednutí linie obočí, vyhlazení jemných vrásek očního okolí a odstranění unaveného výrazu." },
+            { "title": "Neck Lift", "subtitle": "Vyhlazení krku", "text": "Zpevnění povolené kůže na krku a redukce vodorovných vrásek." },
+            { "title": "Decollete", "subtitle": "Revitalizace dekoltu", "text": "Vyhlazení hlubších vrásčitých vějířků v oblasti hrudníku způsobených spánkem na boku a sluncem." },
+            { "title": "Full Face", "subtitle": "Kompletní neinvazivní facelift", "text": "Celkové zpevnění všech partií obličeje a podbradku pro maximální omlazující efekt v rámci jedné návštěvy." }
+          ] } }
+        ] },
+        { "type": "quote", "heading": "Reálná zkušenost a světová reference",
+          "text": "Vždycky jsem pevně věřila v sílu energie, a proto jsem nadšená ze své zkušenosti s Ultherapy® Prime. Je to pokročilá péče, která využívá mikrofokusovaný ultrazvuk a zobrazení tkáně v reálném čase. Dává mi přirozeně vypadající lifting, který vydrží rok i déle. Ultherapy® Prime působí přesně ve správných vrstvách pokožky, aktivuje regenerační potenciál a zvyšuje mou vlastní tvorbu kolagenu. Nejlepší na tom je, že jde o jediné sezení a není potřeba žádná rekonvalescence.",
+          "author": "Salma Hayek", "role": "globální ambasadorka Ultherapy® Prime" },
+        { "type": "richText", "content": [
+          "## Jak probíhá ošetření v Clinic by JuditH?\n\n1. **Osobní konzultace:** Zhodnotíme elasticitu vaší pleti, určíme vhodné zóny a naplánujeme přesný počet ultrazvukových linií.\n2. **Přesné zacílení s DeepSEE™:** Na pokožku naneseme ultrazvukový gel a pomocí sondy promítneme strukturu tkáně na obrazovku.\n3. **Aplikace mikropulzů:** Hlavice vysílá cílené tepelné impulzy do hloubky 1,5 mm, 3,0 mm a 4,5 mm. Ošetření trvá 30 až 90 minut dle rozsahu partie.\n4. **Ihned zpět do života:** Kůže může být bezprostředně po zákroku lehce narůžovělá, což během 1–2 hodin zcela odezní. Můžete se okamžitě nalíčit a pokračovat v denním programu."
+        ] },
+        { "type": "richText", "content": [
+          "## Jaký je rozdíl mezi protokolem Prime a Prime Plus?\n\nPři vstupním vyšetření posoudíme hloubku povadlosti tkáně a doporučíme nejvhodnější variantu:\n\n**Ultherapy® Prime (standardní cílený protokol):** Zaměřuje se na cílené zpevnění v klíčových hloubkách tkáně (zpravidla 3,0 mm a 4,5 mm SMAS). Je ideální volbou při prvních až středních známkách stárnutí, pro prevenci poklesu kontur a zpevnění vybraných partií (např. spodní čelist nebo lifting obočí).\n\n**Ultherapy® Prime Plus (maximální 3D protokol):** Intenzivní terapeutický protokol s vysokou hustotou ultrazvukových linií aplikovaných **ve všech třech vrstvách kůže současně (1,5 mm, 3,0 mm i 4,5 mm)**.\n\n- **1,5 mm:** Vyhlazení jemných povrchových linek a textury pokožky v dermis.\n- **3,0 mm:** Zpevnění a zahuštění hluboké kolagenové vrstvy.\n- **4,5 mm:** Hluboké zkrácení a ukotvení svalově-vazivového aparátu SMAS.\n\nProtokol **Prime Plus** volíme u výraznější ochablosti kůže a při požadavku na maximální dlouhodobý efekt celoobličejového liftingu."
+        ] },
+        { "type": "richText", "content": [
+          "## Ceník a zvýhodněné balíčky ošetření\n\n*Cena ošetření se odvíjí od velikosti ošetřované zóny a přesného počtu aplikovaných linií. Při vstupní konzultaci obdržíte přesný cenový návrh přizpůsobený anatomii vaší tváře.*"
+        ] },
+        { "type": "productRail", "category": "ultherapy", "limit": 8 },
+        { "type": "ctaBand", "heading": "Rezervujte si svůj termín na Ultherapy® Prime",
+          "text": "Dopřejte své pleti nejlepší neinvazivní péči na světě v privátním prostředí naší pražské kliniky.",
+          "buttonLabel": "Objednat nezávaznou konzultaci", "buttonHref": "/content/contact" }
+      ]
+    },
+    {
+      "slug": "chinese-herbs-formula",
+      "title": "Chinese Herbs Formula by JuditH (microsite)",
+      "seo": {
+        "title": "Chinese Herbs Formula by JuditH | Bylinné tablety z čínských bylin",
+        "description": "Bylinné tablety Chinese Herbs Formula by JuditH podle receptur tradiční čínské medicíny. Čisté, laboratorně testované byliny pro každodenní rovnováhu těla i mysli."
+      },
+      "layout": [
+        { "type": "hero", "heading": "Chinese Herbs Formula by JuditH: Autentická síla čínských bylin pro každý den",
+          "text": "Proč vznikla Herbs by JuditH? Odpověď je jednoduchá. S narůstajícím počtem dotazů od lidí z celé republiky vznikla myšlenka dopřát autentickou sílu čínských bylin i těm, kteří nemohou pravidelně docházet osobně na naši pražskou kliniku. Tak se zrodila řada Chinese Herbs Formula by JuditH.",
+          "cta": { "label": "Prohlédnout kolekci bylinných formulí by JuditH", "href": "/categories/herbs" } },
+        { "type": "richText", "content": [
+          "## Zrození řady Chinese Herbs Formula by JuditH\n\nJde o kolekci bylinných tablet vyrobených z čistých, přírodních a laboratorně testovaných ingrediencí, navržených tak, aby harmonizovaly tělo i mysl v každodenním životě. Ve spolupráci s předními českými výrobci jsme vytvořili receptury plné čínských bylin v té nejvyšší možné kvalitě a koncentraci.\n\nProtože věříme, že zdraví je komplexní, zaměřili jsme se na podporu nejčastějších obtíží moderního člověka. Vznikla tak jedinečná **zlatá řada (Gold Edition)** s produkty *Antistress, Energy, Allergy, Skin, Slim, Hair, Digestive* a *Immunity*, doplněná o **akutní řadu** (*Tussi Acute, Viro Acute, Runny Nose Acute* a *Uro Acute*). Další specializované receptury (včetně vyvíjeného bylinného proteinu pro podporu imunity a regenerace) jsou v přípravě a portfolio budeme i nadále rozšiřovat."
+        ] },
+        { "type": "productRail", "heading": "Zlatá řada (Gold Edition)", "category": "gold-edition", "limit": 8, "linkLabel": "Celá zlatá řada" },
+        { "type": "productRail", "heading": "Akutní řada", "category": "acute", "limit": 8, "linkLabel": "Celá akutní řada" },
+        { "type": "richText", "content": [
+          "## Studium pod vedením mistrů v Číně\n\nReceptury pro přípravu bylinných směsí vycházejí z původních předpisů starých čínských mistrů. Judita si jejich autentickou přípravu i přesnou diagnostiku osvojila přímo v Číně pod vedením jednoho z celosvětově nejuznávanějších fytoterapeutů, **Dr. Penga**. S ním dodnes pokračuje v pravidelném týdenním online studiu a společně konzultují kazuistiky těch nejsložitějších klinických případů."
+        ] },
+        { "type": "ctaBand", "heading": "Objevte sílu celostní rovnováhy",
+          "text": "Prozkoumejte svět by JuditH – ať už hledáte individuální diagnostiku a péči na naší klinice v Praze, nebo cílenou podporu zdraví a vitality pro každý den.",
+          "buttonLabel": "Prohlédnout kolekci bylinných formulí by JuditH", "buttonHref": "/categories/herbs" }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,22 @@ export type CmsBlock =
   | { blockType: "richText"; id: string; content: LexicalState }
   | { blockType: "newsList"; id: string; heading?: string | null; limit?: number | null }
   | { blockType: "productFeature"; id: string; product: { id: number; handle: string; title: string } | number; note?: string | null }
-export type CmsPage = { id: number; title: string; slug: string; layout?: CmsBlock[] | null; _status?: "draft" | "published" | null }
+  | { blockType: "quote"; id: string; heading?: string | null; text: string; author: string; role?: string | null }
+  | {
+      blockType: "comparisonTable"; id: string; heading?: string | null; intro?: string | null
+      columns: { id?: string; label: string }[]; rows: { id?: string; cells: { id?: string; text: string }[] }[]
+      highlightColumn?: number | null
+    }
+  | { blockType: "productRail"; id: string; heading?: string | null; category: string; limit?: number | null; linkLabel?: string | null }
+  | { blockType: "ctaBand"; id: string; heading: string; text?: string | null; buttonLabel: string; buttonHref: string }
+export type CmsPage = {
+  id: number
+  title: string
+  slug: string
+  layout?: CmsBlock[] | null
+  seo?: { title?: string | null; description?: string | null } | null
+  _status?: "draft" | "published" | null
+}
 export type CmsTopic = { id: number; name: string }
 export type CmsArticle = {
   id: number

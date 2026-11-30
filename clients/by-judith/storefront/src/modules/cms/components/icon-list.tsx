@@ -33,10 +33,10 @@ export default function IconList({ block }: { block: IconListBlock }) {
 
   return (
     <section className="my-8 first:mt-0 last:mb-0" data-testid="icon-list">
-      {block.heading && <h3 className="mb-6">{block.heading}</h3>}
+      {block.heading && <h3 className="mb-6 text-xl leading-snug text-ink">{block.heading}</h3>}
       <ul
         role="list"
-        className="!mt-0 grid !list-none gap-6 !pl-0 small:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] small:gap-10"
+        className="!mt-0 grid !list-none gap-6 !pl-0 small:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] small:gap-10"
       >
         {items.map((item, index) => {
           const src = iconUrl(item.icon)

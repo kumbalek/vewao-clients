@@ -5,6 +5,7 @@ import * as migration_20261112_144334_product_texts from './20261112_144334_prod
 import * as migration_20261123_004929_sales from './20261123_004929_sales';
 import * as migration_20261130_142531_article_image_position from './20261130_142531_article_image_position';
 import * as migration_20261130_145344_product_main_description from './20261130_145344_product_main_description';
+import * as migration_20261130_211208_pages_microsites from './20261130_211208_pages_microsites';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261130_145344_product_main_description.up,
     down: migration_20261130_145344_product_main_description.down,
-    name: '20261130_145344_product_main_description'
+    name: '20261130_145344_product_main_description',
+  },
+  {
+    up: migration_20261130_211208_pages_microsites.up,
+    down: migration_20261130_211208_pages_microsites.down,
+    name: '20261130_211208_pages_microsites'
   },
 ];

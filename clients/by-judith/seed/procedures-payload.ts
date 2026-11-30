@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs"
 
-import { markdownToLexical, type LexicalState } from "./payload/markdown-lexical.ts"
+import { richText } from "./payload/rich-text.ts"
 
 /**
  * The procedure texts (vewao-clients#43) from procedures.json into
@@ -8,8 +8,7 @@ import { markdownToLexical, type LexicalState } from "./payload/markdown-lexical
  * collections, rich text as Lexical. The storefront's `cms:import-procedures`
  * creates the documents that do not exist yet.
  *
- * Markdown here: paragraphs, **bold**, *italic*, "- " bullet and "1. "
- * numbered lists, each list a block of its own.
+ * Markdown here: see payload/rich-text.ts.
  */
 
 type Section =
@@ -23,31 +22,6 @@ type Procedure = Page & {
   category?: string; parent?: string; annotation?: string; annotationLink?: string; ctaLabel?: string
 }
 type Source = { source: string; categories: Category[]; procedures: Procedure[] }
-
-type Node = { type: string; version: number; [key: string]: unknown }
-
-const element = (type: string, children: Node[], extra: Record<string, unknown> = {}): Node =>
-  ({ type, version: 1, format: "", indent: 0, direction: "ltr", children, ...extra })
-
-/** The inline content of one paragraph of Markdown. */
-const inline = (text: string): Node[] =>
-  ((markdownToLexical(text).root.children as Node[])[0]?.children as Node[] | undefined) ?? []
-
-function richText(markdown: string): LexicalState {
-  const blocks = markdown.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean)
-  const children = blocks.map((block) => {
-    const lines = block.split("\n")
-    const bullet = lines.every((line) => line.startsWith("- "))
-    const numbered = lines.every((line) => /^\d+\. /.test(line))
-    if (!bullet && !numbered) return element("paragraph", inline(block), { textFormat: 0, textStyle: "" })
-    const items = lines.map((line, index) =>
-      element("listitem", inline(line.replace(bullet ? /^- / : /^\d+\. /, "")), { value: index + 1 }))
-    return element("list", items, bullet
-      ? { listType: "bullet", tag: "ul", start: 1 }
-      : { listType: "number", tag: "ol", start: 1 })
-  })
-  return { root: element("root", children) as LexicalState["root"] }
-}
 
 function section(section: Section): Record<string, unknown> {
   switch (section.type) {
