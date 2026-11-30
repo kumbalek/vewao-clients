@@ -18,7 +18,7 @@ export const privacyPolicy: LegalDocument = {
         {
           kind: "bullets",
           items: [
-            "Správce: Mgr. Judita Halvová, IČO 64417441, DIČ CZ77661080151, fyzická osoba podnikající na základě živnostenského oprávnění, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, sp.zn. A 60912, s místem podnikání Emilie Hyblerové 524/11, 149 00 Praha 4 – Háje (dále jen „správce“ nebo „prodávající“). Správce provozuje e-shop a kliniku By-Judith.",
+            "Správce: Mgr. Judita Halvová, IČO 64417441, DIČ CZ7761080151, fyzická osoba podnikající na základě živnostenského oprávnění, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, sp.zn. A 60912, s místem podnikání Emilie Hyblerové 524/11, 149 00 Praha 4 – Háje (dále jen „správce“ nebo „prodávající“). Správce provozuje e-shop a kliniku By-Judith.",
             "Provozovna: Kosmická 19, 149 00 Praha 4 – Háje.",
             "Kontakt pro záležitosti osobních údajů: e-mail info@by-judith.com, tel. +420 720 980 530, poštou na adresu provozovny.",
             "Pověřenec pro ochranu osobních údajů: správce jej nemá jmenovaného, protože mu tuto povinnost zákon neukládá.",

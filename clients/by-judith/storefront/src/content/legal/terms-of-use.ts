@@ -7,7 +7,7 @@ import type { LegalDocument } from "./types"
 
 export const termsOfUse: LegalDocument = {
   title: "Všeobecné obchodní podmínky e-shopu by JuditH",
-  party: { label: "Prodávající", text: "Mgr. Judita Halvová, IČ: 64417441, DIČ: CZ77661080151, místo podnikání: Emilie Hyblerové 524/11, Praha 4 – Háje, 149 00, fyzická osoba podnikající na základě živnostenského oprávnění, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, sp.zn. A 60912, e-mail: info@by-judith.com, telefon: +420 720 980 530, web: www.by-judith.com (dále jen „prodávající“)" },
+  party: { label: "Prodávající", text: "Mgr. Judita Halvová, IČ: 64417441, DIČ: CZ7761080151, místo podnikání: Emilie Hyblerové 524/11, Praha 4 – Háje, 149 00, fyzická osoba podnikající na základě živnostenského oprávnění, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, sp.zn. A 60912, e-mail: info@by-judith.com, telefon: +420 720 980 530, web: www.by-judith.com (dále jen „prodávající“)" },
   intro: [],
   sections: [
     {
