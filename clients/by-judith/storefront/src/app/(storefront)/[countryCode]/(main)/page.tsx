@@ -2,6 +2,8 @@ import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
 import { isShopOnly } from "@lib/site-mode"
+import ActionCards from "@modules/home/components/action-cards"
+import Bestsellers from "@modules/home/components/bestsellers"
 import DiamondHero from "@modules/home/components/diamond-hero"
 import ShopFront from "@modules/home/templates/shop-front"
 import HeroAnimation from "@modules/landing/components/hero-animation"
@@ -18,15 +20,16 @@ export async function generateMetadata(): Promise<Metadata> {
  * the e-shop is live (SITE_MODE=shop, #47), the home page is the e-shop's.
  */
 export default async function Home(props: { params: Promise<{ countryCode: string }> }) {
-  if (isShopOnly()) {
-    const { countryCode } = await props.params
-    return <ShopFront countryCode={countryCode} />
-  }
+  const { countryCode } = await props.params
+  if (isShopOnly()) return <ShopFront countryCode={countryCode} />
   // Polishing on localhost (owner, 2026-11-30): the diamond hero from the
-  // prototype branch above the doctor's scroll story.
+  // prototype branch, the actions and the bestsellers under it (2026-12-01),
+  // then the doctor's scroll story.
   return (
     <>
       <DiamondHero />
+      <ActionCards />
+      <Bestsellers countryCode={countryCode} />
       <HeroAnimation belowContent />
     </>
   )

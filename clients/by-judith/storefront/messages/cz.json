@@ -458,5 +458,11 @@
     "west": "Preciznost západu",
     "goal": "Dva směry, jeden cíl",
     "replay": "Přehrát úvod znovu"
+  },
+  "actionCards": {
+    "heading": "Akce"
+  },
+  "bestsellers": {
+    "heading": "Bestsellers"
   }
 }
