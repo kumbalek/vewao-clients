@@ -57,6 +57,24 @@ const REFLECTION_PERIOD_S = 60
 const WALLS = 0.15
 /** How far the scattered facets drift. */
 const DRIFT = 8
+
+// Performance (owner, 2026-12-01: dropped frames on a fast machine, and the
+// page must not wait for the diamond).
+/**
+ * The see-through glass draws what lies behind it into a texture of its own
+ * every frame, most of the hero's GPU time (5.5 ms of 6 on an M4 Pro at 2x).
+ * At half the resolution it looks the same and costs half (owner,
+ * 2026-12-01: a quarter showed).
+ */
+const TRANSMISSION_SCALE = 0.5
+/**
+ * Frames a second: at most 60 while anything moves (a 120 Hz screen would
+ * draw 120, and the whole page dropped to 60 with it); at rest only the
+ * reflections circle, slowly, so 30 are plenty. With reduced motion nothing
+ * moves at rest: it draws only on a change.
+ */
+const MOVING_FPS = 60
+const RESTING_FPS = 30
 /** The widest claim's share of the hero's width, and how long the last claim stays to be read. */
 const CLAIM_WIDTH = 0.8
 const CLAIM_HOLD_S = 1.08
@@ -86,7 +104,12 @@ const EARLIER_HOLD = 0.85
  * long before the last claim has gone...
  */
 const OVERLAP_S = 0.6
-/** ...and each next claim this long before the one before has gone (0.6 s crowded them). */
+/**
+ * ...and each next claim this long before the one before has gone (0.6 s
+ * crowded them); in two lines (phones) only once it has gone (owner,
+ * 2026-12-01), as the second line leaving upwards crossed the next claim's
+ * first line rising into its place.
+ */
 const CLAIM_OVERLAP_S = 0.4
 /** The scattered facets drift and turn a quarter as fast as at first (owner, 2026-12-01: halved twice). */
 const DRIFT_SLOWNESS = 4
@@ -183,6 +206,9 @@ const wordShift = (t: number, rise: number, leave: number) =>
 /** Indexes 0..count-1 in random order. */
 const shuffled = (count: number) => Array.from({ length: count }, (_, index) => index).sort(() => Math.random() - 0.5)
 
+/** A pause between the scene's heavy steps, so the page handles clicks, scrolling and its own work in between. */
+const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+
 /**
  * What the glass reflects: a forest all around (owner, 2026-12-01: plants
  * off screen; Poly Haven's "Mossy Forest", CC0, shrunk to 256 x 128: it only
@@ -254,8 +280,11 @@ export async function createDiamondScene(
   // The facets' outlines, and the page's font, which the claims are painted in.
   const [svg] = await Promise.all([fetch(options.svgUrl).then((response) => response.text()), document.fonts.ready])
 
+  // Multisampled on every screen: without it the facets' edges flicker like a
+  // saw as the reflections circle, even at 2x (owner, 2026-12-01).
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.transmissionResolutionScale = TRANSMISSION_SCALE
   renderer.outputColorSpace = THREE.SRGBColorSpace
   // No tone mapping: through clear glass the backdrop must keep the page's
   // own colours (neutral tone mapping whitened the cream inside the diamond).
@@ -267,6 +296,7 @@ export async function createDiamondScene(
   // The reflections, built once with the forest in them (it is small, so the
   // glass waits for it rather than changing from the walls as it shows).
   const forest = await forestLoad
+  await breathe()
   const pmrem = new THREE.PMREMGenerator(renderer)
   const room = studio(forest)
   // Sharp (no blur): polished glass shows the strips' edges.
@@ -281,6 +311,7 @@ export async function createDiamondScene(
   })
   forest?.dispose()
   pmrem.dispose()
+  await breathe()
   // The studio circles on its own (owner, 2026-12-01: not with the pointer,
   // which phones lack), from a random moment so every visit starts elsewhere;
   // in seconds, counted only while it draws. Still with reduced motion.
@@ -309,6 +340,8 @@ export async function createDiamondScene(
   // The picture of the back layer while the claims run; sRGB keeps 8 bits enough.
   const behind = new THREE.WebGLRenderTarget(1, 1, { samples: 4, colorSpace: THREE.SRGBColorSpace })
   let layered = false
+  // A frame is due whatever the pace: a new size, a new font.
+  let due = true
   const bufferSize = new THREE.Vector2()
 
   const pixelRatio = () => Math.min(window.devicePixelRatio, 2)
@@ -385,6 +418,7 @@ export async function createDiamondScene(
       })
     }
   }
+  await breathe()
 
   // The camera's axis runs through the diamond's middle, wherever the anchor
   // puts it in the hero: the canvas is a window into a larger view centred on
@@ -588,10 +622,15 @@ export async function createDiamondScene(
     layoutWords(width, height)
     // The safe zone moved with the claims.
     separate()
+    due = true
   }
   fit()
+  await breathe()
   // A font that arrives later is painted again.
-  const repaint = () => layoutWords(container.clientWidth || 1, container.clientHeight || 1)
+  const repaint = () => {
+    layoutWords(container.clientWidth || 1, container.clientHeight || 1)
+    due = true
+  }
   document.fonts.addEventListener("loadingdone", repaint)
 
   /**
@@ -638,6 +677,7 @@ export async function createDiamondScene(
     const claimIn: number[] = []
     const claimOut: number[] = []
     const flownIn = (pieces.length - 1) * FLY_IN_STAGGER_S + FLY_IN_S
+    const claimOverlap = (container.clientWidth || 1) < TWO_LINES_BELOW ? 0 : CLAIM_OVERLAP_S
     let at = Math.max(flownIn - OVERLAP_S, 0)
     let claimsEnd = 0
     wordCounts.forEach((count, index) => {
@@ -647,13 +687,14 @@ export async function createDiamondScene(
       const out = at + WORD_IN_S + spread + hold
       claimOut.push(out)
       claimsEnd = out + spread + WORD_OUT_S
-      at = claimsEnd - CLAIM_OVERLAP_S
+      at = claimsEnd - claimOverlap
     })
     const assemble = Math.max(claimsEnd - OVERLAP_S, flownIn)
     const assembled = assemble + (pieces.length - 1) * ASSEMBLE_STAGGER_S + ASSEMBLE_S
     return { claimIn, claimOut, claimsEnd, assemble, assembled, end: assembled + 1 }
   }
-  const timeline = plan()
+  // Planned for the hero's width as it starts; a replay plans again.
+  let timeline = plan()
 
   let highlight: Region | null = null
   let assembled = false
@@ -695,6 +736,12 @@ export async function createDiamondScene(
       last = now
       return
     }
+    // A frame only when one is due at the pace, give or take half a frame of
+    // a fast screen (60 on 60 and 120 Hz screens, 72 on 144 Hz).
+    const settling = pieces.some((piece) => piece.rise !== (piece.region === highlight ? 1 : 0))
+    const fps = playing || settling || due ? MOVING_FPS : options.reducedMotion ? 0 : RESTING_FPS
+    if (!fps || now - last < 1000 / fps - 4) return
+    due = false
     const dt = Math.min((now - last) / 1000, 0.1)
     last = now
     if (playing) clock += dt
@@ -714,8 +761,10 @@ export async function createDiamondScene(
 
     inverse.copy(diamond.quaternion).invert()
     for (const piece of pieces) {
-      const raised = piece.region === highlight
-      piece.rise += ((raised ? 1 : 0) - piece.rise) * follow
+      const target = piece.region === highlight ? 1 : 0
+      piece.rise += (target - piece.rise) * follow
+      // Close enough is there, so it comes to rest.
+      if (Math.abs(target - piece.rise) < 0.001) piece.rise = target
 
       const flyIn = piece.flyInRank * FLY_IN_STAGGER_S
       const home = clamp01((t - timeline.assemble - piece.assembleRank * ASSEMBLE_STAGGER_S) / ASSEMBLE_S)
@@ -782,7 +831,7 @@ export async function createDiamondScene(
       renderer.render(scene, camera)
     }
 
-    // The page's loader gives way only now: the first frame compiles the glass's shaders.
+    // The page's loader gives way only now, with the glass on the canvas.
     if (!drawn) {
       drawn = true
       options.onReady()
@@ -793,12 +842,30 @@ export async function createDiamondScene(
     }
   }
 
+  // The shaders compile in the background (KHR_parallel_shader_compile)
+  // instead of stalling the first frame (0.3 s): for the canvas, for render
+  // targets (the transmission's texture, the claims' back layer), and the
+  // glass's back faces, which the transmission draws into its texture.
+  camera.layers.enableAll()
+  await renderer.compileAsync(scene, camera)
+  const probe = new THREE.WebGLRenderTarget(1, 1)
+  renderer.setRenderTarget(probe)
+  await renderer.compileAsync(scene, camera)
+  glass.side = THREE.BackSide
+  await renderer.compileAsync(scene, camera)
+  glass.side = THREE.DoubleSide
+  // three keeps the program it prepared last until the material says it changed.
+  glass.needsUpdate = true
+  renderer.setRenderTarget(null)
+  probe.dispose()
+
   const resize = new ResizeObserver(fit)
   resize.observe(container)
   resize.observe(anchor)
   // No drawing while the hero is off screen.
   const intersection = new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting
+    due = true
   })
   intersection.observe(container)
 
@@ -815,6 +882,7 @@ export async function createDiamondScene(
     },
     replay: () => {
       if (options.reducedMotion) return
+      timeline = plan()
       playing = true
       clock = 0
       assembled = false
