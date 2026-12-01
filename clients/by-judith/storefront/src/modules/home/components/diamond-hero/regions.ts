@@ -1,14 +1,19 @@
 /**
- * What a carousel slide lifts out of the diamond: one of its three tones (the
- * facets' colours sort into red, gold and green, owner 2026-11-25), or a
- * region by position. West and east follow the clinic's own story (the
- * landing hero: Západ on the left, Východ on the right).
+ * What a carousel slide lifts out of the diamond: one of five symmetric
+ * sections by position (owner, 2026-12-01), no longer the logo's colours.
+ * West and east follow the clinic's own story (the landing hero: Západ on the
+ * left, Východ on the right).
  */
 export type Region = "crown" | "west" | "heart" | "east" | "base"
-export type Tone = "red" | "gold" | "green" | "neutral"
-export type Highlight = { tone: Tone } | { region: Region }
 
-export const REGIONS: Region[] = ["crown", "west", "heart", "east", "base"]
+/**
+ * The order the slides raise them in, from the second slide on (the first
+ * raises nothing): top, right, left, bottom, middle.
+ */
+export const REGIONS: Region[] = ["crown", "east", "west", "base", "heart"]
+
+/** The section a slide raises, by its place in the carousel. */
+export const regionOfSlide = (index: number): Region | null => (index === 0 ? null : REGIONS[(index - 1) % REGIONS.length])
 
 /**
  * A facet's region by its centre in the logo's SVG coordinates (156.96 x
@@ -25,30 +30,3 @@ export function regionOf(x: number, y: number): Region {
   if (x > 97) return "east"
   return "heart"
 }
-
-/**
- * The logo's 14 colours by tone, by hue: red below 30°, gold 30–55°, green
- * above, the dark olive with the greens it sits among. White, cream and
- * greige belong to none. Of the 30 facets: red 7, gold 7, green 11.
- */
-const TONES: Record<string, Tone> = {
-  "#965a40": "red",
-  "#cda082": "red",
-  "#efd2bb": "red",
-  "#7f674a": "gold",
-  "#aa813a": "gold",
-  "#c5a677": "gold",
-  "#e6d39f": "gold",
-  "#54513a": "green",
-  "#78836a": "green",
-  "#82967a": "green",
-  "#bcbfa5": "green",
-  "#ffffff": "neutral",
-  "#f3e7d0": "neutral",
-  "#dcd6c6": "neutral",
-}
-
-export const toneOf = (hex: string): Tone => TONES[hex.toLowerCase()] ?? "neutral"
-
-export const highlights = (highlight: Highlight, piece: { tone: Tone; region: Region }) =>
-  "tone" in highlight ? piece.tone === highlight.tone : piece.region === highlight.region

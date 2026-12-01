@@ -222,8 +222,8 @@
   font-size: inherit;
 }
 
-/* The diamond hero (prototype, 2026-11-25): the slide's entrance, and the
-   fallback that shows the logo and the carousel when WebGL does not start. */
+/* The diamond hero (prototype, 2026-11-25): the slide's entrance, and a
+   delayed fade-in, for the loader and for the carousel without JavaScript. */
 @keyframes diamond-in {
   from {
     opacity: 0;

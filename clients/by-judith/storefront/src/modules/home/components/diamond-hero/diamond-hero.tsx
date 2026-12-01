@@ -7,9 +7,7 @@ import { useEffect, useRef, useState } from "react"
 import { ButtonLink } from "@modules/design-system"
 
 import type { DiamondScene } from "./diamond-scene"
-import type { Highlight } from "./regions"
-import { DEFAULT_TUNING, type DiamondTuning } from "./tuning"
-import TuningPanel from "./tuning-panel"
+import type { Region } from "./regions"
 
 export type DiamondSlide = {
   key: string
@@ -18,91 +16,105 @@ export type DiamondSlide = {
   href: string
   /** The button's label; "Zobrazit nabídku" without one. */
   cta: string | null
-  /** The facets the slide brings forward. */
-  highlight: Highlight
+  /** The section of the diamond the slide raises, or none. */
+  highlight: Region | null
 }
 
 const REDUCED = "(prefers-reduced-motion: reduce)"
-/** The tuning knobs exist only while developing (owner, 2026-11-30). */
-const TUNING = process.env.NODE_ENV !== "production"
-const TUNING_KEY = "diamond-tuning"
+/** The intro plays once per browser (owner, 2026-12-01); the rewind button plays it again. */
+const PLAYED_KEY = "animation_played"
 const AUTOPLAY_MS = 6000
+
+function introPlayed() {
+  try {
+    return window.localStorage.getItem(PLAYED_KEY) === "true"
+  } catch {
+    // Storage blocked: the intro plays on every visit.
+    return false
+  }
+}
+
+function rememberIntro() {
+  try {
+    window.localStorage.setItem(PLAYED_KEY, "true")
+  } catch {
+    // Not kept: it plays again next time.
+  }
+}
 
 /**
  * The diamond and the carousel beside it (below it on phones). The WebGL
- * canvas covers the whole hero, so the facets swirl in across all of it; the
- * diamond comes to rest on the anchor, the left column, which shows the logo
- * SVG until WebGL draws. The carousel appears once the diamond is whole, or
- * after a few seconds without it (CSS fallback, so it also shows without
- * JavaScript). Slides change on their own every 6 s until the visitor uses the
- * controls or pauses them (WCAG 2.2.2).
+ * canvas covers the whole hero: the facets fly in and scatter across it while
+ * three big claims rise in one after another (owner, 2026-12-01), then lock
+ * into the diamond on the anchor, the left column, which shows a small loader
+ * until WebGL draws its first frame (the logo SVG only without WebGL). The
+ * intro plays on the first visit only, never with reduced motion; afterwards
+ * a rewind button in the hero's bottom right plays it again. The carousel
+ * appears once the diamond is whole; at once without WebGL, and after a few
+ * seconds without JavaScript (CSS fallback).
+ * Slides change on their own every 6 s until the visitor uses the controls or
+ * pauses them (WCAG 2.2.2).
  */
 export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }) {
   const t = useTranslations("diamondHero")
   const tHero = useTranslations("hero")
   const canvasRef = useRef<HTMLDivElement>(null)
   const anchorRef = useRef<HTMLDivElement>(null)
+  const textRef = useRef<HTMLSpanElement>(null)
   const sceneRef = useRef<DiamondScene | null>(null)
   const [drawing, setDrawing] = useState(false)
+  // No WebGL: the logo instead of the glass.
+  const [failed, setFailed] = useState(false)
   const [assembled, setAssembled] = useState(false)
+  // The rewind button: from the first time the diamond is whole, unless motion is reduced.
+  const [replayable, setReplayable] = useState(false)
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(true)
-  const [tuning, setTuning] = useState<DiamondTuning>(DEFAULT_TUNING)
-  const tuningRef = useRef(tuning)
-  tuningRef.current = tuning
-
-  // The values tuned last time, in this browser.
-  useEffect(() => {
-    if (!TUNING) return
-    try {
-      const stored = window.localStorage.getItem(TUNING_KEY)
-      if (stored) setTuning({ ...DEFAULT_TUNING, ...JSON.parse(stored) })
-    } catch {
-      // Storage blocked or a broken value: the defaults stay.
-    }
-  }, [])
-
-  useEffect(() => {
-    sceneRef.current?.setTuning(tuning)
-    if (!TUNING) return
-    try {
-      window.localStorage.setItem(TUNING_KEY, JSON.stringify(tuning))
-    } catch {
-      // Not kept: the knobs still work.
-    }
-  }, [tuning])
 
   // three.js loads after the page, as its own chunk.
   useEffect(() => {
     let disposed = false
     const container = canvasRef.current
     const anchor = anchorRef.current
-    if (!container || !anchor) return
+    const text = textRef.current
+    if (!container || !anchor || !text) return
+    const reducedMotion = window.matchMedia(REDUCED).matches
     import("./diamond-scene")
       .then(({ createDiamondScene }) =>
         createDiamondScene(container, anchor, {
           svgUrl: "/logo_new.svg",
-          reducedMotion: window.matchMedia(REDUCED).matches,
+          forestUrl: "/mossy_forest_256.hdr",
+          claims: [t("east"), t("west"), t("goal")],
+          text,
+          intro: !introPlayed(),
+          reducedMotion,
           onReady: () => !disposed && setDrawing(true),
-          onAssembled: () => !disposed && setAssembled(true),
-          tuning: tuningRef.current,
+          onAssembled: () => {
+            if (disposed) return
+            setAssembled(true)
+            if (reducedMotion) return
+            setReplayable(true)
+            rememberIntro()
+          },
         })
       )
       .then((scene) => {
         if (disposed) scene.dispose()
-        else {
-          sceneRef.current = scene
-          // Values that changed while three.js was loading.
-          scene.setTuning(tuningRef.current)
-        }
+        else sceneRef.current = scene
       })
-      // No WebGL: the static logo stays and the carousel shows at once.
-      .catch(() => !disposed && setAssembled(true))
+      // No WebGL: the static logo and the carousel at once.
+      .catch(() => {
+        if (disposed) return
+        setFailed(true)
+        setAssembled(true)
+      })
     return () => {
       disposed = true
       sceneRef.current?.dispose()
       sceneRef.current = null
     }
+    // The claims are read once, as the intro starts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -123,27 +135,62 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
     setIndex((next + slides.length) % slides.length)
   }
 
+  // The intro again; the carousel waits for the diamond, then starts from the first slide.
+  const replay = () => {
+    setAssembled(false)
+    setIndex(0)
+    sceneRef.current?.replay()
+  }
+
   return (
-    <section
-      data-testid="diamond-hero"
-      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_30%_40%,rgb(215_180_107/0.18),transparent_60%)]"
-    >
+    // On desktop the menu and the hero take 90% of the screen's height (owner,
+    // 2026-12-01). --menu is the site header's height above it: the bar and
+    // the booking button under it below 1280px, the bar with its top line from there.
+    <section data-testid="diamond-hero" className="relative overflow-hidden small:[--menu:129px] medium:[--menu:114px]">
       <h1 className="sr-only">{tHero("claim")}</h1>
-      {/* The canvas, over the whole hero and under its content. */}
-      <div ref={canvasRef} className="pointer-events-none absolute inset-0" data-testid="diamond-stage" />
+      {/* The canvas, over the whole hero and under its content; it fades in. */}
+      <div
+        ref={canvasRef}
+        className={clx(
+          "pointer-events-none absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none",
+          drawing ? "opacity-100" : "opacity-0"
+        )}
+        data-testid="diamond-stage"
+      />
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-6 py-6 small:grid-cols-2 small:gap-12 small:py-10">
-        {/* Where the diamond comes to rest. */}
-        <div ref={anchorRef} className="relative h-[36svh] min-h-[240px] small:h-[56svh] small:min-h-[420px]" data-testid="diamond-anchor">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo_new.svg"
-            alt=""
-            className={clx(
-              "absolute left-1/2 top-1/2 h-[74%] w-auto -translate-x-1/2 -translate-y-1/2",
-              // Shown only if WebGL has not started drawing within a moment.
-              drawing ? "hidden" : "animate-[diamond-fallback_400ms_ease-out_1200ms_both] opacity-0"
-            )}
-          />
+        {/*
+          Where the diamond comes to rest, with nothing behind it (owner,
+          2026-12-01). On desktop it sets the hero's height: 90% of the screen
+          less the menu and the hero's padding (py-10).
+        */}
+        <div
+          ref={anchorRef}
+          className="relative h-[36svh] min-h-[240px] small:h-[calc(90svh_-_var(--menu)_-_5rem)] small:min-h-[420px]"
+          data-testid="diamond-anchor"
+        >
+          {/* The claims' font and colour: WebGL sets them as this element's style says. */}
+          <span ref={textRef} aria-hidden="true" className="hidden text-ink" />
+          {failed ? (
+            // Without WebGL, the logo stands in for the glass.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src="/logo_new.svg"
+              alt=""
+              className="absolute left-1/2 top-1/2 h-[74%] w-auto -translate-x-1/2 -translate-y-1/2 animate-[diamond-in_500ms_ease-out] motion-reduce:animate-none"
+            />
+          ) : (
+            !drawing && (
+              // While the glass starts, a small loader (owner, 2026-12-01: not
+              // the colourful logo); after a moment only, so a quick start shows none.
+              <span
+                aria-hidden="true"
+                className="absolute left-1/2 top-1/2 -ml-3 -mt-3 h-6 w-6 animate-[diamond-fallback_300ms_ease-out_400ms_both] opacity-0"
+                data-testid="diamond-loader"
+              >
+                <span className="block h-full w-full animate-spin rounded-full border-2 border-ink/15 border-t-ink/60" />
+              </span>
+            )
+          )}
         </div>
 
         <div
@@ -152,7 +199,12 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           data-testid="diamond-carousel"
           className={clx(
             "flex flex-col gap-6",
-            assembled ? "opacity-100 transition-opacity duration-500" : "animate-[diamond-fallback_500ms_ease-out_3500ms_both] opacity-0"
+            assembled
+              ? "opacity-100 transition-opacity duration-500"
+              : drawing
+                ? // The intro is running: out of sight and out of the tab order.
+                  "invisible opacity-0"
+                : "animate-[diamond-fallback_500ms_ease-out_3500ms_both] opacity-0"
           )}
         >
           <div aria-live={playing ? "off" : "polite"}>
@@ -217,7 +269,16 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           </div>
         </div>
       </div>
-      {TUNING && <TuningPanel value={tuning} onChange={setTuning} onReset={() => setTuning(DEFAULT_TUNING)} />}
+      {/* Stays once shown, also while the intro replays, so the focus is not lost. */}
+      {replayable && (
+        <div className="absolute bottom-4 right-4 animate-[diamond-in_500ms_ease-out] small:bottom-6 small:right-6" data-testid="diamond-replay">
+          <ControlButton label={t("replay")} onClick={replay}>
+            {/* A round arrow, as on a refresh button (owner, 2026-12-01). */}
+            <path d="M14 8a6 6 0 1 1-6-6c1.68 0 3.29.67 4.49 1.83L14 5.33" />
+            <path d="M14 2v3.33h-3.33" />
+          </ControlButton>
+        </div>
+      )}
     </section>
   )
 }

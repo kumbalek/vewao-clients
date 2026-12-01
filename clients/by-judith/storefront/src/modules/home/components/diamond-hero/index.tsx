@@ -2,13 +2,13 @@ import { listMenuCategories } from "@lib/data/categories"
 import type { MenuCategory } from "@lib/util/menu-categories"
 
 import DiamondHeroClient, { type DiamondSlide } from "./diamond-hero"
-import type { Highlight } from "./regions"
+import { regionOfSlide } from "./regions"
 
 /**
- * The first three slides, each lifting one tone of the diamond (owner,
- * 2026-11-25): acupuncture the red facets, the clinic the gold, the herbs the
- * green. Their texts come from the shop's categories where there is one, the
- * clinic's from the landing ("Snoubíme západ s východem").
+ * The first three slides (owner, 2026-11-25). Their texts come from the
+ * shop's categories where there is one, the clinic's from the landing
+ * ("Snoubíme západ s východem"). The first raises nothing, the next ones a
+ * section of the diamond each, in the order of REGIONS (owner, 2026-12-01).
  */
 const FEATURED: {
   key: string
@@ -17,18 +17,16 @@ const FEATURED: {
   description?: string
   href?: string
   cta?: string
-  highlight: Highlight
 }[] = [
-  { key: "akupunktura", title: "Akupunktura", category: "vychodni-medicina", highlight: { tone: "red" } },
+  { key: "akupunktura", title: "Akupunktura", category: "vychodni-medicina" },
   {
     key: "klinika",
     title: "Klinika",
     description: "Snoubíme západ s východem",
     href: "/content/contact",
     cta: "Kontakt a otevírací doba",
-    highlight: { tone: "gold" },
   },
-  { key: "herbs", category: "herbs", highlight: { tone: "green" } },
+  { key: "herbs", category: "herbs" },
 ]
 
 /**
@@ -39,7 +37,7 @@ export default async function DiamondHero() {
   const categories = await listMenuCategories().catch(() => [] as MenuCategory[])
   const byHandle = new Map(categories.map((category) => [category.handle, category]))
 
-  const featured: DiamondSlide[] = FEATURED.map((slide) => {
+  const featured: DiamondSlide[] = FEATURED.map((slide, index) => {
     const category = slide.category ? byHandle.get(slide.category) : undefined
     return {
       key: slide.key,
@@ -47,7 +45,7 @@ export default async function DiamondHero() {
       description: slide.description ?? category?.subtitle ?? null,
       href: slide.href ?? (category ? `/categories/${category.handle}` : "/shop"),
       cta: slide.cta ?? null,
-      highlight: slide.highlight,
+      highlight: regionOfSlide(index),
     }
   })
   return <DiamondHeroClient slides={featured} />

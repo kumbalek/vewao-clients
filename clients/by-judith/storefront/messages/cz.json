@@ -453,6 +453,10 @@
     "previous": "Předchozí",
     "next": "Další",
     "pause": "Zastavit přepínání",
-    "play": "Spustit přepínání"
+    "play": "Spustit přepínání",
+    "east": "Moudrost východu",
+    "west": "Preciznost západu",
+    "goal": "Dva směry, jeden cíl",
+    "replay": "Přehrát úvod znovu"
   }
 }
