@@ -36,6 +36,7 @@ returns 404 in production builds and needs no backend.
 | `text-sage-strong` | #65775B | Sage text at body size (4.8:1) |
 | `bg-cream`, `bg-greige` | #F4E7D0, #CAC8B6 | Scrollbar, quiet fills |
 | `from-sand-light to-sand` | #F5EBD7 → #EBD2B4 | Hero glow |
+| `bg-studio` | #1E1B17 | Backdrop of the doctor's clips (home) |
 | `text-danger`, `text-success` | #E11D48, #15803D | Status |
 | `rounded-card` / `-popover` / `-chip` | 3rem / 1.4rem / 1rem | Panels / floating cards / swatches |
 

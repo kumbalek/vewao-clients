@@ -17,6 +17,7 @@ import {
   procedureTree,
   type CategoryEntry,
   type Located,
+  type MenuCategory as ProcedureOverview,
   type ProcedureEntry,
   type ProcedureImage,
 } from "@lib/util/procedures"
@@ -95,6 +96,20 @@ export async function listProcedureMenu(): Promise<MenuCategory[]> {
     }))
   } catch (error) {
     console.error("Procedure menu could not be loaded", error)
+    return []
+  }
+}
+
+/**
+ * The categories with their procedures and sub-procedures, in menu order, as
+ * the home page lists them; empty if the CMS cannot be reached.
+ */
+export async function listProcedureOverview(): Promise<ProcedureOverview[]> {
+  try {
+    const { categories, procedures } = await publishedEntries()
+    return procedureMenu(procedureTree(categories, procedures))
+  } catch (error) {
+    console.error("Procedure overview could not be loaded", error)
     return []
   }
 }

@@ -1,4 +1,6 @@
 export { default as ArrowLink } from "./components/arrow-link"
+export { default as Badge } from "./components/badge"
+export type { BadgeProps, BadgeTone } from "./components/badge"
 export { default as Button, buttonClasses } from "./components/button"
 export type {
   ButtonProps,

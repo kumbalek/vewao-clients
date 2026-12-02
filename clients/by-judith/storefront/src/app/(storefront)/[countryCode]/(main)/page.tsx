@@ -2,8 +2,12 @@ import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
 import { isShopOnly } from "@lib/site-mode"
+import DiamondHero from "@modules/home/components/diamond-hero"
+import GoogleReviews from "@modules/home/components/google-reviews"
+import HomeActions from "@modules/home/components/home-actions"
+import HomeMedicine from "@modules/home/components/home-medicine"
+import HomeShop from "@modules/home/components/home-shop"
 import ShopFront from "@modules/home/templates/shop-front"
-import HeroAnimation from "@modules/landing/components/hero-animation"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata")
@@ -17,9 +21,19 @@ export async function generateMetadata(): Promise<Metadata> {
  * the e-shop is live (SITE_MODE=shop, #47), the home page is the e-shop's.
  */
 export default async function Home(props: { params: Promise<{ countryCode: string }> }) {
-  if (isShopOnly()) {
-    const { countryCode } = await props.params
-    return <ShopFront countryCode={countryCode} />
-  }
-  return <HeroAnimation />
+  const { countryCode } = await props.params
+  if (isShopOnly()) return <ShopFront countryCode={countryCode} />
+  // Polishing on localhost (owner, 2026-11-30): the diamond hero from the
+  // prototype branch, the actions from the CMS, the clinic's Google rating
+  // and the shop under it (2026-12-01/02), then Východní and Západní
+  // medicína beside the doctor's clips (2026-12-02, #106).
+  return (
+    <>
+      <DiamondHero />
+      <HomeActions />
+      <GoogleReviews />
+      <HomeShop countryCode={countryCode} />
+      <HomeMedicine />
+    </>
+  )
 }

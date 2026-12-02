@@ -179,7 +179,15 @@ kept. The owner chose to build in steps:
 
 ## Landing page — 2026-09-30
 
-The home page is the new landing hero: a scroll-driven frame sequence of the
+**Replaced 2026-12-02 (vewao-clients#106).** The home page now opens with the
+diamond hero. The frame sequence below is gone, with its frames and its module.
+At the foot of the home page, Východní and Západní medicína list their
+procedures from the CMS beside two new square clips of the doctor
+(`content/vychod_n.m4v`, `content/zapad_n.m4v`, in
+`storefront/public/assets/home/medicine/`). Each clip fades in and plays once
+at mid-screen. The rest of this section is the record of the original hero.
+
+The home page was the new landing hero: a scroll-driven frame sequence of the
 lead doctor, imported from the legacy repo's `new-hp` branch (staged work on
 `df902c9`). Details and frame regeneration are in
 `storefront/src/modules/landing/README.md`.

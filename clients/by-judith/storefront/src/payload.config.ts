@@ -8,6 +8,7 @@ import { buildConfig, type Payload } from "payload"
 
 import { IconList } from "./cms/blocks/icon-list"
 import { Articles } from "./cms/collections/Articles"
+import { HomeActions } from "./cms/collections/HomeActions"
 import { Media } from "./cms/collections/Media"
 import { News } from "./cms/collections/News"
 import { Pages } from "./cms/collections/Pages"
@@ -17,6 +18,7 @@ import { Products } from "./cms/collections/Products"
 import { Sales } from "./cms/collections/Sales"
 import { Topics } from "./cms/collections/Topics"
 import { Users } from "./cms/collections/Users"
+import { Videos } from "./cms/collections/Videos"
 import { migrations } from "./cms/migrations"
 
 // The Payload CLI (types, import map, migrations) runs from the storefront root.
@@ -64,7 +66,7 @@ export default buildConfig({
   },
   i18n: { supportedLanguages: { cs, en }, fallbackLanguage: "cs" },
   onInit: ensureInitialAdmin,
-  collections: [Pages, Articles, Topics, ProcedureCategories, Procedures, News, Products, Sales, Media, Users],
+  collections: [HomeActions, Pages, Articles, Topics, ProcedureCategories, Procedures, News, Products, Sales, Media, Videos, Users],
   // Scheduled publishing queues a job; this server runs due jobs every minute.
   // The cron starts with Payload, on the first request that uses the CMS. A job
   // runs outside any request, where Next cannot expire cached pages, so a
@@ -89,7 +91,10 @@ export default buildConfig({
   plugins: s3
     ? [
         s3Storage({
-          collections: { media: { prefix: process.env.CMS_S3_PREFIX || "cms" } },
+          collections: {
+            media: { prefix: process.env.CMS_S3_PREFIX || "cms" },
+            videos: { prefix: process.env.CMS_S3_PREFIX || "cms" },
+          },
           bucket: s3,
           config: {
             region: process.env.CMS_S3_REGION,

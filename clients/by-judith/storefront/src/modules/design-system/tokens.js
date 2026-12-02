@@ -38,6 +38,9 @@ const colors = {
     light: "#F5EBD7", // light end of the hero glow
     DEFAULT: "#EBD2B4", // warm end of the hero glow
   },
+  // The warm near-black backdrop of the doctor's clips (home, #106), so a
+  // section around them reads as the same studio. White text 17.1:1.
+  studio: "#1E1B17",
   // Status.
   danger: "#E11D48", // 4.7:1: errors, required markers
   success: "#15803D", // 5.0:1: confirmations

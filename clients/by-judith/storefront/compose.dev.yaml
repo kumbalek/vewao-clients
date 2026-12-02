@@ -1,0 +1,54 @@
+# The storefront's dev server in Docker (owner, 2026-12-02): started, stopped
+# and logged like the rest of the dev stack instead of a stray `next dev`.
+#
+#   docker compose -f compose.dev.yaml up -d      # start (first run installs)
+#   docker compose -f compose.dev.yaml logs -f    # follow, e.g. a Payload prompt
+#   docker compose -f compose.dev.yaml restart    # after a config change
+#   docker compose -f compose.dev.yaml down       # stop
+#
+# Needs the platform's dev stack (Postgres on 127.0.0.1:5433) and Medusa on
+# the Mac's :9000. The source is bind-mounted, so edits reload as before;
+# node_modules, .next and the pnpm store are Linux volumes (the Mac's have
+# macOS binaries). The settings come from .env.local; only the addresses the
+# server itself calls are turned towards the Mac (host.docker.internal), the
+# browser keeps localhost.
+name: by-judith-storefront
+services:
+  storefront:
+    image: node:22.20.0-bookworm-slim
+    init: true
+    working_dir: /app
+    env_file: .env.local
+    environment:
+      NODE_ENV: development
+      MEDUSA_BACKEND_URL: http://host.docker.internal:9000
+      NEXT_PUBLIC_MEDUSA_BACKEND_URL: http://localhost:9000
+      npm_config_store_dir: /pnpm-store
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      NEXT_TELEMETRY_DISABLED: "1"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        corepack enable
+        pnpm install --frozen-lockfile
+        # The CMS database as the Mac sees it, from inside the container.
+        export PAYLOAD_DATABASE_URL="$$(printf %s "$$PAYLOAD_DATABASE_URL" | sed -E 's#@(127\.0\.0\.1|localhost):#@host.docker.internal:#')"
+        exec pnpm exec next dev -p 8000 -H 0.0.0.0
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - next:/app/.next
+      - pnpm-store:/pnpm-store
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/cz',{redirect:'manual'}).then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 30s
+      start_period: 180s
+      retries: 10
+volumes:
+  node_modules:
+  next:
+  pnpm-store:
