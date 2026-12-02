@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { categoryCta, categoryImage, findMenuCategory, menuCategories } from "../src/lib/util/menu-categories.ts"
+import { categoryCta, categoryImage, menuCategories } from "../src/lib/util/menu-categories.ts"
 
 const category = (id, name, rank, parent = null) => ({
   id,
@@ -85,15 +85,4 @@ test("a category's call to action needs a label and a URL; a path drops its coun
   ]) {
     assert.equal(categoryCta(metadata), null, JSON.stringify(metadata))
   }
-})
-
-test("a menu category is found by its handle at the top or below it", () => {
-  const menu = menuCategories([
-    category("herbs", "Herbs", 0),
-    category("acute", "Acute", 0, "herbs"),
-    category("gold-edition", "Gold Edition", 1, "herbs"),
-  ])
-  assert.equal(findMenuCategory(menu, "herbs")?.title, "Herbs")
-  assert.equal(findMenuCategory(menu, "gold-edition")?.title, "Gold Edition")
-  assert.equal(findMenuCategory(menu, "ultherapy"), undefined)
 })

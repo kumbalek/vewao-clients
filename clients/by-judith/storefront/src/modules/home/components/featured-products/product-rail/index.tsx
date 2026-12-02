@@ -2,7 +2,7 @@ import { listProducts } from "@lib/data/products"
 import { HttpTypes } from "@medusajs/types"
 import type { MenuCategory } from "@lib/util/menu-categories"
 
-import ProductRow from "@modules/home/components/featured-products/product-row"
+import ProductPreview from "@modules/products/components/product-preview"
 
 export default async function ProductRail({
   category,
@@ -30,7 +30,18 @@ export default async function ProductRail({
   return (
     <li className="content-container max-w-7xl" data-testid="category-rail">
       {/* The category's name as the section's heading, without a "view all" link (owner, 2026-11-25). */}
-      <ProductRow title={category.title} products={pricedProducts} region={region} />
+      <h2 className="mb-16 text-4xl leading-tight text-ui-fg-base small:text-6xl">{category.title}</h2>
+      <div className="w-full">
+        {/* 3rem between the cards and the scrollbar (the padding), 6rem under it (owner, 2026-11-25). */}
+        <ul className="mb-24 flex overflow-x-auto gap-4 pb-12 small:scrollbar px-px1">
+          {pricedProducts &&
+            pricedProducts.map((product) => (
+              <li key={product.id} className="flex-shrink-0 w-64 small:w-96">
+                <ProductPreview product={product} region={region} isFeatured />
+              </li>
+            ))}
+        </ul>
+      </div>
     </li>
   )
 }

@@ -56,16 +56,6 @@ const link = ({ id, handle, name, metadata }: StoreCategory): MenuCategoryLink =
   image: categoryImage(metadata),
 })
 
-/** A category of the menu by its handle, at the top or one level below it. */
-export function findMenuCategory(categories: MenuCategory[], handle: string): MenuCategoryLink | undefined {
-  for (const category of categories) {
-    if (category.handle === handle) return category
-    const child = category.children.find((link) => link.handle === handle)
-    if (child) return child
-  }
-  return undefined
-}
-
 export function menuCategories(categories: StoreCategory[]): MenuCategory[] {
   return categories
     .filter((category) => !category.parent_category_id)

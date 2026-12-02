@@ -1,51 +1,71 @@
 import { HttpTypes } from "@medusajs/types"
 import { getTranslations } from "next-intl/server"
 
-import { listMenuCategories } from "@lib/data/categories"
 import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
-import { findMenuCategory, type MenuCategory } from "@lib/util/menu-categories"
-import { pickRandom } from "@lib/util/pick-random"
-import ProductRow from "@modules/home/components/featured-products/product-row"
-
-/** The voucher first (owner, 2026-12-01)... */
-const VOUCHER = "vstupni-osobni-diagnostika-judity-halvove"
-/** ...then this many herbs of each line, picked at random on every visit. */
-const HERB_LINES = ["acute", "gold-edition"]
-const PER_LINE = 2
+import DiamondHeadline from "@modules/common/components/diamond-headline"
+import ProductPreview from "@modules/products/components/product-preview"
 
 /**
- * The home page's bestsellers: a row of product cards that scrolls sideways,
- * as the e-shop's category rails. A product that cannot be loaded is left
- * out; with none, no section.
+ * The best seller of each category but DP Dermaceuticals, in this order, as
+ * the owner names them (2026-12-02: the new shop has too few orders yet to
+ * count them): Herbs, Východní medicína, Západní medicína, Ultherapy®.
  */
-export default async function Bestsellers({ countryCode }: { countryCode: string }) {
+const BESTSELLERS = [
+  "antistress",
+  "vstupni-osobni-diagnostika-judity-halvove",
+  "modelace-a-hydratace-rtu-lips-by-boris-jegorov",
+  "ultherapy-aplikace-na-jednotlive-partie",
+]
+
+/**
+ * The home page's bestsellers: the shop's product cards in a row, four
+ * columns from 1024px, two on tablets, one under another on phones. A
+ * product that is not published or cannot be loaded is left out; with none,
+ * no section.
+ */
+export default async function Bestsellers({
+  countryCode,
+}: {
+  countryCode: string
+}) {
   const region = await getRegion(countryCode)
   if (!region) return null
 
-  const products = (query: HttpTypes.StoreProductListParams) =>
-    listProducts({ regionId: region.id, queryParams: query })
-      .then(({ response }) => response.products)
-      .catch(() => [] as HttpTypes.StoreProduct[])
-
-  const [t, categories] = await Promise.all([
+  const [t, found] = await Promise.all([
     getTranslations("bestsellers"),
-    listMenuCategories().catch(() => [] as MenuCategory[]),
+    listProducts({
+      regionId: region.id,
+      queryParams: { handle: BESTSELLERS, limit: BESTSELLERS.length },
+    })
+      .then(({ response }) => response.products)
+      .catch(() => [] as HttpTypes.StoreProduct[]),
   ])
-  const [voucher, ...lines] = await Promise.all([
-    products({ handle: [VOUCHER] }),
-    ...HERB_LINES.map((handle) => {
-      const line = findMenuCategory(categories, handle)
-      return line ? products({ category_id: [line.id], limit: 50 }) : Promise.resolve([])
-    }),
-  ])
-
-  const picked = [...voucher, ...lines.flatMap((line) => pickRandom(line, PER_LINE))]
-  if (!picked.length) return null
+  const products = BESTSELLERS.flatMap((handle) =>
+    found.filter((product) => product.handle === handle)
+  )
+  if (!products.length) return null
 
   return (
-    <section className="content-container max-w-7xl pt-12 small:pt-24" data-testid="bestsellers">
-      <ProductRow title={t("heading")} products={picked} region={region} />
+    <section
+      className="content-container max-w-7xl py-12 small:py-24"
+      data-testid="bestsellers"
+    >
+      {/*
+        The headline like the hero's intro claims, three pieces of the diamond
+        around it (owner, 2026-12-02, kept over a glass slab); centred, about
+        20% larger than the other sections' headings.
+      */}
+      <DiamondHeadline className="mb-16 text-[2.75rem] leading-tight text-ui-fg-base small:text-7xl">
+        {t("heading")}
+      </DiamondHeadline>
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-12 xsmall:grid-cols-2 small:grid-cols-4">
+        {products.map((product) => (
+          <li key={product.id}>
+            <ProductPreview product={product} region={region} isFeatured />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

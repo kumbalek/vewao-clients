@@ -1,6 +1,7 @@
 import * as THREE from "three"
-import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js"
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
+
+import { glassMaterial, loadForest, pageColour, studioEnvironment, studioLights } from "@modules/common/glass/glass"
 
 import { regionOf, type Region } from "./regions"
 
@@ -53,8 +54,6 @@ const RAISED_HEIGHT = 57
 /** The studio circles this many degrees round, once a minute, so the glints glide along the edges. */
 const REFLECTION_SWAY = 15
 const REFLECTION_PERIOD_S = 60
-/** The reflections' grey walls if the forest fails to load (0 black, 1 white): dark edges. */
-const WALLS = 0.15
 /** How far the scattered facets drift. */
 const DRIFT = 8
 
@@ -209,52 +208,6 @@ const shuffled = (count: number) => Array.from({ length: count }, (_, index) => 
 /** A pause between the scene's heavy steps, so the page handles clicks, scrolling and its own work in between. */
 const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
-/**
- * What the glass reflects: a forest all around (owner, 2026-12-01: plants
- * off screen; Poly Haven's "Mossy Forest", CC0, shrunk to 256 x 128: it only
- * marks the reflections), or if it fails to load, walls of one grey; and
- * bright studio strips around the diamond, brighter than white
- * (the environment is HDR). The front faces mostly see through; the rounded
- * edges, turned every way, catch a strip somewhere, and at a glancing angle
- * reflect the forest or the walls, which outlines the facets.
- */
-function studio(forest: THREE.Texture | null) {
-  const room = new THREE.Scene()
-  if (forest) {
-    // Mirrored so its inside shows the photo the right way round.
-    const sphere = new THREE.SphereGeometry(20, 64, 32).scale(-1, 1, 1)
-    room.add(new THREE.Mesh(sphere, new THREE.MeshBasicMaterial({ map: forest })))
-  } else {
-    const wall = new THREE.MeshBasicMaterial({ side: THREE.BackSide })
-    wall.color.setScalar(WALLS)
-    room.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), wall))
-  }
-  const strip = (width: number, height: number, intensity: number, x: number, y: number, z: number) => {
-    const light = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })
-    light.color.setScalar(intensity)
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), light)
-    mesh.position.set(x, y, z)
-    mesh.lookAt(0, 0, 0)
-    room.add(mesh)
-  }
-  // A wide softbox above, a tall strip at the front right, a thinner one at
-  // the left, and a low bar in front for the lower edges.
-  strip(14, 3, 4, 0, 9, 2)
-  strip(1.2, 14, 6, 9, 1, 4)
-  strip(0.8, 14, 3, -9, 0, 3)
-  strip(10, 0.8, 3, 0, -6, 8)
-  return room
-}
-
-/** The colour the hero sits on: the first ancestor's own background colour, else white. */
-function pageColour(element: HTMLElement) {
-  for (let node: HTMLElement | null = element; node; node = node.parentElement) {
-    const colour = getComputedStyle(node).backgroundColor
-    if (colour && colour !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(colour)) return colour
-  }
-  return "#ffffff"
-}
-
 export async function createDiamondScene(
   container: HTMLElement,
   anchor: HTMLElement,
@@ -276,7 +229,7 @@ export async function createDiamondScene(
   }
 ): Promise<DiamondScene> {
   // The forest starts loading with the rest; if it fails, the walls instead.
-  const forestLoad = new HDRLoader().loadAsync(options.forestUrl).catch(() => null)
+  const forestLoad = loadForest(options.forestUrl)
   // The facets' outlines, and the page's font, which the claims are painted in.
   const [svg] = await Promise.all([fetch(options.svgUrl).then((response) => response.text()), document.fonts.ready])
 
@@ -297,35 +250,18 @@ export async function createDiamondScene(
   // glass waits for it rather than changing from the walls as it shows).
   const forest = await forestLoad
   await breathe()
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  const room = studio(forest)
-  // Sharp (no blur): polished glass shows the strips' edges.
-  const environment = pmrem.fromScene(room, 0)
+  const environment = studioEnvironment(renderer, forest)
   scene.environment = environment.texture
-  // All of it is in the environment now.
-  room.traverse((object) => {
-    if (object instanceof THREE.Mesh) {
-      object.geometry.dispose()
-      object.material.dispose()
-    }
-  })
-  forest?.dispose()
-  pmrem.dispose()
   await breathe()
   // The studio circles on its own (owner, 2026-12-01: not with the pointer,
   // which phones lack), from a random moment so every visit starts elsewhere;
   // in seconds, counted only while it draws. Still with reduced motion.
   let swayTime = Math.random() * 100
-  // A faint cool fill from the lower left keeps the shadow side's colour; a
-  // warm rim from behind lights the bevels.
-  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.22)
-  fill.position.set(-2, -1, 1.5)
-  scene.add(fill)
-  const rim = new THREE.DirectionalLight(0xfff1d6, 1.6)
-  rim.position.set(1.6, 2.2, -2.4)
-  scene.add(rim)
-  // Lights shine in both layers.
-  for (const lamp of [fill, rim]) lamp.layers.enableAll()
+  // The shared studio lights, shining in both layers.
+  for (const lamp of studioLights()) {
+    lamp.layers.enableAll()
+    scene.add(lamp)
+  }
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10)
   const diamond = new THREE.Group()
@@ -346,28 +282,8 @@ export async function createDiamondScene(
 
   const pixelRatio = () => Math.min(window.devicePixelRatio, 2)
 
-  // Clear glass, one material for every facet: polished, bending the light
-  // by the facets' rounded edges and their tilt, with a coat that reflects
-  // the studio on top.
-  const glass = new THREE.MeshPhysicalMaterial({
-    // A breath of the logo's gold (#cdac6d at 5%) in everything it lets through; white is clear.
-    color: new THREE.Color(0xffffff).lerp(new THREE.Color(0xcdac6d), 0.05),
-    metalness: 0,
-    roughness: 0,
-    transmission: 1,
-    // How far the light travels inside: the bend.
-    thickness: 40,
-    ior: 1.2,
-    // Colour fringes.
-    dispersion: 3.1,
-    envMapIntensity: 0.9,
-    specularIntensity: 1,
-    // At index 1.2 glass reflects almost nothing; the coat reflects as glass of 1.5 does.
-    clearcoat: 1,
-    clearcoatRoughness: 0,
-    // Both sides: the back faces are drawn into what the front faces bend.
-    side: THREE.DoubleSide,
-  })
+  // The site's clear glass, one material for every facet.
+  const glass = glassMaterial()
 
   // A facet's solid, centred on itself so it turns about its own middle. The
   // bevel stays inside the outline, so the seams stay closed.
