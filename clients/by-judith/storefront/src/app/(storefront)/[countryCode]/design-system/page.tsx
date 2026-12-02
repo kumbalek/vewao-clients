@@ -37,6 +37,7 @@ const swatches = [
   { token: "action", value: colors.action.DEFAULT, use: "Primary button · white text 14.9:1" },
   { token: "action-hover", value: colors.action.hover, use: "Primary button hover" },
   { token: "gold", value: colors.gold, use: "Hotspots, decoration · never text" },
+  { token: "studio", value: colors.studio, use: "Backdrop of the doctor's clips · white text 17.1:1" },
   { token: "sage", value: colors.sage.DEFAULT, use: "Large text, icons · 3.1:1" },
   { token: "sage-strong", value: colors.sage.strong, use: "Links, sale prices · 4.8:1" },
   { token: "cream", value: colors.cream, use: "Scrollbar track, soft highlight" },
