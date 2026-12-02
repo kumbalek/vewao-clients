@@ -2,6 +2,8 @@
   "source": "The owner's document \"Texty základ na akce web a tisk\", sections 1-4 after \"Judita úvod\" (2026-12-01); \"Baby Botox\", not \"botulotoxin\", as the document corrects.",
   "actions": [
     {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
       "brand": "Clinic by JuditH · Ultherapy®",
       "title": "Daruj mládí bez skalpelu",
       "lead": "Darujte pod stromeček to nejcennější – pocit sebevědomí a přirozeně mladistvý vzhled bez jediného řezu.\n\nNeinvazivní lifting Ultherapy® Prime cílí přesně do hlubokých vrstev pokožky (SMAS), kde probouzí tvorbu vlastního kolagenu. Žádná rekonvalescence, žádné jizvy – pouze postupné, přirozené zpevnění kontur s efektem přetrvávajícím 1 až 2 roky.",
@@ -18,6 +20,8 @@
       "sales": ["VANOCE-ULTHERAPY-10", "VANOCE-ULTHERAPY-20", "VANOCE-ULTHERAPY-PLUS-10", "VANOCE-ULTHERAPY-PLUS-20"]
     },
     {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
       "brand": "Clinic by JuditH",
       "title": "Daruj krásu",
       "offers": [
@@ -48,6 +52,8 @@
       "sales": ["Vánoční ceny"]
     },
     {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
       "brand": "Herbs by JuditH",
       "title": "Darujte zdraví s vánoční akcí 2 + 1 ZDARMA",
       "lead": "Podpořte imunitu, vitalitu a celkovou harmonii organismu svých blízkých silou tradiční čínské fytoterapie. Při nákupu dvou balení bylinných tablet Herbs by JuditH získáváte třetí balení ZDARMA.",
@@ -63,6 +69,8 @@
       "sales": ["VANOCE-HERBS-2PLUS1"]
     },
     {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
       "brand": "Acupuncture by JuditH",
       "title": "Vouchery na celostní diagnostiku a akupunkturu",
       "lead": "Zdraví a vnitřní rovnováha jsou tím nejcennějším dárkem. Využijte mimořádné vánoční cenové zvýhodnění na vstupní diagnostiku i ucelenou terapeutickou kúru:",

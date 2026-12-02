@@ -25,6 +25,29 @@ export const HomeActions: CollectionConfig = {
   versions: { drafts: { autosave: { interval: 800 } }, maxPerDoc: 50 },
   hooks: { afterChange: [revalidateOnPublish(tags)], afterDelete: [revalidateOnDelete(tags)] },
   fields: [
+    // A badge on the text card's top left (owner, 2026-12-02: "Vánoční akce" with a gift).
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'badge',
+          label: 'Štítek nahoře',
+          type: 'text',
+          admin: { width: '70%', description: 'Krátce, např. Vánoční akce; prázdné: bez štítku.' },
+        },
+        {
+          name: 'badgeIcon',
+          label: 'Ikona štítku',
+          type: 'select',
+          defaultValue: 'gift',
+          options: [
+            { label: 'Dárek', value: 'gift' },
+            { label: 'Bez ikony', value: 'none' },
+          ],
+          admin: { width: '30%' },
+        },
+      ],
+    },
     { name: 'brand', label: 'Řádek nad nadpisem', type: 'text', admin: { description: 'Např. Clinic by JuditH.' } },
     { name: 'title', label: 'Nadpis', type: 'text', required: true },
     {

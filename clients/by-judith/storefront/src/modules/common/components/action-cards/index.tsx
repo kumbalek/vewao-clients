@@ -11,7 +11,8 @@ import React, {
   useState,
 } from "react"
 
-import { ButtonLink, Heading } from "@modules/design-system"
+import { Badge, ButtonLink, Heading } from "@modules/design-system"
+import { GiftIcon } from "@modules/design-system/components/icons"
 
 /** An offer of an action: its name, and either its terms in a sentence or a description with its prices. */
 export type ActionOffer = {
@@ -39,6 +40,8 @@ export type ActionMedia =
 
 export type ActionCard = {
   key: string
+  /** A badge on the text card's top left, e.g. "Vánoční akce" with a gift. */
+  badge?: { label: string; icon?: "gift" }
   /** The line above the title, e.g. "Clinic by JuditH". */
   brand?: string
   title: string
@@ -288,12 +291,30 @@ export default function ActionCards({
                       className={clx(
                         // Twice the padding from 1024px, half of it above and below
                         // under 800px of height; more where the media card overlaps.
-                        "flex h-[calc(100svh-12.5rem)] origin-top flex-col rounded-card p-8 text-ink shadow-[0_28px_60px_-16px_rgb(24_24_27/0.35),0_10px_24px_-10px_rgb(24_24_27/0.25)] will-change-transform small:h-full small:w-full small:p-24 small:[@media(max-height:799px)]:py-12",
+                        "relative flex h-[calc(100svh-12.5rem)] origin-top flex-col rounded-card p-8 text-ink shadow-[0_28px_60px_-16px_rgb(24_24_27/0.35),0_10px_24px_-10px_rgb(24_24_27/0.25)] will-change-transform small:h-full small:w-full small:p-24 small:[@media(max-height:799px)]:py-12",
                         media &&
                           "pb-[calc(2rem+2em)] small:pb-24 small:pr-[calc(6rem+5em)]",
+                        // Room under the badge where the padding is less than
+                        // its corner (2em) plus its height and a gap.
+                        card.badge &&
+                          "pt-20 small:[@media(max-height:799px)]:pt-20",
                         TONES[index % TONES.length]
                       )}
                     >
+                      {/* In the card's corner, above the padding (owner, 2026-12-02): 2em from the top; from the left as far as the text, 2em on phones. */}
+                      {card.badge && (
+                        <div className="absolute left-[2em] top-[2em] small:left-24">
+                          <Badge
+                            icon={
+                              card.badge.icon === "gift" ? (
+                                <GiftIcon size={14} />
+                              ) : undefined
+                            }
+                          >
+                            {card.badge.label}
+                          </Badge>
+                        </div>
+                      )}
                       <div
                         ref={(element) => {
                           textRefs.current[index] = element

@@ -155,6 +155,11 @@ export interface HomeAction {
   id: number;
   _order?: string | null;
   /**
+   * Krátce, např. Vánoční akce; prázdné: bez štítku.
+   */
+  badge?: string | null;
+  badgeIcon?: ('gift' | 'none') | null;
+  /**
    * Např. Clinic by JuditH.
    */
   brand?: string | null;
@@ -1180,6 +1185,8 @@ export interface PayloadMigration {
  */
 export interface HomeActionsSelect<T extends boolean = true> {
   _order?: T;
+  badge?: T;
+  badgeIcon?: T;
   brand?: T;
   title?: T;
   lead?: T;

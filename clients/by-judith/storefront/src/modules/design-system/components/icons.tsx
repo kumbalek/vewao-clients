@@ -115,3 +115,15 @@ export function PhoneIcon(props: IconProps) {
     </Icon>
   )
 }
+
+export function GiftIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4" y="11" width="16" height="9" rx="1" />
+      <rect x="3" y="7.5" width="18" height="3.5" rx="1" />
+      <path d="M12 7.5V20" />
+      <path d="M12 7.5c-1.2-2.6-4.8-3.4-4.8-1.4 0 1.1 1.6 1.4 4.8 1.4Z" />
+      <path d="M12 7.5c1.2-2.6 4.8-3.4 4.8-1.4 0 1.1-1.6 1.4-4.8 1.4Z" />
+    </Icon>
+  )
+}

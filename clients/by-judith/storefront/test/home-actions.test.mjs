@@ -40,6 +40,7 @@ test("a CMS document becomes the card's props", () => {
   )
   assert.deepEqual(card, {
     key: "7",
+    badge: undefined,
     brand: "Herbs by JuditH",
     title: "Darujte zdraví",
     lead: ["Podpořte imunitu.", "Třetí balení zdarma."],
@@ -80,4 +81,12 @@ test("a video replaces the image, with its poster when it has one", () => {
     homeActionCard({ ...doc, video: { url: "https://shop.test/api/videos/file/u.mp4", alt: "Ošetření", poster: 9 } }, src).media,
     { kind: "video", src: "/api/videos/file/u.mp4", label: "Ošetření", poster: undefined }
   )
+})
+
+test("a badge shows with its text, its gift only when chosen", () => {
+  const doc = { id: 1, title: "Akce", ctaLabel: "Více", ctaHref: "/shop" }
+  assert.deepEqual(homeActionCard({ ...doc, badge: " Vánoční akce ", badgeIcon: "gift" }).badge, { label: "Vánoční akce", icon: "gift" })
+  assert.deepEqual(homeActionCard({ ...doc, badge: "Novinka", badgeIcon: "none" }).badge, { label: "Novinka", icon: undefined })
+  assert.equal(homeActionCard({ ...doc, badge: "  ", badgeIcon: "gift" }).badge, undefined)
+  assert.equal(homeActionCard(doc).badge, undefined)
 })

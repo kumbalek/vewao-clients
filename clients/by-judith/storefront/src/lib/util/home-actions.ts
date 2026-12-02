@@ -9,6 +9,8 @@ type Upload = { url?: string | null; alt?: string | null }
 /** A home page action as Payload gives it (Úvodní stránka → Akce), its uploads populated or not. */
 export type HomeActionDoc = {
   id: number | string
+  badge?: string | null
+  badgeIcon?: "gift" | "none" | null
   brand?: string | null
   title: string
   lead?: string | null
@@ -82,8 +84,12 @@ export function homeActionCard(
   doc: HomeActionDoc,
   fileSrc: (url: string) => string = (url) => url
 ): ActionCard {
+  const badge = clean(doc.badge)
   return {
     key: String(doc.id),
+    badge: badge
+      ? { label: badge, icon: doc.badgeIcon === "gift" ? "gift" : undefined }
+      : undefined,
     brand: clean(doc.brand),
     title: doc.title.trim(),
     lead: paragraphs(doc.lead),
