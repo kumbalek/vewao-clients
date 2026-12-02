@@ -24,5 +24,11 @@ export const Videos: CollectionConfig = {
       admin: { description: 'Ukáže se, než se video načte, a místo videa, kde se samo nepouští.' },
     },
   ],
-  upload: { mimeTypes: ['video/mp4', 'video/webm'] },
+  upload: {
+    mimeTypes: ['video/mp4', 'video/webm'],
+    // Without S3 (dev, localhost) the files go into the media folder, which is
+    // the server's cms-media volume; /app/videos would be lost on every deploy
+    // and is not writable in the image. Relative to the working directory.
+    staticDir: 'media/videos',
+  },
 }

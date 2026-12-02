@@ -130,8 +130,8 @@ before deploying a storefront image that contains it (vewao-clients#31):
    `storefront.env`. Without them, a CMS with no users lets whoever opens
    `/admin` first create the admin.
 
-CMS images go to S3 when `CMS_S3_*` is set, otherwise to the `cms-media` volume,
-which needs the same separate backup as `uploads`. Changing `PAYLOAD_SECRET`
+CMS images and videos go to S3 when `CMS_S3_*` is set, otherwise to the
+`cms-media` volume (videos in its `videos/` folder), which needs the same separate backup as `uploads`. Changing `PAYLOAD_SECRET`
 signs everyone out and breaks shared preview links.
 
 Backups:
