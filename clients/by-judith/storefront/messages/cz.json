@@ -460,7 +460,9 @@
     "replay": "Přehrát úvod znovu"
   },
   "actionCards": {
-    "heading": "Akce"
+    "heading": "Akce",
+    "pauseVideo": "Zastavit video",
+    "playVideo": "Přehrát video"
   },
   "bestsellers": {
     "heading": "Bestsellers"

@@ -8,6 +8,7 @@ import * as migration_20261130_145344_product_main_description from './20261130_
 import * as migration_20261130_211208_pages_microsites from './20261130_211208_pages_microsites';
 import * as migration_20261130_213247_procedure_cta_href from './20261130_213247_procedure_cta_href';
 import * as migration_20261130_214448_procedure_microsite_sections from './20261130_214448_procedure_microsite_sections';
+import * as migration_20261202_094538_home_actions_videos from './20261202_094538_home_actions_videos';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261130_214448_procedure_microsite_sections.up,
     down: migration_20261130_214448_procedure_microsite_sections.down,
-    name: '20261130_214448_procedure_microsite_sections'
+    name: '20261130_214448_procedure_microsite_sections',
+  },
+  {
+    up: migration_20261202_094538_home_actions_videos.up,
+    down: migration_20261202_094538_home_actions_videos.down,
+    name: '20261202_094538_home_actions_videos'
   },
 ];

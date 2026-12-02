@@ -2,9 +2,9 @@ import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
 import { isShopOnly } from "@lib/site-mode"
-import ActionCards from "@modules/home/components/action-cards"
 import Bestsellers from "@modules/home/components/bestsellers"
 import DiamondHero from "@modules/home/components/diamond-hero"
+import HomeActions from "@modules/home/components/home-actions"
 import ShopFront from "@modules/home/templates/shop-front"
 import HeroAnimation from "@modules/landing/components/hero-animation"
 
@@ -23,12 +23,12 @@ export default async function Home(props: { params: Promise<{ countryCode: strin
   const { countryCode } = await props.params
   if (isShopOnly()) return <ShopFront countryCode={countryCode} />
   // Polishing on localhost (owner, 2026-11-30): the diamond hero from the
-  // prototype branch, the actions and the bestsellers under it (2026-12-01),
-  // then the doctor's scroll story.
+  // prototype branch, the actions from the CMS and the bestsellers under it
+  // (2026-12-01), then the doctor's scroll story.
   return (
     <>
       <DiamondHero />
-      <ActionCards />
+      <HomeActions />
       <Bestsellers countryCode={countryCode} />
       <HeroAnimation belowContent />
     </>

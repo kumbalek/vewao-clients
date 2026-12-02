@@ -18,6 +18,7 @@
     "test:e2e": "playwright test",
     "payload": "PAYLOAD_CONFIG_PATH=src/payload.config.ts NODE_OPTIONS=--no-deprecation payload",
     "cms:import-product-texts": "pnpm payload run src/cms/scripts/import-product-texts.ts",
+    "cms:import-home-actions": "pnpm payload run src/cms/scripts/import-home-actions.ts",
     "cms:import-procedures": "pnpm payload run src/cms/scripts/import-procedures.ts"
   },
   "dependencies": {
