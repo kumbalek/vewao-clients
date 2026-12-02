@@ -464,7 +464,18 @@
     "pauseVideo": "Zastavit video",
     "playVideo": "Přehrát video"
   },
-  "bestsellers": {
-    "heading": "Bestsellers"
+  "googleReviews": {
+    "label": "Hodnocení na Google",
+    "rating": "{rating, number}",
+    "outOf": "z 5 hvězdiček,",
+    "newWindow": "(otevře se v novém okně)",
+    "count": "{count, plural, one {# recenze} few {# recenze} other {# recenzí}}",
+    "reviews": "Vybrané recenze z Google"
+  },
+  "homeShop": {
+    "heading": "Shop",
+    "categories": "Kategorie",
+    "bestsellers": "Bestsellery",
+    "bestseller": "Bestseller"
   }
 }

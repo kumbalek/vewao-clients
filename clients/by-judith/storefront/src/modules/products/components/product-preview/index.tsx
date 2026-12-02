@@ -1,4 +1,5 @@
 import { Text } from "@medusajs/ui"
+import type { ReactNode } from "react"
 import { listPriceReferences } from "@lib/data/price-history"
 import { claimForPrice } from "@lib/util/discount-claim"
 import { getProductPrice } from "@lib/util/get-product-price"
@@ -16,10 +17,16 @@ export default async function ProductPreview({
   product,
   isFeatured,
   region,
+  badges,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
+  /**
+   * The card's badges (owner, 2026-12-02), e.g. a design-system Badge
+   * "Bestseller": on the photo's top left, one under another.
+   */
+  badges?: ReactNode
 }) {
   const { cheapestPrice } = getProductPrice({
     product,
@@ -43,14 +50,25 @@ export default async function ProductPreview({
     <div className="group relative h-full" data-testid="product-card">
       {/* The photo at 90 % of the card's width; the texts in the same column (owner, 2026-11-24/25). */}
       <div className="mx-auto flex h-full w-[90%] flex-col" data-testid="product-wrapper">
-        <Thumbnail
-          thumbnail={product.thumbnail}
-          images={product.images}
-          size="full"
-          ratio="product"
-          isFeatured={isFeatured}
-          voucherTitle={productVoucherTitle(product)}
-        />
+        <div className="relative">
+          <Thumbnail
+            thumbnail={product.thumbnail}
+            images={product.images}
+            size="full"
+            ratio="product"
+            isFeatured={isFeatured}
+            voucherTitle={productVoucherTitle(product)}
+          />
+          {/* Clear of the photo's 3rem corner; over the stretched title link, which still takes the clicks. */}
+          {badges && (
+            <div
+              className="pointer-events-none absolute left-5 top-5 z-[2] flex flex-col items-start gap-2"
+              data-testid="product-badges"
+            >
+              {badges}
+            </div>
+          )}
+        </div>
         {/* Under the photo (owner, 2026-11-25): the category, the title, then the
             price on the left and the add-to-cart on the right. The category link
             and the add-to-cart sit above the stretched title link. */}

@@ -88,6 +88,8 @@ const IMAGE_ZOOM = 2
  * and the button always stay). On a tall screen it shows everything.
  */
 const MOST_LEFT_OUT = 4
+/** The longest the stack stays hidden while it settles (fonts, images on screen). */
+const REVEAL_WAIT = 1500
 
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
 
@@ -106,13 +108,22 @@ const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
  * to the elements on scroll; with reduced motion the cards just stack and
  * videos do not start by themselves. A text card leaves out what does not fit
  * (MOST_LEFT_OUT).
+ *
+ * The server's HTML has neither the shrink nor what a card leaves out, so on a
+ * reload in the middle of the stack the cards jumped into place (owner,
+ * 2026-12-02). The stack stays hidden until it has settled (the fonts loaded,
+ * the texts fitted with them, the transforms written, the images on screen
+ * loaded, at most REVEAL_WAIT) and then fades in.
  */
 export default function ActionCards({
   cards,
   labels,
+  className,
 }: {
   cards: ActionCard[]
   labels: ActionCardsLabels
+  /** The section's place on its page, e.g. its margin. */
+  className?: string
 }) {
   const headingId = useId()
   const stackRef = useRef<HTMLUListElement>(null)
@@ -126,6 +137,10 @@ export default function ActionCards({
   const textRefs = useRef<(HTMLDivElement | null)[]>([])
   const zoomRefs = useRef<(HTMLDivElement | null)[]>([])
   const [leftOut, setLeftOut] = useState<number[]>(() => cards.map(() => 0))
+  const [fontsLoaded, setFontsLoaded] = useState(false)
+  // The texts fit with the loaded fonts.
+  const [fitted, setFitted] = useState(false)
+  const [shown, setShown] = useState(false)
 
   // A text card that runs over leaves out one step more, until it fits;
   // before the screen shows it, as a layout effect.
@@ -139,14 +154,62 @@ export default function ActionCards({
         : steps
     })
     if (next.some((steps, index) => steps !== leftOut[index])) setLeftOut(next)
-  }, [leftOut])
+    else if (fontsLoaded) setFitted(true)
+  }, [leftOut, fontsLoaded])
+
+  // Text measured in a fallback font fits differently: once the fonts have
+  // loaded, and whenever another one does, the cards start again from everything.
+  useEffect(() => {
+    const fonts = document.fonts
+    let cancelled = false
+    const refit = () => {
+      if (cancelled) return
+      setLeftOut(cards.map(() => 0))
+      setFontsLoaded(true)
+    }
+    fonts.ready.then(refit)
+    fonts.addEventListener("loadingdone", refit)
+    return () => {
+      cancelled = true
+      fonts.removeEventListener("loadingdone", refit)
+    }
+  }, [cards])
+
+  // Once the texts fit (the scroll effect has written the transforms by then),
+  // the stack shows when its images on screen have loaded.
+  useEffect(() => {
+    if (!fitted || shown) return
+    let cancelled = false
+    const onScreen = Array.from(
+      stackRef.current?.querySelectorAll<HTMLImageElement | HTMLVideoElement>(
+        "img, video"
+      ) ?? []
+    ).filter((element) => {
+      const box = element.getBoundingClientRect()
+      return box.bottom > 0 && box.top < window.innerHeight
+    })
+    Promise.all(onScreen.map(mediaLoaded)).then(() => {
+      if (!cancelled) setShown(true)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [fitted, shown])
+
+  // Whatever is still loading, the stack shows after REVEAL_WAIT.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShown(true), REVEAL_WAIT)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   // A new card size starts again from everything (cards keep their size while
   // a phone's toolbar comes and goes: their height is in svh).
   useEffect(() => {
     const card = textCardRefs.current[0]
     if (!card) return
-    let size = ""
+    // The size the cards were fitted at, so that the first observation does
+    // not start them again.
+    let size = `${card.offsetWidth}x${card.offsetHeight}`
     const observer = new ResizeObserver(() => {
       const next = `${card.offsetWidth}x${card.offsetHeight}`
       if (next === size) return
@@ -240,11 +303,25 @@ export default function ActionCards({
   const pairTail = (pair: number) => `${(lastPair - pair) * PAIR_STEP}px`
 
   return (
-    <section aria-labelledby={headingId} data-testid="action-cards">
+    <section aria-labelledby={headingId} className={className} data-testid="action-cards">
       <h2 id={headingId} className="sr-only">
         {labels.section}
       </h2>
-      <ul ref={stackRef}>
+      {/* Without scripts nothing settles: the stack shows as it is. */}
+      <noscript
+        dangerouslySetInnerHTML={{
+          __html: "<style>[data-action-stack]{opacity:1!important}</style>",
+        }}
+      />
+      <ul
+        ref={stackRef}
+        data-action-stack=""
+        data-shown={shown}
+        className={clx(
+          "transition-opacity duration-500 ease-out motion-reduce:transition-none",
+          !shown && "opacity-0"
+        )}
+      >
         {cards.map((card, index) => {
           const steps = leftOut[index] ?? 0
           const media = card.media
@@ -470,6 +547,19 @@ export default function ActionCards({
       </ul>
     </section>
   )
+}
+
+/**
+ * Resolves once an image has loaded, or a video's poster (what shows until it
+ * plays); also when either fails, so that the stack shows anyway.
+ */
+function mediaLoaded(element: HTMLImageElement | HTMLVideoElement) {
+  if (element instanceof HTMLImageElement)
+    return element.decode().catch(() => undefined)
+  if (!element.poster) return Promise.resolve()
+  const poster = new window.Image()
+  poster.src = element.poster
+  return poster.decode().catch(() => undefined)
 }
 
 /**

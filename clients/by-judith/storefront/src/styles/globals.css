@@ -239,3 +239,34 @@
     opacity: 1;
   }
 }
+
+/* The home page's Google reviews: each word rises into its box and on out of
+   it, at the pace and easing of the hero's claims (cubic out, cubic in). */
+@keyframes review-word-in {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes review-word-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-120%);
+  }
+}
+.review-word-in {
+  animation: review-word-in 720ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+.review-word-out {
+  animation: review-word-out 480ms cubic-bezier(0.32, 0, 0.67, 0) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-word-in,
+  .review-word-out {
+    animation: none;
+  }
+}

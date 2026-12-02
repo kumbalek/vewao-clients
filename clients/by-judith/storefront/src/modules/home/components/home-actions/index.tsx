@@ -28,6 +28,8 @@ export default async function HomeActions() {
   return (
     <ActionCards
       cards={cards}
+      // 8rem before the Google rating's band (owner, 2026-12-02).
+      className="mb-32"
       labels={{
         section: t("heading"),
         pauseVideo: t("pauseVideo"),
