@@ -72,10 +72,11 @@ test("the desktop header offers the wireframe navigation", async ({ page, isMobi
   await procedures.focus()
   await page.keyboard.press("Enter")
   await expect(procedures).toHaveAttribute("aria-expanded", "true")
-  // The menu lists the CMS's categories, procedures and sub-procedures.
+  // The menu lists the CMS's categories, procedures and sub-procedures (the
+  // home page lists them too, under Východní and Západní medicína, #106).
   if (hasPayload) {
-    await expect(page.getByRole("link", { name: "Testovací procedura" })).toHaveAttribute("href", "/cz/testovaci-procedura")
-    await expect(page.getByRole("link", { name: "Modelace rtů" })).toHaveAttribute("href", "/cz/modelace-rtu")
+    await expect(nav.getByRole("link", { name: "Testovací procedura" })).toHaveAttribute("href", "/cz/testovaci-procedura")
+    await expect(nav.getByRole("link", { name: "Modelace rtů" })).toHaveAttribute("href", "/cz/modelace-rtu")
   }
   await page.keyboard.press("Escape")
   await expect(procedures).toHaveAttribute("aria-expanded", "false")

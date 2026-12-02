@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'home-actions': HomeAction;
     pages: Page;
     articles: Article;
     topics: Topic;
@@ -76,6 +77,7 @@ export interface Config {
     products: Product;
     sales: Sale;
     media: Media;
+    videos: Video;
     users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -85,6 +87,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    'home-actions': HomeActionsSelect<false> | HomeActionsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
@@ -94,6 +97,7 @@ export interface Config {
     products: ProductsSelect<false> | ProductsSelect<true>;
     sales: SalesSelect<false> | SalesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -140,6 +144,122 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Karty pod diamantem na úvodní stránce, v tomto pořadí (přetáhněte je).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-actions".
+ */
+export interface HomeAction {
+  id: number;
+  _order?: string | null;
+  /**
+   * Krátce, např. Vánoční akce; prázdné: bez štítku.
+   */
+  badge?: string | null;
+  badgeIcon?: ('gift' | 'none') | null;
+  /**
+   * Např. Clinic by JuditH.
+   */
+  brand?: string | null;
+  title: string;
+  /**
+   * Odstavce oddělte prázdným řádkem. Kde se karta na obrazovku nevejde, ukáže jen první odstavec, případně žádný.
+   */
+  lead?: string | null;
+  offersTitle?: string | null;
+  offers?:
+    | {
+        name: string;
+        /**
+         * Např. sleva 50 %.
+         */
+        tag?: string | null;
+        /**
+         * S cenou popis, který se na nízkých obrazovkách skryje; bez ceny podmínky, které následují za názvem a dvojtečkou.
+         */
+        text?: string | null;
+        /**
+         * Např. 1 ml Neuvia HA.
+         */
+        detail?: string | null;
+        /**
+         * Např. 7 900 Kč.
+         */
+        was?: string | null;
+        now?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  /**
+   * Např. Vybrat voucher.
+   */
+  ctaLabel: string;
+  /**
+   * Např. /categories/herbs.
+   */
+  ctaHref: string;
+  /**
+   * Karta s obrázkem vedle textu (na mobilu za ním).
+   */
+  image?: (number | null) | Media;
+  /**
+   * Místo obrázku; když je vyplněné, obrázek se nepoužije.
+   */
+  video?: (number | null) | Video;
+  /**
+   * Karta se ukáže jen po dobu, kdy v administraci e-shopu běží některá z těchto akcí (kód promoakce nebo název cenového seznamu). Prázdné: pořád.
+   */
+  sales?: string[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Krátká videa bez zvuku pro web (MP4 nebo WebM, nejvýš pár MB).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  alt: string;
+  /**
+   * Ukáže se, než se video načte, a místo videa, kde se samo nepouští.
+   */
+  poster?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * Samostatné stránky na /cz/<slug>, např. microsity pro kampaně. Úvodní blok na začátku je nadpis stránky (H1); bez něj je nadpisem Název.
@@ -283,25 +403,6 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * Texty produktů. Cenu, sklad, název a fotografie upravujte v administraci e-shopu (Medusa).
@@ -989,6 +1090,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'home-actions';
+        value: number | HomeAction;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1023,6 +1128,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'videos';
+        value: number | Video;
       } | null)
     | ({
         relationTo: 'users';
@@ -1069,6 +1178,39 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-actions_select".
+ */
+export interface HomeActionsSelect<T extends boolean = true> {
+  _order?: T;
+  badge?: T;
+  badgeIcon?: T;
+  brand?: T;
+  title?: T;
+  lead?: T;
+  offersTitle?: T;
+  offers?:
+    | T
+    | {
+        name?: T;
+        tag?: T;
+        text?: T;
+        detail?: T;
+        was?: T;
+        now?: T;
+        id?: T;
+      };
+  note?: T;
+  ctaLabel?: T;
+  ctaHref?: T;
+  image?: T;
+  video?: T;
+  sales?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1472,6 +1614,25 @@ export interface SalesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  alt?: T;
+  poster?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

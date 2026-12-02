@@ -29,7 +29,7 @@ test("the home page is the e-shop's front page", async ({ page }) => {
   await page.goto("/cz")
   await expect(page).toHaveTitle("JuditH")
   await expect(page.getByTestId("category-rail").first()).toBeVisible()
-  await expect(page.getByTestId("landing-hero")).toHaveCount(0)
+  await expect(page.getByTestId("home-medicine")).toHaveCount(0)
 })
 
 test("the header offers the shop, account, cart and delivery country, not the clinic", async ({ page, isMobile }) => {

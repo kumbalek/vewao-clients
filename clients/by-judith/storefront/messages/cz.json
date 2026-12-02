@@ -445,5 +445,37 @@
     "confirmInvalid": "Odkaz je neplatný nebo vypršel. Přihlaste se k odběru prosím znovu.",
     "toHome": "Zpět na úvodní stránku",
     "registerCheckbox": "Chci odebírat novinky"
+  },
+  "diamondHero": {
+    "label": "Naše nabídka",
+    "slideOf": "{index} z {total}",
+    "show": "Zobrazit nabídku",
+    "previous": "Předchozí",
+    "next": "Další",
+    "pause": "Zastavit přepínání",
+    "play": "Spustit přepínání",
+    "east": "Moudrost východu",
+    "west": "Preciznost západu",
+    "goal": "Dva směry, jeden cíl",
+    "replay": "Přehrát úvod znovu"
+  },
+  "actionCards": {
+    "heading": "Akce",
+    "pauseVideo": "Zastavit video",
+    "playVideo": "Přehrát video"
+  },
+  "googleReviews": {
+    "label": "Hodnocení na Google",
+    "rating": "{rating, number}",
+    "outOf": "z 5 hvězdiček,",
+    "newWindow": "(otevře se v novém okně)",
+    "count": "{count, plural, one {# recenze} few {# recenze} other {# recenzí}}",
+    "reviews": "Vybrané recenze z Google"
+  },
+  "homeShop": {
+    "heading": "Shop",
+    "categories": "Kategorie",
+    "bestsellers": "Bestsellery",
+    "bestseller": "Bestseller"
   }
 }

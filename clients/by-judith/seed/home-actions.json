@@ -1,0 +1,99 @@
+{
+  "source": "The owner's document \"Texty základ na akce web a tisk\", sections 1-4 after \"Judita úvod\" (2026-12-01); \"Baby Botox\", not \"botulotoxin\", as the document corrects.",
+  "actions": [
+    {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
+      "brand": "Clinic by JuditH · Ultherapy®",
+      "title": "Daruj mládí bez skalpelu",
+      "lead": "Darujte pod stromeček to nejcennější – pocit sebevědomí a přirozeně mladistvý vzhled bez jediného řezu.\n\nNeinvazivní lifting Ultherapy® Prime cílí přesně do hlubokých vrstev pokožky (SMAS), kde probouzí tvorbu vlastního kolagenu. Žádná rekonvalescence, žádné jizvy – pouze postupné, přirozené zpevnění kontur s efektem přetrvávajícím 1 až 2 roky.",
+      "offersTitle": "Vánoční edice dárkových voucherů Clinic by JuditH",
+      "offers": [
+        { "name": "1 oblast", "text": "sleva 10 % (např. Brow lift za 5 400 Kč)" },
+        { "name": "Kombinace 2 oblastí", "text": "sleva 20 % na obě zóny (např. Lower face + krk se slevou 7 400 Kč)" },
+        { "name": "Varianta Facelift nebo Fullfacelift", "text": "bezplatný vánoční upgrade na verzi Prime+ s větším počtem impulsů (ušetříte 15 000 Kč)" }
+      ],
+      "note": "Platnost voucheru je 6 měsíců – obdarovaná si termín v klidu zvolí až do konce června.",
+      "ctaLabel": "Vybrat voucher",
+      "ctaHref": "/categories/ultherapy",
+      "image": { "url": "https://vewao.stream/ultherapy-01M82GQZKBJMA8MSRVBNXE18MT.png", "alt": "Ultherapy® Prime" },
+      "sales": ["VANOCE-ULTHERAPY-10", "VANOCE-ULTHERAPY-20", "VANOCE-ULTHERAPY-PLUS-10", "VANOCE-ULTHERAPY-PLUS-20"]
+    },
+    {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
+      "brand": "Clinic by JuditH",
+      "title": "Daruj krásu",
+      "offers": [
+        {
+          "name": "Modelace a hydratace rtů Lips by Boris Jegorov",
+          "text": "Přirozená plnost, dokonalé kontury a hloubková hydratace. To jsou oblíbené Jegorovky, neboli rty od MUDr. Borise Jegorova. Letos je můžete darovat za cenu, která potěší každého Ježíška.",
+          "detail": "1 ml Neuvia HA",
+          "was": "7 900 Kč",
+          "now": "6 600 Kč"
+        },
+        {
+          "name": "Vyhlazení mimických vrásek – Baby Botox",
+          "text": "Prémiový Baby Botox pro uvolnění vrásek na čele, mezi obočím (glabela) a v okolí očí. Výsledkem je odpočatý, mladistvý výraz při zachování přirozené mimiky, který potěší nejen pod stromečkem.",
+          "detail": "50 jednotek látky Bocouture",
+          "was": "6 900 Kč",
+          "now": "5 600 Kč"
+        },
+        {
+          "name": "Blefaroplastika – plastická operace horních očních víček",
+          "text": "Precizní chirurgický zákrok pod vedením zkušeného plastického chirurga, který odstraní nadbytečnou kůži víček, otevře pohled a zbaví obličej unaveného výrazu na mnoho let, nejen na Vánoce.",
+          "was": "17 000 Kč",
+          "now": "11 900 Kč"
+        }
+      ],
+      "ctaLabel": "Vybrat voucher",
+      "ctaHref": "/categories/estetika",
+      "image": { "url": "https://vewao.stream/dia_west-square-01M82H23DNPGXTNGH0H065A4A4.jpeg", "alt": "Západní medicína" },
+      "sales": ["Vánoční ceny"]
+    },
+    {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
+      "brand": "Herbs by JuditH",
+      "title": "Darujte zdraví s vánoční akcí 2 + 1 ZDARMA",
+      "lead": "Podpořte imunitu, vitalitu a celkovou harmonii organismu svých blízkých silou tradiční čínské fytoterapie. Při nákupu dvou balení bylinných tablet Herbs by JuditH získáváte třetí balení ZDARMA.",
+      "offers": [
+        {
+          "name": "Ideální pod stromeček",
+          "text": "Nakombinujte bylinnou kúru pro sebe i své blízké a využijte vánoční zvýhodnění 2 + 1 dle vašeho výběru zdarma do vyprodání zásob."
+        }
+      ],
+      "ctaLabel": "Vybrat bylinky",
+      "ctaHref": "/categories/herbs",
+      "image": { "url": "https://vewao.stream/dia_herbs-square-01M82H227WWMR1RGCM6M2E4A3R.jpeg", "alt": "Herbs by JuditH" },
+      "sales": ["VANOCE-HERBS-2PLUS1"]
+    },
+    {
+      "badge": "Vánoční akce",
+      "badgeIcon": "gift",
+      "brand": "Acupuncture by JuditH",
+      "title": "Vouchery na celostní diagnostiku a akupunkturu",
+      "lead": "Zdraví a vnitřní rovnováha jsou tím nejcennějším dárkem. Využijte mimořádné vánoční cenové zvýhodnění na vstupní diagnostiku i ucelenou terapeutickou kúru:",
+      "offers": [
+        {
+          "name": "Vstupní osobní diagnostika Judity Halvové",
+          "tag": "sleva 50 %",
+          "text": "Komplexní 45minutové vyšetření podle principů tradiční čínské medicíny (diagnostika z jazyka, pulzu a celkové konstituce), na jehož základě stanovíme přesný plán terapie a úpravy životosprávy na míru.",
+          "was": "3 000 Kč",
+          "now": "1 500 Kč"
+        },
+        {
+          "name": "Balíček 5× akupunktura u senior terapeuta",
+          "tag": "sleva 5 000 Kč",
+          "text": "Ucelená terapeutická kúra zaměřená na odstranění chronických bolestí, harmonizaci nervového systému, podporu spánku a hlubokou regeneraci organismu pod vedením našich senior terapeutů.",
+          "was": "15 000 Kč",
+          "now": "10 000 Kč"
+        }
+      ],
+      "ctaLabel": "Vybrat voucher",
+      "ctaHref": "/categories/vychodni-medicina",
+      "image": { "url": "https://vewao.stream/dia_east-square-01M82H22SR0HRHD7DRRYJNQB9P.jpeg", "alt": "Východní medicína" },
+      "sales": ["Vánoční ceny"]
+    }
+  ]
+}

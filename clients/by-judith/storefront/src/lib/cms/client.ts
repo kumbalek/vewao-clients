@@ -7,7 +7,12 @@ import { getPayload } from "payload"
 
 import type { LexicalState } from "./lexical"
 import { sameOriginPath } from "./media-url"
-import type { Procedure as CmsProcedure, ProcedureCategory as CmsProcedureCategory, Product as CmsProduct } from "../../cms/payload-types"
+import type {
+  HomeAction as CmsHomeAction,
+  Procedure as CmsProcedure,
+  ProcedureCategory as CmsProcedureCategory,
+  Product as CmsProduct,
+} from "../../cms/payload-types"
 import { PREVIEW_COOKIE, previewSecret, verifyPreview, type PreviewGrant } from "./preview-token"
 
 /**
@@ -53,7 +58,7 @@ export type CmsArticle = {
   createdAt: string
   _status?: "draft" | "published" | null
 }
-export type { CmsProcedure, CmsProcedureCategory, CmsProduct }
+export type { CmsHomeAction, CmsProcedure, CmsProcedureCategory, CmsProduct }
 export type CmsNews = { id: number; title: string; perex: string; href?: string | null; validUntil?: string | null; image?: CmsMedia | number | null }
 
 /** Fallback if a publish hook could not expire the cache. */
@@ -123,6 +128,22 @@ async function findSales(): Promise<CmsSale[]> {
 /** The sale labels ("Akce"); whether a sale runs is Medusa's to say (lib/data/sale-labels). */
 export async function listCmsSales(): Promise<CmsSale[]> {
   return unstable_cache(findSales, ["cms-sales"], { tags: ["cms:sales"], revalidate: MAX_AGE_SECONDS })()
+}
+
+async function findHomeActions(draft: boolean): Promise<CmsHomeAction[]> {
+  const payload = await getPayload({ config })
+  // Depth 2: a video's poster is an upload of its own.
+  const result = await payload.find({ collection: "home-actions", sort: "_order", depth: 2, limit: 50, draft, overrideAccess: draft })
+  return result.docs
+}
+
+/** The home page's action cards (Úvodní stránka → Akce), in the editors' order. */
+export async function listCmsHomeActions(draft: boolean): Promise<CmsHomeAction[]> {
+  if (draft) return findHomeActions(true)
+  return unstable_cache(() => findHomeActions(false), ["cms-home-actions"], {
+    tags: ["cms:home-actions"],
+    revalidate: MAX_AGE_SECONDS,
+  })()
 }
 
 export async function listCmsNews(limit: number, draft: boolean): Promise<CmsNews[]> {
