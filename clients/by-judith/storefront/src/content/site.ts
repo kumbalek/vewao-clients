@@ -35,9 +35,6 @@ export const freeDeliveryFrom: Record<string, number> = { czk: 5000, eur: 220 }
 /** Where the shop delivers, in Czech; each country is a region with its own currency (#45). */
 export const deliveryCountries: Record<string, string> = { cz: "Česko", sk: "Slovensko" }
 
-/** "Rezervovat" leads to the contact details until a booking provider is integrated. */
-export const bookingPath = "/content/contact"
-
 export type NavLink = { label: string; href?: string }
 
 /** A column of the header's "Procedury" menu, built from the CMS. */

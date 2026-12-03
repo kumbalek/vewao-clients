@@ -68,6 +68,44 @@ test("the header logo is the diamond and leads home", async ({ page }) => {
   await expect(page.getByTestId("diamond-hero")).toBeVisible()
 })
 
+test("the hero's carousel moves on when the current step fills, and its pause holds the fill", async ({ page }) => {
+  // The intro counts as played, so the carousel starts at once.
+  await page.addInitScript(() => window.localStorage.setItem("animation_played", "true"))
+  await page.goto("/cz")
+  const carousel = page.getByTestId("diamond-carousel")
+  const steps = carousel.getByRole("list").getByRole("button")
+  await expect(steps).toHaveCount(3)
+  // Neither arrows nor a "01 / 03" counter (owner, 2026-12-03).
+  await expect(carousel.getByRole("button", { name: /Předchozí|Další/ })).toHaveCount(0)
+  await expect(carousel.getByText(/\d{2} \/ \d{2}/)).toHaveCount(0)
+
+  // One button for all slides: its text stays, its link follows the slide.
+  const button = carousel.getByTestId("diamond-cta")
+  await expect(button).toHaveText("Zobrazit více")
+  await expect(button).toHaveAttribute("href", "/cz/diagnostika-tcm")
+  await expect(button).toHaveAccessibleDescription("Acupuncture")
+  // The "byJudith" mark beside the titles stands still while they change.
+  const mark = carousel.getByTestId("diamond-signature")
+  const markAt = await mark.boundingBox()
+
+  await expect(steps.nth(0)).toHaveAttribute("aria-current", "true")
+  // The step fills over 6 s; then the next slide.
+  await expect(steps.nth(1)).toHaveAttribute("aria-current", "true", { timeout: 10_000 })
+  await expect(button).toHaveText("Zobrazit více")
+  await expect(button).toHaveAttribute("href", "/cz/zapadni-medicina")
+  await expect(button).toHaveAccessibleDescription("Clinic")
+  expect(await mark.boundingBox()).toEqual(markAt)
+
+  await carousel.getByRole("button", { name: "Zastavit přepínání" }).click()
+  const progress = carousel.getByTestId("diamond-progress")
+  await expect(progress).toHaveCSS("animation-play-state", "paused")
+  const fill = () => progress.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41)
+  const held = await fill()
+  await page.waitForTimeout(1_000)
+  expect(Math.abs((await fill()) - held)).toBeLessThan(0.5)
+  await expect(steps.nth(1)).toHaveAttribute("aria-current", "true")
+})
+
 test("the former home page is the e-shop's front page", async ({ page }) => {
   // No menu link leads there (#70): in the e-shop-only site the logo does.
   await page.goto("/cz/shop")

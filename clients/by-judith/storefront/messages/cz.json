@@ -282,7 +282,6 @@
     "collections": "Kolekce",
     "showSubcategories": "Zobrazit podkategorie: {category}",
     "showMore": "Zobrazit více",
-    "book": "Rezervovat",
     "search": "Hledat",
     "searchLabel": "Hledat produkty",
     "searchPlaceholder": "Hledat…",
@@ -449,9 +448,7 @@
   "diamondHero": {
     "label": "Naše nabídka",
     "slideOf": "{index} z {total}",
-    "show": "Zobrazit nabídku",
-    "previous": "Předchozí",
-    "next": "Další",
+    "show": "Zobrazit více",
     "pause": "Zastavit přepínání",
     "play": "Spustit přepínání",
     "east": "Moudrost východu",

@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation"
 import React, { useEffect, useRef, useState } from "react"
 
 /**
- * Wraps the site header and the mobile booking bar. On a page with a dark hero
- * (an element marked `data-header-overlay`), they float over it with a
+ * Wraps the site header. On a page with a dark hero (an element marked
+ * `data-header-overlay`), it floats over it with a
  * transparent background and light text, through the `overlay:` Tailwind
  * variant, until the hero has scrolled out from under the header.
  *

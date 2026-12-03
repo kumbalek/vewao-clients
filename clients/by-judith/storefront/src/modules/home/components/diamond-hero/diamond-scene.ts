@@ -3,7 +3,7 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
 
 import { glassMaterial, loadForest, pageColour, studioEnvironment, studioLights } from "@modules/common/glass/glass"
 
-import { regionOf, type Region } from "./regions"
+import { TINTS, type Tint } from "./tints"
 
 /**
  * The logo's diamond in WebGL (owner, 2026-11-25): its 30 facets, read from
@@ -13,11 +13,13 @@ import { regionOf, type Region } from "./regions"
  * scatter across the hero, drifting, some behind and some in front of three
  * big claims that rise in one after another; when the last has gone they lock
  * into the diamond, which rests where the anchor element is (the left column
- * on desktop, the top on phones), and the carousel appears. Each carousel
- * slide raises one group of facets out of the diamond towards the camera;
- * they keep their size and shape, and nothing fades.
+ * on desktop, the top on phones), and the carousel appears. The facets are
+ * clear while they fly; each carousel slide colours them as one of the shop's
+ * category diamonds (owner, 2026-12-03, instead of raising a group of them),
+ * the first slide's colours starting as the facets head home. New
+ * colours sweep down the diamond from its top.
  *
- * The glass is clear, without the logo's colours (owner, 2026-12-01, after
+ * The glass is clear at first, without the logo's colours (owner, 2026-12-01, after
  * the 3D glass effect tutorial's MeshTransmissionMaterial, which is three's
  * physical transmission). Transmission bends only what WebGL itself draws, so
  * the hero's background and the claims are drawn in the scene, exactly where
@@ -32,10 +34,7 @@ import { regionOf, type Region } from "./regions"
 /** The logo's viewBox. */
 const LOGO_W = 156.96
 const LOGO_H = 198.43
-/**
- * A long lens: from far away a raised facet stays over its place instead of
- * spreading out from the diamond's middle, and keeps its size.
- */
+/** A long lens: the diamond seen from far away, with little perspective. */
 const FOV = 14
 /** Room around the diamond inside its anchor. */
 const MARGIN = 1.12
@@ -49,8 +48,12 @@ const SIZE = 1.1
 /** Each facet's thickness and its rounded edges, the glass's lenses (they bend the text). */
 const THICKNESS = 17
 const EDGE_ROUNDNESS = 1.7
-/** How far a raised facet rises towards the camera. */
-const RAISED_HEIGHT = 57
+/**
+ * A slide's colours: each facet changes over this long, starting as the
+ * sweep down the diamond reaches it, which takes the second figure.
+ */
+const TINT_S = 0.7
+const TINT_SWEEP_S = 0.5
 /** The studio circles this many degrees round, once a minute, so the glints glide along the edges. */
 const REFLECTION_SWAY = 15
 const REFLECTION_PERIOD_S = 60
@@ -137,8 +140,8 @@ const FRONT_LAYER = 2
 const VIEW_AXIS = new THREE.Vector3(0, 0, 1)
 
 type Piece = {
-  mesh: THREE.Mesh
-  region: Region
+  /** Its own glass, so it takes a colour of its own. */
+  mesh: THREE.Mesh<THREE.ExtrudeGeometry, THREE.MeshPhysicalMaterial>
   home: THREE.Vector3
   /** Where it flies in from, behind the camera, in the view's space. */
   from: THREE.Vector3
@@ -158,8 +161,12 @@ type Piece = {
   /** Its turns, in the shuffled orders of flying in and of going home. */
   flyInRank: number
   assembleRank: number
-  /** 0..1, how far towards its raised place. */
-  rise: number
+  /** Its colour changing: from, to, and when it starts on the colours' clock. */
+  tintFrom: THREE.Color
+  tintTo: THREE.Color
+  tintStart: number
+  /** 0 at the diamond's top, 1 at its bottom: when the sweep reaches it. */
+  sweep: number
 }
 
 /** A word of a claim: a plane cut out of its own canvas, which rises into its box and out of it. */
@@ -183,8 +190,8 @@ type Timeline = {
 }
 
 export type DiamondScene = {
-  /** The section to raise, or none. */
-  setHighlight: (highlight: Region | null) => void
+  /** The facets' colours, a category diamond's or none (clear). */
+  setTint: (tint: Tint | null) => void
   /** Plays the intro again from the start; not with reduced motion. */
   replay: () => void
   dispose: () => void
@@ -221,6 +228,8 @@ export async function createDiamondScene(
     text: HTMLElement
     /** Plays the intro; without it (played on an earlier visit) the diamond rests from the start. */
     intro: boolean
+    /** The first slide's colours, which the diamond takes as it forms (or, without the intro, as it shows). */
+    firstTint: Tint | null
     /** No intro and no circling reflections: the diamond at rest, still. */
     reducedMotion: boolean
     /** The first picture is on the canvas (shaders compiled, reflections ready). */
@@ -282,8 +291,9 @@ export async function createDiamondScene(
 
   const pixelRatio = () => Math.min(window.devicePixelRatio, 2)
 
-  // The site's clear glass, one material for every facet.
+  // The site's clear glass; each facet has a copy, to take a colour of its own.
   const glass = glassMaterial()
+  const clear = glass.color.clone()
 
   // A facet's solid, centred on itself so it turns about its own middle. The
   // bevel stays inside the outline, so the seams stay closed.
@@ -313,12 +323,10 @@ export async function createDiamondScene(
   for (const path of new SVGLoader().parse(svg).paths) {
     for (const shape of SVGLoader.createShapes(path)) {
       const { geometry, home } = facet(shape)
-      const mesh = new THREE.Mesh(geometry, glass)
+      const mesh = new THREE.Mesh(geometry, glass.clone())
       diamond.add(mesh)
       pieces.push({
         mesh,
-        // In SVG coordinates (y down), as the regions are defined.
-        region: regionOf(home.x + LOGO_W / 2, LOGO_H / 2 - home.y),
         home,
         from: new THREE.Vector3(),
         fromRotation: new THREE.Quaternion(),
@@ -330,7 +338,10 @@ export async function createDiamondScene(
         drift: [],
         flyInRank: 0,
         assembleRank: 0,
-        rise: 0,
+        tintFrom: clear.clone(),
+        tintTo: clear.clone(),
+        tintStart: 0,
+        sweep: clamp01((LOGO_H / 2 - home.y) / LOGO_H),
       })
     }
   }
@@ -338,8 +349,7 @@ export async function createDiamondScene(
 
   // The camera's axis runs through the diamond's middle, wherever the anchor
   // puts it in the hero: the canvas is a window into a larger view centred on
-  // the diamond. So raised facets rise straight up from it, and its tilt turns
-  // it about its own middle.
+  // the diamond. So its tilt turns it about its own middle.
   const frame = { left: 1, right: 1, top: 1, bottom: 1, distance: 1, pixelsPerUnit: 1 }
   /** How much larger a thing at depth z must be to look as large as at depth 0. */
   const grow = (z: number) => (frame.distance - z) / frame.distance
@@ -612,7 +622,13 @@ export async function createDiamondScene(
   // Planned for the hero's width as it starts; a replay plans again.
   let timeline = plan()
 
-  let highlight: Region | null = null
+  // The colours: the ones shown or on their way, the clock that times them
+  // (in seconds while they change), when the last facet has its colour, and
+  // whether the first slide's have been started since the intro began.
+  let tinted: Tint | null = null
+  let tintClock = 0
+  let tintEnd = 0
+  let firstTinted = false
   let assembled = false
   let drawn = false
   let animation = 0
@@ -654,8 +670,8 @@ export async function createDiamondScene(
     }
     // A frame only when one is due at the pace, give or take half a frame of
     // a fast screen (60 on 60 and 120 Hz screens, 72 on 144 Hz).
-    const settling = pieces.some((piece) => piece.rise !== (piece.region === highlight ? 1 : 0))
-    const fps = playing || settling || due ? MOVING_FPS : options.reducedMotion ? 0 : RESTING_FPS
+    const tinting = tintClock < tintEnd
+    const fps = playing || tinting || due ? MOVING_FPS : options.reducedMotion ? 0 : RESTING_FPS
     if (!fps || now - last < 1000 / fps - 4) return
     due = false
     const dt = Math.min((now - last) / 1000, 0.1)
@@ -663,8 +679,7 @@ export async function createDiamondScene(
     if (playing) clock += dt
     if (playing && clock >= timeline.end) playing = false
     const t = playing ? clock : timeline.end
-    // Damped approach to the targets; immediate with reduced motion.
-    const follow = options.reducedMotion ? 1 : 1 - Math.exp(-dt * 5)
+    if (tinting) tintClock += dt
     // Round a circle at an even pace, never back and forth (owner,
     // 2026-12-01), so the glints keep gliding one way along the edges.
     if (!options.reducedMotion) swayTime += dt
@@ -676,11 +691,16 @@ export async function createDiamondScene(
     )
 
     inverse.copy(diamond.quaternion).invert()
+    // The first slide's colours start as the facets head home, while the
+    // last claim leaves (owner, 2026-12-03: earlier than just before the
+    // diamond is whole).
+    if (!firstTinted && t >= timeline.assemble) {
+      firstTinted = true
+      tint(options.firstTint, options.reducedMotion)
+    }
     for (const piece of pieces) {
-      const target = piece.region === highlight ? 1 : 0
-      piece.rise += (target - piece.rise) * follow
-      // Close enough is there, so it comes to rest.
-      if (Math.abs(target - piece.rise) < 0.001) piece.rise = target
+      const shade = easeInOutCubic(clamp01((tintClock - piece.tintStart) / TINT_S))
+      piece.mesh.material.color.lerpColors(piece.tintFrom, piece.tintTo, shade)
 
       const flyIn = piece.flyInRank * FLY_IN_STAGGER_S
       const home = clamp01((t - timeline.assemble - piece.assembleRank * ASSEMBLE_STAGGER_S) / ASSEMBLE_S)
@@ -706,12 +726,6 @@ export async function createDiamondScene(
         piece.mesh.position.copy(piece.home).add(offset)
         piece.mesh.quaternion.copy(turn).slerp(identity, e)
       }
-
-      // Raised along the diamond's own axis, so it turns with it; shrunk by
-      // exactly what coming closer adds, so it keeps its size.
-      const rise = RAISED_HEIGHT * piece.rise
-      piece.mesh.position.z += rise
-      piece.mesh.scale.setScalar((frame.distance - rise) / frame.distance)
     }
 
     for (const word of words) {
@@ -761,17 +775,22 @@ export async function createDiamondScene(
   // The shaders compile in the background (KHR_parallel_shader_compile)
   // instead of stalling the first frame (0.3 s): for the canvas, for render
   // targets (the transmission's texture, the claims' back layer), and the
-  // glass's back faces, which the transmission draws into its texture.
+  // glass's back faces, which the transmission draws into its texture. The
+  // facets' copies of the glass share the programs.
+  const materials = pieces.map((piece) => piece.mesh.material)
+  const sides = (side: THREE.Side) => {
+    for (const material of materials) material.side = side
+  }
   camera.layers.enableAll()
   await renderer.compileAsync(scene, camera)
   const probe = new THREE.WebGLRenderTarget(1, 1)
   renderer.setRenderTarget(probe)
   await renderer.compileAsync(scene, camera)
-  glass.side = THREE.BackSide
+  sides(THREE.BackSide)
   await renderer.compileAsync(scene, camera)
-  glass.side = THREE.DoubleSide
+  sides(THREE.DoubleSide)
   // three keeps the program it prepared last until the material says it changed.
-  glass.needsUpdate = true
+  for (const material of materials) material.needsUpdate = true
   renderer.setRenderTarget(null)
   probe.dispose()
 
@@ -785,25 +804,42 @@ export async function createDiamondScene(
   })
   intersection.observe(container)
 
-  // For tests: how many facets each section holds.
-  container.dataset.regions = JSON.stringify(
-    pieces.reduce<Record<string, number>>((counts, piece) => ({ ...counts, [piece.region]: (counts[piece.region] ?? 0) + 1 }), {})
-  )
+  /**
+   * The facets' colours: each from where it is now, starting as the sweep
+   * reaches it; at once with reduced motion. Clear if the logo has other
+   * facets than the colours (they are listed in its order). The light passes
+   * the glass twice, its back faces and its front, and takes the colour each
+   * time: each gets the square root, so the facet shows the image's colour.
+   */
+  const tint = (next: Tint | null, immediate: boolean) => {
+    // Already shown or on their way: the change goes on as it is.
+    if (next === tinted) return
+    tinted = next
+    const colours = next && TINTS[next].length === pieces.length ? TINTS[next] : null
+    pieces.forEach((piece, index) => {
+      piece.tintFrom.copy(piece.mesh.material.color)
+      if (colours) {
+        const { r, g, b } = piece.tintTo.set(colours[index])
+        piece.tintTo.setRGB(Math.sqrt(r), Math.sqrt(g), Math.sqrt(b), THREE.LinearSRGBColorSpace)
+      } else piece.tintTo.copy(clear)
+      piece.tintStart = immediate ? -Infinity : tintClock + piece.sweep * TINT_SWEEP_S
+    })
+    tintEnd = immediate ? tintClock : tintClock + TINT_SWEEP_S + TINT_S
+    due = true
+  }
 
   animation = requestAnimationFrame(render)
 
   return {
-    setHighlight: (next) => {
-      highlight = next
-    },
+    setTint: (next) => tint(next, options.reducedMotion),
     replay: () => {
       if (options.reducedMotion) return
       timeline = plan()
       playing = true
       clock = 0
       assembled = false
-      highlight = null
-      for (const piece of pieces) piece.rise = 0
+      tint(null, true)
+      firstTinted = false
       scatter()
     },
     dispose: () => {
@@ -811,7 +847,10 @@ export async function createDiamondScene(
       resize.disconnect()
       intersection.disconnect()
       document.fonts.removeEventListener("loadingdone", repaint)
-      for (const piece of pieces) piece.mesh.geometry.dispose()
+      for (const piece of pieces) {
+        piece.mesh.geometry.dispose()
+        piece.mesh.material.dispose()
+      }
       for (const word of words) {
         word.mesh.material.map?.dispose()
         word.mesh.material.dispose()
