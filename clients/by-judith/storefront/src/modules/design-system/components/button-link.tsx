@@ -10,6 +10,7 @@ export type ButtonLinkProps = ButtonStyleProps & {
   className?: string
   children: React.ReactNode
   "data-testid"?: string
+  "aria-describedby"?: string
 }
 
 /** Navigation that looks like a button. Use Button for actions. */

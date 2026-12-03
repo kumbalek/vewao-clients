@@ -240,6 +240,59 @@
   }
 }
 
+/* The hero's carousel (owner, 2026-12-03): a slide's title rises out of its
+   box and the next title into it, with the claims' easing (cubic in, cubic
+   out); the next one starts as the last is nearly gone. The description does
+   the same in its own box, --diamond-stagger later. Past the box by its
+   padding (0.5rem), so nothing is left showing. */
+@keyframes diamond-slide-in {
+  from {
+    transform: translateY(calc(100% + 1rem));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes diamond-slide-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(calc(-100% - 1rem));
+  }
+}
+.diamond-slide-in {
+  animation: diamond-slide-in 800ms cubic-bezier(0.33, 1, 0.68, 1) calc(360ms + var(--diamond-stagger, 0ms)) both;
+}
+.diamond-slide-out {
+  animation: diamond-slide-out 520ms cubic-bezier(0.32, 0, 0.67, 0) var(--diamond-stagger, 0ms) both;
+}
+/* The current step fills with black at an even pace; the component sets the
+   duration and pauses it. It runs with reduced motion too: it moves nothing
+   but itself, and its end brings the next slide. */
+@keyframes diamond-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.diamond-progress {
+  animation-name: diamond-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diamond-slide-in {
+    animation: none;
+  }
+  .diamond-slide-out {
+    animation: none;
+    visibility: hidden;
+  }
+}
+
 /* The home page's Google reviews: each word rises into its box and on out of
    it, at the pace and easing of the hero's claims (cubic out, cubic in). */
 @keyframes review-word-in {

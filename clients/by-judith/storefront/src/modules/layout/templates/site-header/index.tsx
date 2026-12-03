@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl"
 import type { MenuCategory } from "@lib/util/menu-categories"
 
 import {
-  bookingPath,
   isFullSitePath,
   contact,
   freeDeliveryFrom,
@@ -15,7 +14,7 @@ import {
 import { convertToLocale } from "@lib/util/money"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Placeholder } from "@modules/common/components/placeholder"
-import { ButtonLink, Container } from "@modules/design-system"
+import { Container } from "@modules/design-system"
 import { PhoneIcon, UserIcon } from "@modules/design-system/components/icons"
 import CartDropdown from "@modules/layout/components/cart-dropdown"
 import HeaderMenu from "@modules/layout/components/header-menu"
@@ -32,19 +31,15 @@ import SearchForm from "@modules/layout/components/search-form"
 const linkClasses =
   "text-sm text-ink transition-colors duration-150 hover:text-ink-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink overlay:text-white overlay:hover:text-white/80 overlay:focus-visible:outline-white"
 
-/** The booking button turns white over a dark hero. */
-const bookOverlayClasses =
-  "overlay:bg-white overlay:text-ink overlay:hover:bg-surface-hover overlay:focus-visible:outline-white"
-
 /**
  * Global header (wireframe 00 · A/B). The full desktop bar needs about 1 200px,
  * so it starts at `medium` (1280px); narrower screens get the menu button,
- * centred logo and cart, with "Rezervovat" below the bar.
+ * centred logo and cart. No "Rezervovat" button, on any screen, until online
+ * booking comes (owner, 2026-12-03: not in this iteration).
  *
- * Over a dark hero the header and booking bar are transparent with light text
- * (the `overlay:` variant, see HeaderShell). The hero then starts under them:
- * 114px on `medium` (service bar 33 + bar 81), 129px below it (bar 65 +
- * booking bar 64).
+ * Over a dark hero the header is transparent with light text (the `overlay:`
+ * variant, see HeaderShell). The hero then starts under it: 114px on
+ * `medium` (service bar 33 + bar 81), 65px below it (the bar).
  */
 export default function SiteHeader({
   countryCode,
@@ -64,7 +59,7 @@ export default function SiteHeader({
   /** The shop's product categories with their subcategories. */
   shopCategories: MenuCategory[]
   procedureMenu: ProcedureCategory[]
-  /** The e-shop alone (SITE_MODE=shop, #47): no clinic menu, booking or full-site links. */
+  /** The e-shop alone (SITE_MODE=shop, #47): no clinic menu or full-site links. */
   shopOnly?: boolean
 }) {
   const t = useTranslations("layout")
@@ -121,7 +116,6 @@ export default function SiteHeader({
                 shopCategories={shopCategories}
                 links={links}
                 cartCount={cartCount}
-                bookingPath={bookingPath}
                 regionOptions={regionOptions}
                 shopOnly={shopOnly}
               />
@@ -181,27 +175,9 @@ export default function SiteHeader({
               </span>
             </LocalizedClientLink>
             <CartDropdown cart={cart} />
-            {!shopOnly && (
-              <ButtonLink href={bookingPath} className={`hidden medium:inline-flex ${bookOverlayClasses}`}>
-                {t("book")}
-              </ButtonLink>
-            )}
           </div>
         </Container>
       </header>
-
-      {/* Positioned so a hero pulled up under it does not cover it. */}
-      {!shopOnly && (
-        <Container className="relative z-40 py-3 medium:hidden">
-          <ButtonLink
-            href={bookingPath}
-            fullWidth
-            className={`mx-auto flex max-w-md ${bookOverlayClasses}`}
-          >
-            {t("book")}
-          </ButtonLink>
-        </Container>
-      )}
     </HeaderShell>
   )
 }

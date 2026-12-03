@@ -67,6 +67,8 @@ type Variables = React.CSSProperties & Record<`--${string}`, number | string>
 /** How far below the one before each card sticks: phones (text and media apart), and pairs from 1024px. */
 const PHONE_STEP = 12
 const PAIR_STEP = 25
+/** On phones, how far a text card lies over its media card's bottom until the media card sticks. */
+const PHONE_OVERLAP = 32
 
 const REDUCED = "(prefers-reduced-motion: reduce)"
 const DESKTOP = "(min-width: 1024px)"
@@ -92,6 +94,7 @@ const MOST_LEFT_OUT = 4
 const REVEAL_WAIT = 1500
 
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
+const present = <T,>(element: T | null): element is T => element !== null
 
 /**
  * Actions as cards that stack as the page scrolls (owner, 2026-12-01, after
@@ -100,14 +103,17 @@ const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
  * - from 1024px a pair, the media card on the right over the text card by
  *   5em; the pair sticks near the top of the screen a little lower than the
  *   one before, 16em after it (owner, 2026-12-02);
- * - on phones two cards of the same size: the media card follows the text
- *   card, over its bottom by 2em, goes on over it once the text card sticks,
- *   and sticks a little lower; the next action follows 16em after it.
- * The cards underneath shrink as the next ones slide over them, and an image
- * settles from a zoom as its card comes up. Transforms only, written straight
- * to the elements on scroll; with reduced motion the cards just stack and
- * videos do not start by themselves. A text card leaves out what does not fit
- * (MOST_LEFT_OUT).
+ * - on phones two cards of the same size, the media first (owner,
+ *   2026-12-03: the video covered the button): the text card follows it,
+ *   over its bottom by PHONE_OVERLAP, goes on over it once the media card
+ *   sticks, and sticks a little lower; the next action follows 16em after it.
+ * The cards underneath shrink as the next ones slide over them (from 1024px
+ * with the whole stack's progress; on phones as the next card covers more
+ * than PHONE_OVERLAP, so the overlap stays the same until the media card
+ * sticks), and an image settles from a zoom as its card comes up. Transforms
+ * only, written straight to the elements on scroll; with reduced motion the
+ * cards just stack and videos do not start by themselves. A text card leaves
+ * out what does not fit (MOST_LEFT_OUT).
  *
  * The server's HTML has neither the shrink nor what a card leaves out, so on a
  * reload in the middle of the stack the cards jumped into place (owner,
@@ -229,25 +235,48 @@ export default function ActionCards({
       frame = 0
       const desktop = desktopQuery.matches
       const screen = window.innerHeight
-      const box = stack.getBoundingClientRect()
-      // The whole stack: 0 as its top reaches the top of the screen, 1 as its bottom reaches the bottom.
-      const progress = clamp01(-box.top / Math.max(box.height - screen, 1))
-      const phoneCards = cards.flatMap((card, index) => [
-        textCardRefs.current[index],
-        card.media ? mediaCardRefs.current[index] : null,
-      ])
-      const units = (
-        desktop ? pairRefs.current.slice(0, cards.length) : phoneCards
-      ).filter((element): element is HTMLElement => Boolean(element))
+      const pairs = pairRefs.current.slice(0, cards.length).filter(present)
+      const phoneCards = cards
+        .flatMap((card, index) => [
+          card.media ? mediaCardRefs.current[index] : null,
+          textCardRefs.current[index],
+        ])
+        .filter(present)
+      const units = desktop ? pairs : phoneCards
+      // How far down to its size in the finished stack each unit is, read
+      // before anything is written.
+      let shrunk: number[]
+      if (desktop) {
+        const box = stack.getBoundingClientRect()
+        // The whole stack: 0 as its top reaches the top of the screen, 1 as its bottom reaches the bottom.
+        const progress = clamp01(-box.top / Math.max(box.height - screen, 1))
+        // From its turn on to the end.
+        shrunk = pairs.map((_, at) => {
+          const start = at / pairs.length
+          return clamp01((progress - start) / (1 - start))
+        })
+      } else {
+        // As the next card covers it beyond PHONE_OVERLAP, until that one
+        // sticks a step lower. Scaled from the top, a card keeps its top.
+        const tops = phoneCards.map(
+          (element) => element.getBoundingClientRect().top
+        )
+        shrunk = phoneCards.map((element, at) => {
+          if (at === phoneCards.length - 1) return 0
+          const height = element.offsetHeight
+          const covered = tops[at] + height - tops[at + 1]
+          return clamp01(
+            (covered - PHONE_OVERLAP) /
+              Math.max(height - PHONE_STEP - PHONE_OVERLAP, 1)
+          )
+        })
+      }
       // The other layout's cards (after a resize across 1024px) lose their shrink.
-      for (const element of desktop ? phoneCards : pairRefs.current)
-        if (element) element.style.transform = ""
+      for (const element of desktop ? phoneCards : pairs)
+        element.style.transform = ""
       units.forEach((element, at) => {
-        // From its turn on to the end, down to its size in the finished stack.
-        const start = at / units.length
-        const shrunk = clamp01((progress - start) / (1 - start))
         const depth = Math.min((units.length - at) * SHRINK, MAX_SHRINK)
-        element.style.transform = `scale(${1 - depth * shrunk})`
+        element.style.transform = `scale(${1 - depth * shrunk[at]})`
       })
       cards.forEach((_, index) => {
         const zoom = zoomRefs.current[index]
@@ -281,8 +310,8 @@ export default function ActionCards({
 
   if (!cards.length) return null
 
-  // Each text card's place in the phones' stack: after the cards of the
-  // actions before it, two for an action with media, one without.
+  // Each action's first card's place in the phones' stack: after the cards
+  // of the actions before it, two for an action with media, one without.
   const firstUnit = cards.map((_, index) =>
     cards
       .slice(0, index)
@@ -325,7 +354,9 @@ export default function ActionCards({
         {cards.map((card, index) => {
           const steps = leftOut[index] ?? 0
           const media = card.media
-          const textUnit = firstUnit[index]
+          // On phones the media card first, then the text card.
+          const mediaUnit = firstUnit[index]
+          const textUnit = mediaUnit + (media ? 1 : 0)
           const last = index === cards.length - 1
           return (
             <Fragment key={card.key}>
@@ -352,14 +383,66 @@ export default function ActionCards({
                   data-testid="action-card"
                   data-left-out={steps}
                 >
+                  {media && (
+                    // The media's own card, the same corners: from 1024px on the
+                    // right over the text card by 5em (first in the page, last
+                    // in the row); on phones first, the text card's size.
+                    <div
+                      ref={(element) => {
+                        mediaSlotRefs.current[index] = element
+                      }}
+                      style={
+                        {
+                          "--top": `${mediaUnit * PHONE_STEP}px`,
+                          "--tail": phoneTail(mediaUnit),
+                        } as Variables
+                      }
+                      className="sticky top-[var(--top)] px-4 pb-[var(--tail)] pt-24 small:relative small:top-0 small:z-10 small:order-last small:-ml-[5em] small:w-[38%] small:shrink-0 small:p-0"
+                    >
+                      <div
+                        ref={(element) => {
+                          mediaCardRefs.current[index] = element
+                        }}
+                        className="relative h-[calc(100svh-12.5rem)] origin-top overflow-hidden rounded-card bg-white shadow-[0_28px_60px_-16px_rgb(24_24_27/0.35),0_10px_24px_-10px_rgb(24_24_27/0.25)] will-change-transform small:h-full"
+                        data-testid="action-card-media"
+                      >
+                        {media.kind === "image" ? (
+                          <div
+                            ref={(element) => {
+                              zoomRefs.current[index] = element
+                            }}
+                            className="absolute inset-0 will-change-transform"
+                          >
+                            <Image
+                              src={media.src}
+                              alt={media.alt}
+                              fill
+                              sizes="(min-width: 1024px) 460px, 100vw"
+                              className="object-cover"
+                            />
+                          </div>
+                        ) : (
+                          <ActionVideo media={media} labels={labels} />
+                        )}
+                      </div>
+                    </div>
+                  )}
                   <div
                     style={
                       {
                         "--top": `${textUnit * PHONE_STEP}px`,
                         "--tail": phoneTail(textUnit),
+                        "--media-tail": phoneTail(mediaUnit),
+                        "--overlap": `${PHONE_OVERLAP}px`,
                       } as Variables
                     }
-                    className="sticky top-[var(--top)] px-4 pb-[var(--tail)] pt-24 small:static small:flex small:min-w-0 small:flex-1 small:p-0"
+                    className={clx(
+                      "sticky top-[var(--top)] px-4 pb-[var(--tail)] pt-24 small:static small:flex small:min-w-0 small:flex-1 small:p-0",
+                      // On phones over the media card's bottom by the overlap,
+                      // whatever its tail.
+                      media &&
+                        "-mt-[calc(6rem+var(--overlap)+var(--media-tail))] small:mt-0"
+                    )}
                   >
                     <div
                       ref={(element) => {
@@ -369,8 +452,7 @@ export default function ActionCards({
                         // Twice the padding from 1024px, half of it above and below
                         // under 800px of height; more where the media card overlaps.
                         "relative flex h-[calc(100svh-12.5rem)] origin-top flex-col rounded-card p-8 text-ink shadow-[0_28px_60px_-16px_rgb(24_24_27/0.35),0_10px_24px_-10px_rgb(24_24_27/0.25)] will-change-transform small:h-full small:w-full small:p-24 small:[@media(max-height:799px)]:py-12",
-                        media &&
-                          "pb-[calc(2rem+2em)] small:pb-24 small:pr-[calc(6rem+5em)]",
+                        media && "small:pr-[calc(6rem+5em)]",
                         // Room under the badge where the padding is less than
                         // its corner (2em) plus its height and a gap.
                         card.badge &&
@@ -475,52 +557,6 @@ export default function ActionCards({
                       </div>
                     </div>
                   </div>
-                  {media && (
-                    // The media's own card, the same corners: from 1024px on the
-                    // right over the text card by 5em; on phones the text card's
-                    // size, following it over its bottom by 2em.
-                    <div
-                      ref={(element) => {
-                        mediaSlotRefs.current[index] = element
-                      }}
-                      style={
-                        {
-                          "--top": `${(textUnit + 1) * PHONE_STEP}px`,
-                          "--tail": phoneTail(textUnit + 1),
-                          "--text-tail": phoneTail(textUnit),
-                        } as Variables
-                      }
-                      // Over the text card's bottom by 2em, whatever its tail.
-                      className="sticky top-[var(--top)] -mt-[calc(6rem+2em+var(--text-tail))] px-4 pb-[var(--tail)] pt-24 small:relative small:top-0 small:z-10 small:-ml-[5em] small:mt-0 small:w-[38%] small:shrink-0 small:p-0"
-                    >
-                      <div
-                        ref={(element) => {
-                          mediaCardRefs.current[index] = element
-                        }}
-                        className="relative h-[calc(100svh-12.5rem)] origin-top overflow-hidden rounded-card bg-white shadow-[0_28px_60px_-16px_rgb(24_24_27/0.35),0_10px_24px_-10px_rgb(24_24_27/0.25)] will-change-transform small:h-full"
-                        data-testid="action-card-media"
-                      >
-                        {media.kind === "image" ? (
-                          <div
-                            ref={(element) => {
-                              zoomRefs.current[index] = element
-                            }}
-                            className="absolute inset-0 will-change-transform"
-                          >
-                            <Image
-                              src={media.src}
-                              alt={media.alt}
-                              fill
-                              sizes="(min-width: 1024px) 460px, 100vw"
-                              className="object-cover"
-                            />
-                          </div>
-                        ) : (
-                          <ActionVideo media={media} labels={labels} />
-                        )}
-                      </div>
-                    </div>
-                  )}
                 </article>
               </li>
               {/*
@@ -532,9 +568,7 @@ export default function ActionCards({
                   aria-hidden="true"
                   style={
                     {
-                      "--phone-tail": phoneTail(
-                        media ? textUnit + 1 : textUnit
-                      ),
+                      "--phone-tail": phoneTail(textUnit),
                       "--pair-tail": pairTail(index),
                     } as Variables
                   }
@@ -618,7 +652,9 @@ function ActionVideo({
         onClick={() => setHeld(playing)}
         aria-label={playing ? labels.pauseVideo : labels.playVideo}
         title={playing ? labels.pauseVideo : labels.playVideo}
-        className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink small:bottom-6 small:right-6"
+        // On phones the text card lies over the media card's bottom, so the
+        // button sits in its top corner.
+        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink small:bottom-6 small:right-6 small:top-auto"
       >
         <svg
           width="16"

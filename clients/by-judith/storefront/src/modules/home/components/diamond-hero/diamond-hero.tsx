@@ -2,28 +2,32 @@
 
 import { clx } from "@medusajs/ui"
 import { useTranslations } from "next-intl"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 
 import { ButtonLink } from "@modules/design-system"
 
 import type { DiamondScene } from "./diamond-scene"
-import type { Region } from "./regions"
+import type { Tint } from "./tints"
 
 export type DiamondSlide = {
   key: string
   title: string
   description: string | null
   href: string
-  /** The button's label; "Zobrazit nabídku" without one. */
-  cta: string | null
-  /** The section of the diamond the slide raises, or none. */
-  highlight: Region | null
+  /** The category diamond whose colours the slide gives the facets; none leaves them clear. */
+  tint: Tint | null
 }
 
 const REDUCED = "(prefers-reduced-motion: reduce)"
 /** The intro plays once per browser (owner, 2026-12-01); the rewind button plays it again. */
 const PLAYED_KEY = "animation_played"
 const AUTOPLAY_MS = 6000
+/**
+ * The titles' size, and so the "byJudith" mark's: 36 px, 48 px from 1024px,
+ * smaller where the carousel is too narrow for "Acupuncture" and the mark on
+ * one line (about 10.4 of this size wide, so 9.2% of the carousel's width).
+ */
+const TITLE_SIZE = "text-[length:min(2.25rem,9.2cqw)] small:text-[length:min(3rem,9.2cqw)]"
 
 function introPlayed() {
   try {
@@ -49,11 +53,16 @@ function rememberIntro() {
  * into the diamond on the anchor, the left column, which shows a small loader
  * until WebGL draws its first frame (the logo SVG only without WebGL). The
  * intro plays on the first visit only, never with reduced motion; afterwards
- * a rewind button in the hero's bottom right plays it again. The carousel
- * appears once the diamond is whole; at once without WebGL, and after a few
- * seconds without JavaScript (CSS fallback).
- * Slides change on their own every 6 s until the visitor uses the controls or
- * pauses them (WCAG 2.2.2).
+ * a rewind button in the hero's top right plays it again (owner, 2026-12-03).
+ * The carousel appears once the diamond is whole; at once without WebGL, and
+ * after a few seconds without JavaScript (CSS fallback). Everything in it is
+ * set to the right (owner, 2026-12-03).
+ * Slides change on their own (owner, 2026-12-03): the current slide's wide
+ * step fills from grey to black over 6 s, and the next slide comes when it is
+ * full. Choosing a step or pausing stops it (WCAG 2.2.2); a paused fill stays
+ * where it is. A slide changes as the intro's claims do: its title rises out
+ * of its box and the next title into it, and the description follows a moment
+ * later. The button under them stands still; only its link changes.
  */
 export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }) {
   const t = useTranslations("diamondHero")
@@ -62,6 +71,8 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
   const anchorRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
   const sceneRef = useRef<DiamondScene | null>(null)
+  // The slide titles' ids, which name where the button leads.
+  const titleId = useId()
   const [drawing, setDrawing] = useState(false)
   // No WebGL: the logo instead of the glass.
   const [failed, setFailed] = useState(false)
@@ -69,7 +80,11 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
   // The rewind button: from the first time the diamond is whole, unless motion is reduced.
   const [replayable, setReplayable] = useState(false)
   const [index, setIndex] = useState(0)
+  // The slide on its way out while the next one rises in.
+  const [leaving, setLeaving] = useState<number | null>(null)
   const [playing, setPlaying] = useState(true)
+  // Restarts the step's fill when the intro replays onto the same first slide.
+  const [round, setRound] = useState(0)
 
   // three.js loads after the page, as its own chunk.
   useEffect(() => {
@@ -87,6 +102,7 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           claims: [t("east"), t("west"), t("goal")],
           text,
           intro: !introPlayed(),
+          firstTint: slides[0]?.tint ?? null,
           reducedMotion,
           onReady: () => !disposed && setDrawing(true),
           onAssembled: () => {
@@ -118,35 +134,39 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
   }, [])
 
   useEffect(() => {
-    if (assembled) sceneRef.current?.setHighlight(slides[index]?.highlight ?? null)
+    if (assembled) sceneRef.current?.setTint(slides[index]?.tint ?? null)
   }, [assembled, index, slides])
 
-  useEffect(() => {
-    if (!assembled || !playing || slides.length < 2) return
-    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % slides.length), AUTOPLAY_MS)
-    return () => window.clearTimeout(timer)
-  }, [assembled, playing, index, slides.length])
+  const show = (next: number) => {
+    const target = (next + slides.length) % slides.length
+    if (target === index) return
+    setLeaving(index)
+    setIndex(target)
+  }
 
   if (!slides.length) return null
+  const currentSlide = slides[index] ?? slides[0]
 
   // A visitor's choice stops the slides changing on their own.
   const go = (next: number) => {
     setPlaying(false)
-    setIndex((next + slides.length) % slides.length)
+    show(next)
   }
 
   // The intro again; the carousel waits for the diamond, then starts from the first slide.
   const replay = () => {
     setAssembled(false)
     setIndex(0)
+    setLeaving(null)
+    setRound((current) => current + 1)
     sceneRef.current?.replay()
   }
 
   return (
     // On desktop the menu and the hero take 90% of the screen's height (owner,
-    // 2026-12-01). --menu is the site header's height above it: the bar and
-    // the booking button under it below 1280px, the bar with its top line from there.
-    <section data-testid="diamond-hero" className="relative overflow-hidden small:[--menu:129px] medium:[--menu:114px]">
+    // 2026-12-01). --menu is the site header's height above it: the bar below
+    // 1280px, the bar with its top line from there.
+    <section data-testid="diamond-hero" className="relative overflow-hidden small:[--menu:65px] medium:[--menu:114px]">
       <h1 className="sr-only">{tHero("claim")}</h1>
       {/* The canvas, over the whole hero and under its content; it fades in. */}
       <div
@@ -157,7 +177,7 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
         )}
         data-testid="diamond-stage"
       />
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-6 py-6 small:grid-cols-2 small:gap-12 small:py-10">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-6 py-6 small:grid-cols-2 small:gap-0 small:py-10">
         {/*
           Where the diamond comes to rest, with nothing behind it (owner,
           2026-12-01). On desktop it sets the hero's height: 90% of the screen
@@ -198,7 +218,8 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           aria-label={t("label")}
           data-testid="diamond-carousel"
           className={clx(
-            "flex flex-col gap-6",
+            // Room on the right, 1em, 2em side by side with the diamond (owner, 2026-12-03).
+            "flex flex-col gap-6 pr-[1em] small:pr-[2em]",
             assembled
               ? "opacity-100 transition-opacity duration-500"
               : drawing
@@ -207,71 +228,132 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
                 : "animate-[diamond-fallback_500ms_ease-out_3500ms_both] opacity-0"
           )}
         >
-          <div aria-live={playing ? "off" : "polite"}>
-            {slides.map((slide, slideIndex) => (
-              <div
-                key={slide.key}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={t("slideOf", { index: slideIndex + 1, total: slides.length })}
-                hidden={slideIndex !== index}
-                data-testid="diamond-slide"
-                // `flex` would override the hidden attribute, so only the shown slide gets it.
-                className={clx(
-                  "animate-[diamond-in_500ms_ease-out] flex-col gap-4 motion-reduce:animate-none",
-                  slideIndex === index ? "flex" : "hidden"
-                )}
-              >
-                <p className="text-xs uppercase tracking-[0.2em] text-ink-muted">
-                  {String(slideIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-                </p>
-                <h2 className="text-4xl leading-tight text-ink small:text-5xl">{slide.title}</h2>
-                {slide.description && <p className="max-w-md text-lg text-ink-subtle">{slide.description}</p>}
-                <div className="pt-2">
-                  <ButtonLink href={slide.href} size="lg">
-                    {slide.cta ?? t("show")}
-                  </ButtonLink>
+          {/*
+            The slides lie on top of each other, their titles in one row and
+            their descriptions in the next, each row as tall as its tallest, so
+            the button and the controls under them stay put. The title and the
+            description each move in a box of their own that cuts off what
+            leaves it (with a little room around them). Beside the titles, on
+            the right, the "byJudith" mark stands still (owner, 2026-12-03);
+            the titles are set to the right, so the gap to it never changes.
+          */}
+          <div aria-live={playing ? "off" : "polite"} className="grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-y-4 [container-type:inline-size]">
+            {slides.map((slide, slideIndex) => {
+              const motion =
+                slideIndex === index
+                  ? // Rises in once the diamond is whole, and as the next slide.
+                    assembled && "diamond-slide-in"
+                  : slideIndex === leaving && "diamond-slide-out"
+              return (
+                <div
+                  key={slide.key}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={t("slideOf", { index: slideIndex + 1, total: slides.length })}
+                  aria-hidden={slideIndex !== index || undefined}
+                  inert={slideIndex !== index}
+                  data-testid="diamond-slide"
+                  className={clx(
+                    "col-span-2 col-start-1 row-span-2 row-start-1 grid grid-cols-subgrid grid-rows-subgrid",
+                    slideIndex !== index && slideIndex !== leaving && "invisible"
+                  )}
+                >
+                  <div className="col-start-1 row-start-1 -m-2 overflow-hidden p-2">
+                    {/* A short title sits on its content, however tall the row. */}
+                    <div className={clx("flex h-full flex-col justify-end", motion)}>
+                      <h2 id={`${titleId}-${slideIndex}`} className={clx("text-right leading-tight text-ink", TITLE_SIZE)}>
+                        {slide.title}
+                      </h2>
+                    </div>
+                  </div>
+                  <div className="col-span-2 col-start-1 row-start-2 -m-2 overflow-hidden p-2">
+                    <div className={clx("h-full [--diamond-stagger:120ms]", motion)}>
+                      {slide.description && <p className="ml-auto max-w-md text-right text-lg text-ink-subtle">{slide.description}</p>}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
+            {/* In the title's em: as tall as its letters, its baseline on the title's (the line is 1.25em, the mark's foot 0.2em below its baseline). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/byJudith.svg"
+              alt=""
+              width={423}
+              height={94}
+              className={clx("col-start-2 row-start-1 mb-[0.25em] ml-[0.25em] h-[0.85em] w-auto self-end", TITLE_SIZE)}
+              data-testid="diamond-signature"
+            />
           </div>
 
-          <div className="flex items-center gap-3">
-            <ControlButton label={t("previous")} onClick={() => go(index - 1)}>
-              <path d="M10 3 5 8l5 5" />
-            </ControlButton>
+          {/*
+            One button for every slide, standing still (owner, 2026-12-03):
+            only where it leads follows the slide. The current title tells
+            screen readers where "Zobrazit více" goes.
+          */}
+          <div className="flex justify-end">
+            <ButtonLink href={currentSlide.href} size="lg" aria-describedby={`${titleId}-${index}`} data-testid="diamond-cta">
+              {t("show")}
+            </ButtonLink>
+          </div>
+
+          <div className="flex items-center justify-end gap-3">
             <ul className="flex items-center gap-1">
-              {slides.map((slide, slideIndex) => (
-                <li key={slide.key}>
-                  <button
-                    type="button"
-                    onClick={() => go(slideIndex)}
-                    aria-label={slide.title}
-                    aria-current={slideIndex === index ? "true" : undefined}
-                    className="group flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
-                  >
-                    <span
-                      className={clx(
-                        "block h-1.5 rounded-full transition-all duration-300",
-                        slideIndex === index ? "w-5 bg-ink" : "w-1.5 bg-ink/30 group-hover:bg-ink/60"
-                      )}
-                    />
-                  </button>
-                </li>
-              ))}
+              {slides.map((slide, slideIndex) => {
+                const active = slideIndex === index
+                return (
+                  <li key={slide.key}>
+                    <button
+                      type="button"
+                      onClick={() => go(slideIndex)}
+                      aria-label={slide.title}
+                      aria-current={active ? "true" : undefined}
+                      className="group flex h-6 min-w-6 items-center justify-center rounded-full px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+                    >
+                      <span
+                        className={clx(
+                          "relative block h-1.5 overflow-hidden rounded-full transition-all duration-300",
+                          active ? "w-8 bg-ink/30" : "w-1.5 bg-ink/30 group-hover:bg-ink/60"
+                        )}
+                      >
+                        {active &&
+                          (slides.length > 1 ? (
+                            // The time to the next slide; its end brings the next one.
+                            <span
+                              key={round}
+                              data-testid="diamond-progress"
+                              className="diamond-progress absolute inset-0 rounded-full bg-ink"
+                              style={{
+                                animationDuration: `${AUTOPLAY_MS}ms`,
+                                animationPlayState: assembled && playing ? "running" : "paused",
+                              }}
+                              onAnimationEnd={() => show(index + 1)}
+                            />
+                          ) : (
+                            <span className="absolute inset-0 bg-ink" />
+                          ))}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
             </ul>
-            <ControlButton label={t("next")} onClick={() => go(index + 1)}>
-              <path d="m6 3 5 5-5 5" />
-            </ControlButton>
             <ControlButton label={playing ? t("pause") : t("play")} onClick={() => setPlaying((current) => !current)}>
               {playing ? <path d="M5.5 3v10M10.5 3v10" /> : <path d="M5 3v10l8-5z" />}
             </ControlButton>
           </div>
         </div>
       </div>
-      {/* Stays once shown, also while the intro replays, so the focus is not lost. */}
+      {/*
+        Stays once shown, also while the intro replays, so the focus is not
+        lost. Its right edge is the carousel's while the hero fills the screen
+        (up to 1280px): the hero's padding (px-6) and the carousel's (1em, 2em).
+      */}
       {replayable && (
-        <div className="absolute bottom-4 right-4 animate-[diamond-in_500ms_ease-out] small:bottom-6 small:right-6" data-testid="diamond-replay">
+        <div
+          className="absolute right-[calc(1.5rem_+_1em)] top-4 animate-[diamond-in_500ms_ease-out] small:right-[calc(1.5rem_+_2em)] small:top-6"
+          data-testid="diamond-replay"
+        >
           <ControlButton label={t("replay")} onClick={replay}>
             {/* A round arrow, as on a refresh button (owner, 2026-12-01). */}
             <path d="M14 8a6 6 0 1 1-6-6c1.68 0 3.29.67 4.49 1.83L14 5.33" />
