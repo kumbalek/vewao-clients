@@ -138,10 +138,19 @@ test("the hero's slides move on when the current step fills, and its pause holds
   await expect(progress).toHaveCSS("animation-play-state", "paused")
   const held = await current.getAttribute("aria-label")
   expect(held === "Clinic" || held === "Herbs").toBe(true)
-  const fill = () => progress.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41)
+  // A pause takes hold on a later frame, which on CI came seconds after the
+  // click (the fill still moved 2–10 px): read how far the fill has run once
+  // its animation is ready, i.e. paused for good.
+  const fill = () =>
+    progress.evaluate(async (element) => {
+      const [animation] = element.getAnimations()
+      await animation.ready
+      return { state: animation.playState, time: Number(animation.currentTime) }
+    })
   const filled = await fill()
+  expect(filled.state).toBe("paused")
   await page.waitForTimeout(1_000)
-  expect(Math.abs((await fill()) - filled)).toBeLessThan(0.5)
+  expect(await fill()).toEqual(filled)
   await expect(current).toHaveAttribute("aria-label", held ?? "")
 })
 
