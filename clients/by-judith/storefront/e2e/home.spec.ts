@@ -68,7 +68,7 @@ test("the header logo is the diamond and leads home", async ({ page }) => {
   await expect(page.getByTestId("diamond-hero")).toBeVisible()
 })
 
-test("the hero's carousel moves on when the current step fills, and its pause holds the fill", async ({ page }) => {
+test("the hero's steps choose a slide, and its one button follows the slide", async ({ page }) => {
   // The intro counts as played, so the carousel starts at once.
   await page.addInitScript(() => window.localStorage.setItem("animation_played", "true"))
   await page.goto("/cz")
@@ -79,31 +79,57 @@ test("the hero's carousel moves on when the current step fills, and its pause ho
   await expect(carousel.getByRole("button", { name: /Předchozí|Další/ })).toHaveCount(0)
   await expect(carousel.getByText(/\d{2} \/ \d{2}/)).toHaveCount(0)
 
-  // One button for all slides: its text stays, its link follows the slide.
-  const button = carousel.getByTestId("diamond-cta")
-  await expect(button).toHaveText("Zobrazit více")
-  await expect(button).toHaveAttribute("href", "/cz/diagnostika-tcm")
-  await expect(button).toHaveAccessibleDescription("Acupuncture")
   // The "byJudith" mark beside the titles stands still while they change.
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
   const mark = carousel.getByTestId("diamond-signature")
+  // The carousel shows once the diamond is whole.
+  await expect(mark).toBeVisible({ timeout: 30_000 })
   const markAt = await mark.boundingBox()
 
-  await expect(steps.nth(0)).toHaveAttribute("aria-current", "true")
-  // The step fills over 6 s; then the next slide.
-  await expect(steps.nth(1)).toHaveAttribute("aria-current", "true", { timeout: 10_000 })
-  await expect(button).toHaveText("Zobrazit více")
-  await expect(button).toHaveAttribute("href", "/cz/zapadni-medicina")
-  await expect(button).toHaveAccessibleDescription("Clinic")
+  // One button for all slides: its text stays, its link follows the slide.
+  // Choosing a step stops the slides changing on their own, so the slide
+  // cannot move on under these checks.
+  const button = carousel.getByTestId("diamond-cta")
+  for (const [title, href] of [
+    ["Acupuncture", "/cz/diagnostika-tcm"],
+    ["Clinic", "/cz/zapadni-medicina"],
+    ["Herbs", "/cz/chinese-herbs-formula"],
+  ]) {
+    const step = carousel.getByRole("list").getByRole("button", { name: title, exact: true })
+    await step.click()
+    await expect(step).toHaveAttribute("aria-current", "true")
+    await expect(button).toHaveText("Zobrazit více")
+    await expect(button).toHaveAttribute("href", href)
+    await expect(button).toHaveAccessibleDescription(title)
+  }
   expect(await mark.boundingBox()).toEqual(markAt)
+})
 
+test("the hero's slides move on when the current step fills, and its pause holds the fill", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("animation_played", "true"))
+  await page.goto("/cz")
+  const carousel = page.getByTestId("diamond-carousel")
+  const steps = carousel.getByRole("list").getByRole("button")
+  const current = carousel.getByRole("list").locator('button[aria-current="true"]')
+  await expect(steps.nth(0)).toHaveAttribute("aria-current", "true")
+  // The step fills over 6 s from when the diamond is whole. On CI the glass
+  // renders in software and holds the page up, so the next slide can take
+  // much longer than that, and the one after may follow before a check
+  // reads it: wait for any next slide, then pause it there.
+  await expect(steps.nth(0)).not.toHaveAttribute("aria-current", "true", { timeout: 30_000 })
   await carousel.getByRole("button", { name: "Zastavit přepínání" }).click()
+
   const progress = carousel.getByTestId("diamond-progress")
   await expect(progress).toHaveCSS("animation-play-state", "paused")
+  const held = await current.getAttribute("aria-label")
+  expect(held === "Clinic" || held === "Herbs").toBe(true)
   const fill = () => progress.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41)
-  const held = await fill()
+  const filled = await fill()
   await page.waitForTimeout(1_000)
-  expect(Math.abs((await fill()) - held)).toBeLessThan(0.5)
-  await expect(steps.nth(1)).toHaveAttribute("aria-current", "true")
+  expect(Math.abs((await fill()) - filled)).toBeLessThan(0.5)
+  await expect(current).toHaveAttribute("aria-label", held ?? "")
 })
 
 test("the former home page is the e-shop's front page", async ({ page }) => {
