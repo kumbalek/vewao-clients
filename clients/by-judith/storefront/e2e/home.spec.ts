@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { NEEDS_PAYLOAD, hasPayload } from "./support/payload"
 
@@ -8,6 +8,22 @@ const WHITE = "rgb(255, 255, 255)"
 
 const background = (locator: Locator) =>
   locator.evaluate((element) => getComputedStyle(element).backgroundColor)
+
+/**
+ * The hero as it is without WebGL: the logo instead of the glass, and the
+ * carousel at once. On CI the glass renders in software and held the page up
+ * for longer than a test may take (#111); the carousel specs are about the
+ * carousel, which works the same either way.
+ */
+const withoutWebGL = (page: Page) =>
+  page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        return type.startsWith("webgl") ? null : Reflect.apply(getContext, this, [type, ...rest])
+      },
+    })
+  })
 
 test.beforeEach(async ({ context }) => {
   await context.addCookies([
@@ -69,8 +85,7 @@ test("the header logo is the diamond and leads home", async ({ page }) => {
 })
 
 test("the hero's steps choose a slide, and its one button follows the slide", async ({ page }) => {
-  // The intro counts as played, so the carousel starts at once.
-  await page.addInitScript(() => window.localStorage.setItem("animation_played", "true"))
+  await withoutWebGL(page)
   await page.goto("/cz")
   const carousel = page.getByTestId("diamond-carousel")
   const steps = carousel.getByRole("list").getByRole("button")
@@ -84,8 +99,7 @@ test("the hero's steps choose a slide, and its one button follows the slide", as
     await document.fonts.ready
   })
   const mark = carousel.getByTestId("diamond-signature")
-  // The carousel shows once the diamond is whole.
-  await expect(mark).toBeVisible({ timeout: 30_000 })
+  await expect(mark).toBeVisible()
   const markAt = await mark.boundingBox()
 
   // One button for all slides: its text stays, its link follows the slide.
@@ -108,17 +122,16 @@ test("the hero's steps choose a slide, and its one button follows the slide", as
 })
 
 test("the hero's slides move on when the current step fills, and its pause holds the fill", async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem("animation_played", "true"))
+  await withoutWebGL(page)
   await page.goto("/cz")
   const carousel = page.getByTestId("diamond-carousel")
   const steps = carousel.getByRole("list").getByRole("button")
   const current = carousel.getByRole("list").locator('button[aria-current="true"]')
   await expect(steps.nth(0)).toHaveAttribute("aria-current", "true")
-  // The step fills over 6 s from when the diamond is whole. On CI the glass
-  // renders in software and holds the page up, so the next slide can take
-  // much longer than that, and the one after may follow before a check
-  // reads it: wait for any next slide, then pause it there.
-  await expect(steps.nth(0)).not.toHaveAttribute("aria-current", "true", { timeout: 30_000 })
+  // The step fills over 6 s; then the next slide. A slow machine may show
+  // the one after before a check reads it: wait for any next slide, then
+  // pause it there.
+  await expect(steps.nth(0)).not.toHaveAttribute("aria-current", "true", { timeout: 15_000 })
   await carousel.getByRole("button", { name: "Zastavit přepínání" }).click()
 
   const progress = carousel.getByTestId("diamond-progress")
