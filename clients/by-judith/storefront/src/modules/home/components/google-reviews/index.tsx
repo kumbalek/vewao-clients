@@ -46,7 +46,7 @@ export default async function GoogleReviews() {
   const { url, rating, count, reviews } = googleReviews
 
   return (
-    <section aria-label={t("label")} className="bg-greige py-16" data-testid="google-reviews">
+    <section aria-label={t("label")} className="bg-greige py-8" data-testid="google-reviews">
       <div className="content-container flex max-w-7xl flex-col items-center gap-8">
         {/* Its name reads "Google: 4,6 z 5 hvězdiček, 125 recenzí (otevře se v novém okně)", the visible text included. */}
         <a
