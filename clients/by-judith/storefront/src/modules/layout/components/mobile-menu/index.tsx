@@ -40,7 +40,6 @@ export default function MobileMenu({
   shopCategories,
   links,
   cartCount,
-  bookingPath,
   regionOptions,
   shopOnly = false,
 }: {
@@ -50,9 +49,8 @@ export default function MobileMenu({
   shopCategories: MenuCategory[]
   links: NavLink[]
   cartCount: number
-  bookingPath: string
   regionOptions: RegionOption[]
-  /** The e-shop alone (#47): no procedures or booking. */
+  /** The e-shop alone (#47): no procedures. */
   shopOnly?: boolean
 }) {
   const t = useTranslations("layout")
@@ -236,11 +234,11 @@ export default function MobileMenu({
             <RegionSwitch options={regionOptions} className="mt-4 flex-wrap text-sm text-ink-subtle" />
           </div>
 
-          <div className={`grid flex-none gap-3 border-t border-line p-4 ${shopOnly ? "grid-cols-1" : "grid-cols-2"}`}>
+          {/* No "Rezervovat" beside it until online booking comes (owner, 2026-12-03). */}
+          <div className="grid flex-none border-t border-line p-4">
             <ButtonLink href="/cart" variant="secondary">
               {t("cartCount", { count: cartCount })}
             </ButtonLink>
-            {!shopOnly && <ButtonLink href={bookingPath}>{t("book")}</ButtonLink>}
           </div>
         </DialogPanel>
       </Dialog>

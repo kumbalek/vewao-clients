@@ -52,10 +52,8 @@ test("the desktop header offers the wireframe navigation", async ({ page, isMobi
     "href",
     "tel:+420720980530"
   )
-  await expect(header.getByRole("link", { name: "Rezervovat" })).toHaveAttribute(
-    "href",
-    "/cz/content/contact"
-  )
+  // No booking until it comes online (owner, 2026-12-03).
+  await expect(header.getByRole("link", { name: "Rezervovat" })).toHaveCount(0)
   await expect(header.getByRole("link", { name: "Košík, 1 položka" })).toBeVisible()
 
   const nav = page.getByRole("navigation", { name: "Hlavní navigace" })
@@ -167,8 +165,8 @@ test("the mobile header opens a full-screen menu", async ({ page, isMobile }) =>
   test.skip(!isMobile, "mobile layout")
   await page.goto("/cz")
 
-  // The booking bar under the header; the landing hero has its own further down.
-  await expect(page.getByRole("link", { name: "Rezervovat" }).first()).toBeVisible()
+  // No booking bar under the header until booking comes online (owner, 2026-12-03).
+  await expect(page.getByRole("link", { name: "Rezervovat", exact: true })).toHaveCount(0)
   const overflows = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth
   )
