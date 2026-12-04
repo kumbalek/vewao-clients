@@ -1,8 +1,8 @@
 import { test as setup } from "@playwright/test"
 
-import { BOLD, NEEDS_PAYLOAD, ensureDoc, hasPayload, lexical, payloadAuth } from "./support/payload"
+import { BOLD, NEEDS_PAYLOAD, ensureDoc, ensureImage, hasPayload, lexical, payloadAuth } from "./support/payload"
 
-const { doc, p, text } = lexical
+const { doc, p, text, br, link } = lexical
 
 /**
  * CMS content the shop's specs share (#43): two categories, procedures, a
@@ -69,5 +69,56 @@ setup("procedure fixtures", async ({ request }) => {
         points: [{ label: "Princip", text: doc(p(text("Kyselina hyaluronová síťovaná PEG."))) }],
       },
     ],
+  })
+})
+
+/**
+ * The magazine (#39): three published articles, their creation order (oldest
+ * first) the magazine's order. The home page's Magazín (#122) shows two of
+ * them: the first under the article's title with picked paragraphs, the
+ * second under a headline of its own with the article's perex.
+ */
+setup("magazine fixtures", async ({ request }) => {
+  setup.skip(!hasPayload, NEEDS_PAYLOAD)
+  const auth = await payloadAuth(request)
+  const photo = await ensureImage(request, auth, "Testovací fotografie")
+  const treatment = await ensureImage(request, auth, "Ošetření")
+  const acupuncture = await ensureDoc(request, auth, "topics", "name", "akupunktura", {})
+  const herbs = await ensureDoc(request, auth, "topics", "name", "fytoterapie", {})
+  const article = (slug: string, data: Record<string, unknown>) =>
+    ensureDoc(request, auth, "articles", "slug", slug, { ...data, _status: "published" })
+
+  const practice = await article("akupunktura-v-praxi", {
+    title: "Akupunktura v praxi",
+    excerpt: "Jak probíhá ošetření.",
+    body: doc(p(text("Jak probíhá ošetření."))),
+    topics: [acupuncture, herbs],
+    image: treatment,
+  })
+  await article("o-bylinach", {
+    title: "O bylinách",
+    body: doc(p(text("Byliny "), text("pomáhají", BOLD), text("."))),
+  })
+  const interview = await article("rozhovor-s-testovaci-klientkou", {
+    title: "Rozhovor s testovací klientkou",
+    excerpt: "Perex testovacího rozhovoru.",
+    body: doc(
+      p(text("Jak jste se k nám dostala?", BOLD), br(), text("A proč právě akupunktura?", BOLD)),
+      p(text("Díky "), link("https://example.com/", text("doporučení")), text("."))
+    ),
+    topics: [acupuncture],
+    image: photo,
+  })
+
+  // Created in this order, which is the list's order.
+  await ensureDoc(request, auth, "home-magazine", "label", "Akupunktura v praxi", {
+    article: practice,
+    text: "První vybraný odstavec.\n\nDruhý vybraný odstavec.\n\nTřetí vybraný odstavec.",
+    _status: "published",
+  })
+  await ensureDoc(request, auth, "home-magazine", "label", "Klientka o akupunktuře", {
+    article: interview,
+    title: "Klientka o akupunktuře",
+    _status: "published",
   })
 })

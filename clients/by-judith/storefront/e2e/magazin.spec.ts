@@ -2,19 +2,9 @@ import { expect as baseExpect, test } from "@playwright/test"
 
 import { E2E_PAYLOAD_SECRET } from "../playwright.config"
 import { previewSecret, signPreview } from "../src/lib/cms/preview-token"
-import {
-  BOLD,
-  NEEDS_PAYLOAD,
-  SHOP,
-  ensureDoc,
-  ensureImage,
-  hasPayload,
-  lexical,
-  payloadAuth,
-  type Auth,
-} from "./support/payload"
+import { NEEDS_PAYLOAD, SHOP, hasPayload, lexical, payloadAuth, type Auth } from "./support/payload"
 
-const { doc, p, text, br, link } = lexical
+const { doc, p, text } = lexical
 const expect = baseExpect.configure({ timeout: 15_000 })
 
 test.beforeEach(async ({ context }) => {
@@ -33,38 +23,7 @@ test("the header links to the magazine", async ({ page, isMobile }) => {
 test.describe("the magazine from the CMS", () => {
   test.skip(!hasPayload, NEEDS_PAYLOAD)
 
-  // Three published articles; creation order (oldest first) is the magazine's order.
-  test.beforeAll(async ({ request }) => {
-    const auth = await payloadAuth(request)
-    const photo = await ensureImage(request, auth, "Testovací fotografie")
-    const treatment = await ensureImage(request, auth, "Ošetření")
-    const acupuncture = await ensureDoc(request, auth, "topics", "name", "akupunktura", {})
-    const herbs = await ensureDoc(request, auth, "topics", "name", "fytoterapie", {})
-    const article = (slug: string, data: Record<string, unknown>) =>
-      ensureDoc(request, auth, "articles", "slug", slug, { ...data, _status: "published" })
-
-    await article("akupunktura-v-praxi", {
-      title: "Akupunktura v praxi",
-      excerpt: "Jak probíhá ošetření.",
-      body: doc(p(text("Jak probíhá ošetření."))),
-      topics: [acupuncture, herbs],
-      image: treatment,
-    })
-    await article("o-bylinach", {
-      title: "O bylinách",
-      body: doc(p(text("Byliny "), text("pomáhají", BOLD), text("."))),
-    })
-    await article("rozhovor-s-testovaci-klientkou", {
-      title: "Rozhovor s testovací klientkou",
-      excerpt: "Perex testovacího rozhovoru.",
-      body: doc(
-        p(text("Jak jste se k nám dostala?", BOLD), br(), text("A proč právě akupunktura?", BOLD)),
-        p(text("Díky "), link("https://example.com/", text("doporučení")), text("."))
-      ),
-      topics: [acupuncture],
-      image: photo,
-    })
-  })
+  // The three published articles come from cms.setup.ts ("magazine fixtures").
 
   test("the magazine features the newest article and lists the rest", async ({ page }) => {
     await page.goto("/cz/magazin")

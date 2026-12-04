@@ -174,6 +174,24 @@ async function findArticles(draft: boolean, slug?: string): Promise<CmsArticle[]
   return result.docs as unknown as CmsArticle[]
 }
 
+export type CmsHomeMagazineItem = { id: number; article?: CmsArticle | number | null; title?: string | null; text?: string | null }
+
+async function findHomeMagazine(): Promise<CmsHomeMagazineItem[]> {
+  const payload = await getPayload({ config })
+  // Depth 2: the article's photo and topics. An unpublished article is not populated.
+  const result = await payload.find({ collection: "home-magazine", sort: "_order", depth: 2, limit: 50, overrideAccess: false })
+  return result.docs as unknown as CmsHomeMagazineItem[]
+}
+
+/** The home page's articles (Úvodní stránka → Magazín), in the editors' order. */
+export async function listCmsHomeMagazine(): Promise<CmsHomeMagazineItem[]> {
+  // An article's new title or photo shows here too.
+  return unstable_cache(findHomeMagazine, ["cms-home-magazine"], {
+    tags: ["cms:home-magazine", "cms:articles"],
+    revalidate: MAX_AGE_SECONDS,
+  })()
+}
+
 /** Published articles, newest first. */
 export function listCmsArticles(): Promise<CmsArticle[]> {
   return unstable_cache(() => findArticles(false), ["cms-articles"], {

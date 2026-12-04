@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     'home-actions': HomeAction;
+    'home-magazine': HomeMagazine;
     pages: Page;
     articles: Article;
     topics: Topic;
@@ -88,6 +89,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     'home-actions': HomeActionsSelect<false> | HomeActionsSelect<true>;
+    'home-magazine': HomeMagazineSelect<false> | HomeMagazineSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
@@ -260,6 +262,98 @@ export interface Video {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Články na konci úvodní stránky, v tomto pořadí (přetáhněte je): fotka článku a vedle ní vybrané odstavce.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-magazine".
+ */
+export interface HomeMagazine {
+  id: number;
+  _order?: string | null;
+  /**
+   * Fotka a odkaz se vezmou z článku, nadpis také, pokud nevyplníte vlastní.
+   */
+  article: number | Article;
+  /**
+   * Vlastní nadpis na úvodní stránce. Prázdné: nadpis článku.
+   */
+  title?: string | null;
+  /**
+   * 2–3 odstavce z článku, oddělené prázdným řádkem. Prázdné: perex článku.
+   */
+  text?: string | null;
+  /**
+   * Nadpis, který úvodní stránka ukáže; doplní se při uložení.
+   */
+  label?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: number;
+  title: string;
+  /**
+   * Např. rozhovor-s-klientkou. Článek bude na /cz/magazin/<slug>.
+   */
+  slug: string;
+  /**
+   * Zobrazí se u článku. Pořadí v magazínu určuje datum vytvoření.
+   */
+  publishedAt?: string | null;
+  topics?: (number | Topic)[] | null;
+  /**
+   * Platí 7 dní. Zobrazí rozpracovanou verzi bez možnosti úprav.
+   */
+  shareLink?: string | null;
+  /**
+   * Úvod pod nadpisem a text na kartě článku. Bez perexu karta ukáže začátek textu.
+   */
+  excerpt?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Karta v magazínu obrázek ořízne. Vyberte, která část má zůstat vidět, např. „Nahoru“, aby obličeje nebyly useknuté.
+   */
+  imagePosition?: ('center' | 'top' | 'bottom' | 'left' | 'right') | null;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  gallery?: (number | Media)[] | null;
+  sourceUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics".
+ */
+export interface Topic {
+  id: number;
+  /**
+   * Malými písmeny, např. „atopický ekzém“. Na webu začíná velkým písmenem; je i v adrese filtru (?tag=…).
+   */
+  name: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Samostatné stránky na /cz/<slug>, např. microsity pro kampaně. Úvodní blok na začátku je nadpis stránky (H1); bez něj je nadpisem Název.
@@ -513,69 +607,6 @@ export interface Product {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "articles".
- */
-export interface Article {
-  id: number;
-  title: string;
-  /**
-   * Např. rozhovor-s-klientkou. Článek bude na /cz/magazin/<slug>.
-   */
-  slug: string;
-  /**
-   * Zobrazí se u článku. Pořadí v magazínu určuje datum vytvoření.
-   */
-  publishedAt?: string | null;
-  topics?: (number | Topic)[] | null;
-  /**
-   * Platí 7 dní. Zobrazí rozpracovanou verzi bez možnosti úprav.
-   */
-  shareLink?: string | null;
-  /**
-   * Úvod pod nadpisem a text na kartě článku. Bez perexu karta ukáže začátek textu.
-   */
-  excerpt?: string | null;
-  image?: (number | null) | Media;
-  /**
-   * Karta v magazínu obrázek ořízne. Vyberte, která část má zůstat vidět, např. „Nahoru“, aby obličeje nebyly useknuté.
-   */
-  imagePosition?: ('center' | 'top' | 'bottom' | 'left' | 'right') | null;
-  body: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  gallery?: (number | Media)[] | null;
-  sourceUrl?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "topics".
- */
-export interface Topic {
-  id: number;
-  /**
-   * Malými písmeny, např. „atopický ekzém“. Na webu začíná velkým písmenem; je i v adrese filtru (?tag=…).
-   */
-  name: string;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1094,6 +1125,10 @@ export interface PayloadLockedDocument {
         value: number | HomeAction;
       } | null)
     | ({
+        relationTo: 'home-magazine';
+        value: number | HomeMagazine;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1208,6 +1243,20 @@ export interface HomeActionsSelect<T extends boolean = true> {
   image?: T;
   video?: T;
   sales?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-magazine_select".
+ */
+export interface HomeMagazineSelect<T extends boolean = true> {
+  _order?: T;
+  article?: T;
+  title?: T;
+  text?: T;
+  label?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

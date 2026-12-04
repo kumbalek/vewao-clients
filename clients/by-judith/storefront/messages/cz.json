@@ -474,5 +474,10 @@
     "categories": "Kategorie",
     "bestsellers": "Bestsellery",
     "bestseller": "Bestseller"
+  },
+  "homeMagazine": {
+    "heading": "Magazín",
+    "read": "Číst celý rozhovor",
+    "topics": "Témata"
   }
 }

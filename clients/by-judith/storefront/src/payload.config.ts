@@ -9,6 +9,7 @@ import { buildConfig, type Payload } from "payload"
 import { IconList } from "./cms/blocks/icon-list"
 import { Articles } from "./cms/collections/Articles"
 import { HomeActions } from "./cms/collections/HomeActions"
+import { HomeMagazine } from "./cms/collections/HomeMagazine"
 import { Media } from "./cms/collections/Media"
 import { News } from "./cms/collections/News"
 import { Pages } from "./cms/collections/Pages"
@@ -66,7 +67,7 @@ export default buildConfig({
   },
   i18n: { supportedLanguages: { cs, en }, fallbackLanguage: "cs" },
   onInit: ensureInitialAdmin,
-  collections: [HomeActions, Pages, Articles, Topics, ProcedureCategories, Procedures, News, Products, Sales, Media, Videos, Users],
+  collections: [HomeActions, HomeMagazine, Pages, Articles, Topics, ProcedureCategories, Procedures, News, Products, Sales, Media, Videos, Users],
   // Scheduled publishing queues a job; this server runs due jobs every minute.
   // The cron starts with Payload, on the first request that uses the CMS. A job
   // runs outside any request, where Next cannot expire cached pages, so a
