@@ -434,6 +434,7 @@
     "submit": "Odebírat",
     "consent": "Odesláním souhlasíte se zasíláním novinek e-mailem. Odhlásit se můžete v každém e-mailu. Více v",
     "privacy": "Zásadách ochrany osobních údajů",
+    "consentInfo": "Informace o odběru",
     "sent": "Děkujeme! Poslali jsme vám e-mail. Odběr prosím potvrďte kliknutím na odkaz v něm.",
     "invalid": "Zadejte prosím platný e-mail.",
     "error": "Přihlášení k odběru se nepodařilo. Zkuste to prosím znovu.",
@@ -479,5 +480,11 @@
     "heading": "Magazín",
     "read": "Číst celý rozhovor",
     "topics": "Témata"
+  },
+  "homeNewsletter": {
+    "title": "Odebírejte Magazín",
+    "interviews": "Rozhovory se zajímavými lidmi, kteří navštěvují naši kliniku",
+    "noAds": "Žádná zbytečná reklama, jen to, co vás zajímá",
+    "allInterviews": "Nebo si přečtěte všechny rozhovory zde"
   }
 }

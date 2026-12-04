@@ -148,6 +148,35 @@ test.describe("the home page's magazine", () => {
   })
 })
 
+test("the newsletter band under the magazine signs up for the magazine", async ({ page }) => {
+  await page.goto("/cz")
+  const band = page.getByRole("region", { name: "Odebírejte Magazín" })
+  await expect(band.getByRole("listitem")).toHaveText([
+    "Rozhovory se zajímavými lidmi, kteří navštěvují naši kliniku",
+    "Žádná zbytečná reklama, jen to, co vás zajímá",
+  ])
+  const form = band.getByTestId("newsletter-form-magazin")
+  await expect(form.locator('input[name="source"]')).toHaveValue("magazin")
+  await expect(form.getByRole("button", { name: "Odebírat" })).toBeVisible()
+  // Stacked on a phone, the field keeps its full height (it had collapsed to its text).
+  const field = form.getByRole("textbox", { name: "Adresa pro novinky" })
+  expect((await field.boundingBox())!.height).toBeCloseTo(44, 0)
+
+  // The consent sits behind an "i" beside the button, and still describes the field.
+  await expect(field).toHaveAccessibleDescription(/^Odesláním souhlasíte se zasíláním novinek e-mailem/)
+  const privacy = form.getByRole("link", { name: "Zásadách ochrany osobních údajů" })
+  await expect(privacy).toBeHidden()
+  await form.getByRole("button", { name: "Informace o odběru" }).click()
+  await expect(privacy).toBeVisible()
+  await expect(privacy).toHaveAttribute("href", "/cz/content/privacy-policy")
+  // Opened next to the button, the panel stays on the screen.
+  const panel = await form.getByRole("tooltip").boundingBox()
+  expect(panel!.x).toBeGreaterThanOrEqual(0)
+  expect(panel!.x + panel!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+
+  await expect(band.getByRole("link", { name: "Nebo si přečtěte všechny rozhovory zde" })).toHaveAttribute("href", "/cz/magazin")
+})
+
 test("pages without a dark hero keep the white header", async ({ page }) => {
   await page.goto("/cz/shop")
   await expect.poll(() => background(page.getByRole("banner"))).toBe(WHITE)

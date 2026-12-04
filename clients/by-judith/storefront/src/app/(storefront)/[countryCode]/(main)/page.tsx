@@ -7,6 +7,7 @@ import GoogleReviews from "@modules/home/components/google-reviews"
 import HomeActions from "@modules/home/components/home-actions"
 import HomeMagazine from "@modules/home/components/home-magazine"
 import HomeMedicine from "@modules/home/components/home-medicine"
+import HomeNewsletter from "@modules/home/components/home-newsletter"
 import HomeShop from "@modules/home/components/home-shop"
 import ShopFront from "@modules/home/templates/shop-front"
 
@@ -28,7 +29,8 @@ export default async function Home(props: { params: Promise<{ countryCode: strin
   // prototype branch, the actions from the CMS, the clinic's Google rating
   // and the shop under it (2026-12-01/02), then Východní and Západní
   // medicína beside the doctor's clips (2026-12-02, #106), and the editors'
-  // magazine articles at the end (2026-12-03, #122).
+  // magazine articles (2026-12-03, #122) with the newsletter band under them
+  // (2026-12-04, #123).
   return (
     <>
       <DiamondHero />
@@ -37,6 +39,7 @@ export default async function Home(props: { params: Promise<{ countryCode: strin
       <HomeShop countryCode={countryCode} />
       <HomeMedicine />
       <HomeMagazine />
+      <HomeNewsletter />
     </>
   )
 }
