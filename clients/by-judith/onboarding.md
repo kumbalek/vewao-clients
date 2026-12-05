@@ -70,7 +70,7 @@ The owner confirmed the old instance's setup for launch:
     show their image and name in the menu; the category page lists them as
     boxes with their subtitles;
   - the category page's button is **Metadata** `cta_label` (its text) and
-    `cta_url` (https://… or a shop path such as /content/shipping-and-payment,
+    `cta_url` (https://… or a shop path such as /shipping-and-payment,
     without /cz). Without both there is no button.
   The logo leads to the e-shop's front page; the menu lists only the categories.
 - **Christmas sale 2026** (set up 2026-11-22 on localhost, no end dates yet):
@@ -141,18 +141,17 @@ kept. The owner chose to build in steps:
   procedures' price rows. The copywriter's texts are structured in
   `content/procedury.md`; the Content plugin's procedure categories, procedures
   and FAQ are no longer shown (FAQ to follow in the CMS, #32).
-- "Rezervovat" links to `/content/contact` until a booking provider is chosen
+- "Rezervovat" links to `/contact` until a booking provider is chosen
   (vewao-workspace#30).
 - Missing site content is marked `[doplnit]` in `storefront/src/content/site.ts`
   (vewao-clients#11).
 - Built (2026-10-15, vewao-clients#20): Ceník (`/cenik`) lists every procedure's
   "Ceník" rows by category, straight from the procedures, so it needs no edits
-  of its own. Novinky a slevy (`/novinky`) shows the posts editors write in
-  admin → Obsah → Novinky a slevy (collection created by
-  `seed/setup-novinky.ts`; optional link, "valid until" date and pin order)
-  and the shop's products currently on sale. Empty until the merchant writes
-  posts. Prices repeat the procedures' "Akce … místo …" wording, which still
-  needs the merchant's review.
+  of its own. Prices repeat the procedures' "Akce … místo …" wording, which
+  still needs the merchant's review. Novinky a slevy (`/novinky`) was removed
+  on 2026-12-05 (owner, vewao-clients#129): the menu's "Akce" leads to the home
+  page's action cards instead. Any `novinky` collection left in admin → Obsah
+  is no longer shown anywhere.
 - Slovakia in EUR (owner decision 2026-11-06, vewao-clients#45): customers
   shipping to Slovakia pay in EUR in a region of their own; the site stays
   Czech and Czech customers keep CZK. Every country is at `/<country>/…`

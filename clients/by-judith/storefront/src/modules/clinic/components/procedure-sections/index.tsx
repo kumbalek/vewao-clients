@@ -1,10 +1,13 @@
+import { clx } from "@medusajs/ui"
+
+import type { CmsMedia } from "@lib/cms/client"
 import type { LexicalState } from "@lib/cms/lexical"
 import CmsRichText from "@modules/cms/components/cms-rich-text"
 import type { ProcedureSection } from "@lib/util/procedures"
 import { Prose } from "@modules/common/components/rich-text"
 import { Card, Heading, Text } from "@modules/design-system"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { CategoryProducts, ComparisonTable, ProductCard, QuoteFigure } from "@modules/cms/components/shared-sections"
+import { CategoryProducts, ComparisonTable, ProductCard, QuoteFigure, SelectedProducts } from "@modules/cms/components/shared-sections"
 
 /**
  * A procedure or category page's content sections (CMS blocks, #43). Each
@@ -38,7 +41,12 @@ function ProcedureSectionView({ section, countryCode }: { section: ProcedureSect
               {section.heading}
             </Heading>
           )}
-          <QuoteFigure text={section.text} author={section.author} role={section.role} />
+          <QuoteFigure
+            text={section.text}
+            author={section.author}
+            role={section.role}
+            portrait={section.portrait as CmsMedia | number | null | undefined}
+          />
         </section>
       )
 
@@ -87,6 +95,18 @@ function ProcedureSectionView({ section, countryCode }: { section: ProcedureSect
         </section>
       )
 
+    case "selectedProducts":
+      return (
+        <section className="flex flex-col gap-6">
+          {section.heading && (
+            <Heading level={2} size="md">
+              {section.heading}
+            </Heading>
+          )}
+          <SelectedProducts countryCode={countryCode} products={section.products} />
+        </section>
+      )
+
     case "textSection":
       return (
         <section className="flex flex-col gap-4">
@@ -120,7 +140,7 @@ function ProcedureSectionView({ section, countryCode }: { section: ProcedureSect
           ) : (
             <Points ordered={section.style === "steps"}>
               {section.points.map((point, index) => (
-                <li key={point.id ?? index} className="flex flex-col gap-2">
+                <li key={point.id ?? index} className={section.style === "steps" ? "flex flex-col gap-2" : POINT_CELL}>
                   <Heading level={3} size="sm">
                     {point.title}
                   </Heading>
@@ -133,45 +153,81 @@ function ProcedureSectionView({ section, countryCode }: { section: ProcedureSect
       )
 
     case "preparation":
-      return (
-        <Card as="section" tone="outline" className="flex flex-col gap-4">
-          <div>
-            <Heading level={2} size="md">
-              {section.name}
-            </Heading>
-            {section.tagline && (
-              <Text tone="subtle" className="mt-1 italic">
-                {section.tagline}
-              </Text>
-            )}
-          </div>
-          {section.points?.length ? (
-            <dl className="flex flex-col gap-4">
-              {section.points.map((point, index) => (
-                <div key={point.id ?? index}>
-                  <dt className="text-xs uppercase tracking-widest text-ink-muted">{point.label}</dt>
-                  <dd className="mt-1">
-                    <Prose className="text-base leading-7 [&_p]:mt-2 [&_ul]:mt-2">
-                      <CmsRichText state={point.text as LexicalState} />
-                    </Prose>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-        </Card>
-      )
+      return <PreparationCard name={section.name} tagline={section.tagline} points={section.points} />
 
     default:
       return null
   }
 }
 
-/** Numbered steps or plain points with headings. */
+/**
+ * A preparation or device with its labelled points: a content block, and a
+ * procedure's details box (owner, 2026-12-05).
+ */
+export function PreparationCard({
+  name,
+  tagline,
+  points,
+  className,
+  "data-testid": testId,
+}: {
+  name: string | null
+  tagline?: string | null
+  points?: { id?: string | null; label: string; text: unknown }[] | null
+  className?: string
+  "data-testid"?: string
+}) {
+  return (
+    <Card as="section" tone="outline" className={clx("flex flex-col gap-4", className)} data-testid={testId}>
+      {(name || tagline) && (
+        <div>
+          {name && (
+            <Heading level={2} size="md">
+              {name}
+            </Heading>
+          )}
+          {tagline && (
+            <Text tone="subtle" className="mt-1 italic">
+              {tagline}
+            </Text>
+          )}
+        </div>
+      )}
+      {points?.length ? (
+        <dl className="flex flex-col gap-4">
+          {points.map((point, index) => (
+            <div key={point.id ?? index}>
+              <dt className="text-xs uppercase tracking-widest text-ink-muted">{point.label}</dt>
+              <dd className="mt-1">
+                <Prose className="text-base leading-7 [&_p]:mt-2 [&_ul]:mt-2">
+                  <CmsRichText state={point.text as LexicalState} />
+                </Prose>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+    </Card>
+  )
+}
+
+/**
+ * A plain point's cell in the two-column grid (owner, 2026-12-05): room above
+ * and below, and hairlines between them, a cross between four. Phones: one
+ * column, lines between the points. From 1024px: a line under the first row
+ * and one between the columns, not beside a last point alone in its row.
+ */
+const POINT_CELL = [
+  "flex flex-col gap-2 border-line py-8 [&:not(:first-child)]:border-t",
+  "small:py-10 small:odd:pr-10 small:even:pl-10 small:[&:nth-child(2)]:border-t-0",
+  "small:odd:[&:not(:last-child)]:border-r",
+].join(" ")
+
+/** Numbered steps or plain points with headings, two columns from 1024px. */
 function Points({ ordered, children }: { ordered: boolean; children: React.ReactNode }) {
   return ordered ? (
     <ol className="flex list-decimal flex-col gap-6 pl-6 marker:text-ink-muted">{children}</ol>
   ) : (
-    <ul className="grid gap-6 small:grid-cols-2">{children}</ul>
+    <ul className="grid small:grid-cols-2">{children}</ul>
   )
 }

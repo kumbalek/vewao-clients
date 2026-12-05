@@ -25,11 +25,11 @@ const SideMenu = () => {
     },
     {
       name: t("customeService"),
-      href: "/content/customer-service",
+      href: "/customer-service",
     },
     {
       name: t("contact"),
-      href: "/content/contact",
+      href: "/contact",
     },
   ]
 

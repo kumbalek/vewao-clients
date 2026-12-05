@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import { ButtonLink } from "@modules/design-system"
 
 import type { DiamondScene } from "./diamond-scene"
-import type { Tint } from "./tints"
+import type { Tint } from "@modules/common/glass/tints"
 
 export type DiamondSlide = {
   key: string
@@ -19,19 +19,27 @@ export type DiamondSlide = {
 }
 
 const REDUCED = "(prefers-reduced-motion: reduce)"
-/** The intro plays once per browser (owner, 2026-12-01); the rewind button plays it again. */
+/**
+ * When the intro last played in this browser. It plays again once that is a
+ * day old (owner, 2026-12-04; before, once per browser for good); the rewind
+ * button plays it again at any time.
+ */
 const PLAYED_KEY = "animation_played"
+const INTRO_AGAIN_AFTER_MS = 24 * 60 * 60 * 1000
 const AUTOPLAY_MS = 6000
 /**
- * The titles' size, and so the "byJudith" mark's: 36 px, 48 px from 1024px,
+ * The titles' size, and so the "byJudith" mark's: 32.4 px, 43.2 px from
+ * 1024px (36 and 48 scaled down 10% to fit the larger mark, owner 2026-12-04),
  * smaller where the carousel is too narrow for "Acupuncture" and the mark on
- * one line (about 10.4 of this size wide, so 9.2% of the carousel's width).
+ * one line (about 11.85 of this size wide, so 8.28% of the carousel's width).
  */
-const TITLE_SIZE = "text-[length:min(2.25rem,9.2cqw)] small:text-[length:min(3rem,9.2cqw)]"
+const TITLE_SIZE = "text-[length:min(2.025rem,8.28cqw)] small:text-[length:min(2.7rem,8.28cqw)]"
 
 function introPlayed() {
   try {
-    return window.localStorage.getItem(PLAYED_KEY) === "true"
+    // Nothing kept reads as 0 and the old flag ("true", no time) as NaN: both play.
+    const playedAt = Number(window.localStorage.getItem(PLAYED_KEY))
+    return Number.isFinite(playedAt) && Date.now() - playedAt < INTRO_AGAIN_AFTER_MS
   } catch {
     // Storage blocked: the intro plays on every visit.
     return false
@@ -40,7 +48,7 @@ function introPlayed() {
 
 function rememberIntro() {
   try {
-    window.localStorage.setItem(PLAYED_KEY, "true")
+    window.localStorage.setItem(PLAYED_KEY, String(Date.now()))
   } catch {
     // Not kept: it plays again next time.
   }
@@ -52,8 +60,9 @@ function rememberIntro() {
  * three big claims rise in one after another (owner, 2026-12-01), then lock
  * into the diamond on the anchor, the left column, which shows a small loader
  * until WebGL draws its first frame (the logo SVG only without WebGL). The
- * intro plays on the first visit only, never with reduced motion; afterwards
- * a rewind button in the hero's top right plays it again (owner, 2026-12-03).
+ * intro plays when this browser has not seen it for a day (or ever), never
+ * with reduced motion; afterwards a rewind button beside stop/play plays it
+ * again (owner, 2026-12-03), and hides with the carousel while it runs.
  * The carousel appears once the diamond is whole; at once without WebGL, and
  * after a few seconds without JavaScript (CSS fallback). Everything in it is
  * set to the right (owner, 2026-12-03).
@@ -71,6 +80,12 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
   const anchorRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
   const sceneRef = useRef<DiamondScene | null>(null)
+  // Whether the diamond is assembling in the intro (or a replay), so only a
+  // played intro restarts the day; a visit that skips it leaves the time alone.
+  const introRunning = useRef(false)
+  const replayButtonRef = useRef<HTMLButtonElement>(null)
+  // The replay button had the focus as the carousel hid for a replay: it gets it back.
+  const refocusReplay = useRef(false)
   // The slide titles' ids, which name where the button leads.
   const titleId = useId()
   const [drawing, setDrawing] = useState(false)
@@ -94,6 +109,7 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
     const text = textRef.current
     if (!container || !anchor || !text) return
     const reducedMotion = window.matchMedia(REDUCED).matches
+    introRunning.current = !reducedMotion && !introPlayed()
     import("./diamond-scene")
       .then(({ createDiamondScene }) =>
         createDiamondScene(container, anchor, {
@@ -101,7 +117,7 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           forestUrl: "/mossy_forest_256.hdr",
           claims: [t("east"), t("west"), t("goal")],
           text,
-          intro: !introPlayed(),
+          intro: introRunning.current,
           firstTint: slides[0]?.tint ?? null,
           reducedMotion,
           onReady: () => !disposed && setDrawing(true),
@@ -110,6 +126,8 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
             setAssembled(true)
             if (reducedMotion) return
             setReplayable(true)
+            if (!introRunning.current) return
+            introRunning.current = false
             rememberIntro()
           },
         })
@@ -144,8 +162,25 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
     setIndex(target)
   }
 
+  // The carousel is back after a replay: the focus returns to the replay
+  // button, unless the visitor has moved it elsewhere meanwhile.
+  useEffect(() => {
+    if (!assembled || !refocusReplay.current) return
+    refocusReplay.current = false
+    const active = document.activeElement
+    if (active && active !== document.body && active !== replayButtonRef.current) return
+    replayButtonRef.current?.focus({ preventScroll: true })
+  }, [assembled])
+
   if (!slides.length) return null
   const currentSlide = slides[index] ?? slides[0]
+  // The whole carousel, the replay button included (owner, 2026-12-05), waits for the diamond.
+  const concealed = assembled
+    ? "opacity-100 transition-opacity duration-500"
+    : drawing
+      ? // The intro is running: out of sight and out of the tab order.
+        "invisible opacity-0"
+      : "animate-[diamond-fallback_500ms_ease-out_3500ms_both] opacity-0"
 
   // A visitor's choice stops the slides changing on their own.
   const go = (next: number) => {
@@ -155,10 +190,12 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
 
   // The intro again; the carousel waits for the diamond, then starts from the first slide.
   const replay = () => {
+    refocusReplay.current = document.activeElement === replayButtonRef.current
     setAssembled(false)
     setIndex(0)
     setLeaving(null)
     setRound((current) => current + 1)
+    introRunning.current = true
     sceneRef.current?.replay()
   }
 
@@ -217,16 +254,8 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
           aria-roledescription="carousel"
           aria-label={t("label")}
           data-testid="diamond-carousel"
-          className={clx(
-            // Room on the right, 1em, 2em side by side with the diamond (owner, 2026-12-03).
-            "flex flex-col gap-6 pr-[1em] small:pr-[2em]",
-            assembled
-              ? "opacity-100 transition-opacity duration-500"
-              : drawing
-                ? // The intro is running: out of sight and out of the tab order.
-                  "invisible opacity-0"
-                : "animate-[diamond-fallback_500ms_ease-out_3500ms_both] opacity-0"
-          )}
+          // Room on the right, 1em, 2em side by side with the diamond (owner, 2026-12-03).
+          className={clx("flex flex-col gap-6 pr-[1em] small:pr-[2em]", concealed)}
         >
           {/*
             The slides lie on top of each other, their titles in one row and
@@ -237,7 +266,10 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
             the right, the "byJudith" mark stands still (owner, 2026-12-03);
             the titles are set to the right, so the gap to it never changes.
           */}
-          <div aria-live={playing ? "off" : "polite"} className="grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-y-4 [container-type:inline-size]">
+          <div
+            aria-live={playing ? "off" : "polite"}
+            className="grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-y-4 [container-type:inline-size]"
+          >
             {slides.map((slide, slideIndex) => {
               const motion =
                 slideIndex === index
@@ -274,16 +306,26 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
                 </div>
               )
             })}
-            {/* In the title's em: as tall as its letters, its baseline on the title's (the line is 1.25em, the mark's foot 0.2em below its baseline). */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/byJudith.svg"
-              alt=""
-              width={423}
-              height={94}
-              className={clx("col-start-2 row-start-1 mb-[0.25em] ml-[0.25em] h-[0.85em] w-auto self-end", TITLE_SIZE)}
-              data-testid="diamond-signature"
-            />
+            {/*
+              The mark is 1.18em tall, the owner's ratio to the title
+              (2026-12-04). Its baseline (the foot of its d, 75.5 of 93.76
+              units) is then 0.23em above its foot. It stands in a line of
+              text like the title's, same font size and line height, on that
+              line's baseline: the browser rounds the font's ascent and
+              descent alike in both lines, so the baselines meet at every size
+              (a margin in em missed by up to 2px).
+            */}
+            <div className={clx("col-start-2 row-start-1 ml-[0.25em] self-end", TITLE_SIZE)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/byJudith.svg"
+                alt=""
+                width={423}
+                height={94}
+                className="inline h-[1.18em] w-auto align-[-0.23em]"
+                data-testid="diamond-signature"
+              />
+            </div>
           </div>
 
           {/*
@@ -341,33 +383,40 @@ export default function DiamondHeroClient({ slides }: { slides: DiamondSlide[] }
             <ControlButton label={playing ? t("pause") : t("play")} onClick={() => setPlaying((current) => !current)}>
               {playing ? <path d="M5.5 3v10M10.5 3v10" /> : <path d="M5 3v10l8-5z" />}
             </ControlButton>
+            {/*
+              Beside stop/play (owner, 2026-12-04), and like them hidden while
+              the intro replays (owner, 2026-12-05).
+            */}
+            {replayable && (
+              <div data-testid="diamond-replay">
+                <ControlButton ref={replayButtonRef} label={t("replay")} onClick={replay}>
+                  {/* A round arrow, as on a refresh button (owner, 2026-12-01). */}
+                  <path d="M14 8a6 6 0 1 1-6-6c1.68 0 3.29.67 4.49 1.83L14 5.33" />
+                  <path d="M14 2v3.33h-3.33" />
+                </ControlButton>
+              </div>
+            )}
           </div>
         </div>
       </div>
-      {/*
-        Stays once shown, also while the intro replays, so the focus is not
-        lost. Its right edge is the carousel's while the hero fills the screen
-        (up to 1280px): the hero's padding (px-6) and the carousel's (1em, 2em).
-      */}
-      {replayable && (
-        <div
-          className="absolute right-[calc(1.5rem_+_1em)] top-4 animate-[diamond-in_500ms_ease-out] small:right-[calc(1.5rem_+_2em)] small:top-6"
-          data-testid="diamond-replay"
-        >
-          <ControlButton label={t("replay")} onClick={replay}>
-            {/* A round arrow, as on a refresh button (owner, 2026-12-01). */}
-            <path d="M14 8a6 6 0 1 1-6-6c1.68 0 3.29.67 4.49 1.83L14 5.33" />
-            <path d="M14 2v3.33h-3.33" />
-          </ControlButton>
-        </div>
-      )}
     </section>
   )
 }
 
-function ControlButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+function ControlButton({
+  ref,
+  label,
+  onClick,
+  children,
+}: {
+  ref?: React.Ref<HTMLButtonElement>
+  label: string
+  onClick: () => void
+  children: React.ReactNode
+}) {
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
       aria-label={label}

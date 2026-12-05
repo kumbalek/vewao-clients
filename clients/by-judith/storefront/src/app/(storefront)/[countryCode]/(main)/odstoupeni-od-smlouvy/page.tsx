@@ -3,7 +3,7 @@ import { Metadata } from "next"
 import { contact } from "content/site"
 import { retrieveCustomer } from "@lib/data/customer"
 import { listOrders } from "@lib/data/orders"
-import { withdrawalPrefill } from "@lib/util/withdrawal"
+import { withdrawalPrefill, withdrawalQueryPrefill } from "@lib/util/withdrawal"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Container, Heading, Section, Text } from "@modules/design-system"
 import WithdrawalForm from "@modules/withdrawal/components/withdrawal-form"
@@ -14,18 +14,19 @@ export const metadata: Metadata = {
 }
 
 type Props = {
-  searchParams: Promise<{ objednavka?: string | string[] }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
 /**
  * The withdrawal function required for online consumer contracts (§ 1830a
  * občanského zákoníku). Linked from the footer on every page and from the
- * order confirmation. Merchant-approved return terms belong in the terms page.
+ * order confirmation, on the web and in the e-mail; the e-mail's link fills in
+ * the order number, name and e-mail (vewao-clients#124). Merchant-approved
+ * return terms belong in the terms page.
  */
 export default async function WithdrawalPage({ searchParams }: Props) {
-  const { objednavka } = await searchParams
-  const initialOrder = (Array.isArray(objednavka) ? objednavka[0] : objednavka)?.slice(0, 50) ?? ""
-  const initial = { order_reference: initialOrder, ...(await accountPrefill(initialOrder)) }
+  const fromLink = withdrawalQueryPrefill(await searchParams)
+  const initial = { ...fromLink, ...(await accountPrefill(fromLink.order_reference)) }
 
   return (
     <Section spacing="md">
@@ -41,7 +42,7 @@ export default async function WithdrawalPage({ searchParams }: Props) {
           </Text>
           <Text size="sm" tone="subtle">
             Podrobnosti o vrácení zboží a peněz najdete v{" "}
-            <LocalizedClientLink href="/content/terms-of-use" className="underline hover:text-ink">
+            <LocalizedClientLink href="/terms-of-use" className="underline hover:text-ink">
               obchodních podmínkách
             </LocalizedClientLink>
             . S dotazy se obraťte na {contact.email} nebo {contact.phone.label}.

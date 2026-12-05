@@ -4,6 +4,8 @@ import { resolve } from "node:path"
 import config from "@payload-config"
 import { getPayload } from "payload"
 
+import { withProductIds } from "./product-refs"
+
 /**
  * Creates procedure categories and procedures (vewao-clients#43) from
  * seed/procedures-payload.json (made by the seed's `pnpm procedures:payload`):
@@ -12,7 +14,8 @@ import { getPayload } from "payload"
  *
  * Only documents whose slug does not exist yet are created, published; an
  * existing category or procedure is left exactly as editors made it. Category
- * and parent are given by slug and resolved here, so parents must come first.
+ * and parent are given by slug and resolved here, so parents must come first;
+ * so are the shop products of the prices, by handle (#128).
  */
 
 type Doc = { slug: string; name: string; [field: string]: unknown }
@@ -63,7 +66,12 @@ async function main() {
     if ((category && !categoryId) || (parent && !parentId)) throw new Error(`${doc.slug}: ${category ?? parent} not found`)
     const created = await payload.create({
       collection: "procedures",
-      data: { ...doc, ...(categoryId ? { category: categoryId } : {}), ...(parentId ? { parent: parentId } : {}), _status: "published" } as never,
+      data: {
+        ...(await withProductIds(payload, doc)),
+        ...(categoryId ? { category: categoryId } : {}),
+        ...(parentId ? { parent: parentId } : {}),
+        _status: "published",
+      } as never,
       overrideAccess: true,
     })
     procedureIds.set(doc.slug, created.id as number)

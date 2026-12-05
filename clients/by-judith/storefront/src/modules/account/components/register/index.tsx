@@ -94,14 +94,14 @@ const Register = ({ setCurrentView }: Props) => {
         <span className="text-center text-ui-fg-base text-small-regular mt-6">
           {t("policyText")}{" "}
           <LocalizedClientLink
-            href="/content/privacy-policy"
+            href="/privacy-policy"
             className="underline"
           >
             {t("privacyPolicy")}
           </LocalizedClientLink>{" "}
           {t("and")}{" "}
           <LocalizedClientLink
-            href="/content/terms-of-use"
+            href="/terms-of-use"
             className="underline"
           >
             {t("termsOfUse")}

@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import { Heading } from "@medusajs/ui"
 import Help from "@modules/order/components/help"
+import { isShopOnly } from "@lib/site-mode"
 import { contact } from "content/site"
 import { useTranslations } from "next-intl"
 
@@ -115,7 +116,7 @@ export default function ContactPage(props: Props) {
               </div>
             </div>
           </div>
-          <Help hide="contact" />
+          <Help hide="contact" about={!isShopOnly()} />
         </div>
       </div>
     </div>

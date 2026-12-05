@@ -37,6 +37,7 @@ returns 404 in production builds and needs no backend.
 | `bg-cream`, `bg-greige` | #F4E7D0, #CAC8B6 | Scrollbar, quiet fills |
 | `from-sand-light to-sand` | #F5EBD7 → #EBD2B4 | Hero glow |
 | `bg-studio` | #1E1B17 | Backdrop of the doctor's clips (home) |
+| `bg-terracotta` | #965A40 | The home page's newsletter band; white text only (5.5:1) |
 | `text-danger`, `text-success` | #E11D48, #15803D | Status |
 | `rounded-card` / `-popover` / `-chip` | 3rem / 1.4rem / 1rem | Panels / floating cards / swatches |
 

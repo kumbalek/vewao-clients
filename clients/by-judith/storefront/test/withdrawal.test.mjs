@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { withdrawalPrefill } from "../src/lib/util/withdrawal.ts"
+import { withdrawalPrefill, withdrawalQueryPrefill } from "../src/lib/util/withdrawal.ts"
 
 test("withdrawalPrefill fills the order number, name, e-mail and one line per item", () => {
   const order = {
@@ -25,4 +25,13 @@ test("withdrawalPrefill tolerates a missing name and items", () => {
     email: "a@b.cz",
     items: "",
   })
+})
+
+test("withdrawalQueryPrefill takes the e-mail link's order, name and e-mail, the first of repeats, trimmed and capped", () => {
+  assert.deepEqual(
+    withdrawalQueryPrefill({ objednavka: " 1042 ", jmeno: ["Jana Nováková", "Other"], email: "jana@example.cz", token: "x" }),
+    { order_reference: "1042", customer_name: "Jana Nováková", email: "jana@example.cz" }
+  )
+  assert.deepEqual(withdrawalQueryPrefill({}), { order_reference: "", customer_name: "", email: "" })
+  assert.equal(withdrawalQueryPrefill({ objednavka: "9".repeat(80) }).order_reference.length, 50)
 })

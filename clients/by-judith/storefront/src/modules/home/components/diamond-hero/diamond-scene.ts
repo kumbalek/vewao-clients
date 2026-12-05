@@ -1,9 +1,8 @@
 import * as THREE from "three"
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
 
-import { glassMaterial, loadForest, pageColour, studioEnvironment, studioLights } from "@modules/common/glass/glass"
-
-import { TINTS, type Tint } from "./tints"
+import { glassColour, glassMaterial, loadForest, pageColour, studioEnvironment, studioLights } from "@modules/common/glass/glass"
+import { TINTS, type Tint } from "@modules/common/glass/tints"
 
 /**
  * The logo's diamond in WebGL (owner, 2026-11-25): its 30 facets, read from
@@ -807,9 +806,8 @@ export async function createDiamondScene(
   /**
    * The facets' colours: each from where it is now, starting as the sweep
    * reaches it; at once with reduced motion. Clear if the logo has other
-   * facets than the colours (they are listed in its order). The light passes
-   * the glass twice, its back faces and its front, and takes the colour each
-   * time: each gets the square root, so the facet shows the image's colour.
+   * facets than the colours (they are listed in its order). Each glass takes
+   * the colour that shows the image's through both its faces.
    */
   const tint = (next: Tint | null, immediate: boolean) => {
     // Already shown or on their way: the change goes on as it is.
@@ -818,10 +816,8 @@ export async function createDiamondScene(
     const colours = next && TINTS[next].length === pieces.length ? TINTS[next] : null
     pieces.forEach((piece, index) => {
       piece.tintFrom.copy(piece.mesh.material.color)
-      if (colours) {
-        const { r, g, b } = piece.tintTo.set(colours[index])
-        piece.tintTo.setRGB(Math.sqrt(r), Math.sqrt(g), Math.sqrt(b), THREE.LinearSRGBColorSpace)
-      } else piece.tintTo.copy(clear)
+      if (colours) glassColour(colours[index], piece.tintTo)
+      else piece.tintTo.copy(clear)
       piece.tintStart = immediate ? -Infinity : tintClock + piece.sweep * TINT_SWEEP_S
     })
     tintEnd = immediate ? tintClock : tintClock + TINT_SWEEP_S + TINT_S

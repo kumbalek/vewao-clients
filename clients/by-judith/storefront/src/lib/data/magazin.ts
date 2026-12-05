@@ -4,11 +4,13 @@ import {
   cmsMediaUrl,
   getCmsArticle,
   listCmsArticles,
+  listCmsHomeMagazine,
   type CmsArticle,
   type CmsMedia,
 } from "@lib/cms/client"
 import { lexicalToPlainText, type LexicalState } from "@lib/cms/lexical"
 import { clip } from "@lib/data/content"
+import { paragraphs } from "@lib/util/home-actions"
 
 /** Magazine articles from the Payload CMS (vewao-clients#39). */
 
@@ -79,6 +81,40 @@ export async function listArticles(): Promise<Article[]> {
 export async function getArticle(slug: string, draft = false): Promise<Article | null> {
   const doc = await getCmsArticle(slug, draft)
   return doc ? toArticle(doc) : null
+}
+
+/**
+ * An article on the home page, under its headline there, with the paragraphs
+ * the editors picked from it; `quoted` when they are those, not the fallback.
+ */
+export type HomeMagazineItem = { article: Article; title: string; paragraphs: string[]; quoted: boolean }
+
+/**
+ * The home page's Magazín (Úvodní stránka → Magazín, #122), in the editors'
+ * order. An entry whose article is not published is left out. Without a
+ * headline of its own it takes the article's title; without picked
+ * paragraphs, the card's text (the perex, else the article's start).
+ * Empty if the CMS cannot be reached.
+ */
+export async function listHomeMagazine(): Promise<HomeMagazineItem[]> {
+  try {
+    return (await listCmsHomeMagazine()).flatMap((doc) => {
+      if (!doc.article || typeof doc.article !== "object") return []
+      const article = toArticle(doc.article)
+      const picked = paragraphs(doc.text)
+      return [
+        {
+          article,
+          title: doc.title?.trim() || article.title,
+          paragraphs: picked.length ? picked : [articleExcerpt(article, 400)].filter(Boolean),
+          quoted: picked.length > 0,
+        },
+      ]
+    })
+  } catch (error) {
+    console.error("Home magazín could not be loaded", error)
+    return []
+  }
 }
 
 /** Card/teaser text: the perex, else the start of the article. */

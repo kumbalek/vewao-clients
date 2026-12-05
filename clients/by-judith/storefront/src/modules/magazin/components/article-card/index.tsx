@@ -1,10 +1,9 @@
-import Image from "next/image"
 import { useTranslations } from "next-intl"
 
 import { articleExcerpt, articleImage, imagePositionClass, type Article } from "@lib/data/magazin"
 import { tagLabel } from "@lib/util/magazin"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { Heading, MediaFrame, Text } from "@modules/design-system"
+import { Heading, Text } from "@modules/design-system"
 import Thumbnail from "@modules/products/components/thumbnail"
 
 // The title link stretches over the whole card: one link, named by the title.
@@ -24,24 +23,6 @@ export function ArticleMeta({ article, featured = false }: { article: Article; f
       {parts.join(" · ")}
     </Text>
   ) : null
-}
-
-/** The featured article's wide teaser; decorative, since the title names the link. */
-function Teaser({ article, sizes }: { article: Article; sizes: string }) {
-  const image = articleImage(article)
-  return (
-    <MediaFrame ratio="landscape">
-      {image && (
-        <Image
-          src={image.url}
-          alt=""
-          fill
-          sizes={sizes}
-          className={`object-cover ${imagePositionClass[article.imagePosition]} transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none`}
-        />
-      )}
-    </MediaFrame>
-  )
 }
 
 /**
@@ -81,17 +62,29 @@ export default function ArticleCard({
   )
 }
 
-/** The newest article, side by side with its perex (wireframe 08). */
+/**
+ * The newest article, side by side with its perex (wireframe 08). Its photo
+ * is the cards' frame and 29:34 ratio (owner, 2026-12-05), five of twelve
+ * columns wide as on the home Magazín, so the portrait stays within the screen.
+ */
 export function FeaturedArticle({ article }: { article: Article }) {
   const t = useTranslations("magazin")
 
   return (
     <article
-      className="group relative grid items-center gap-6 small:grid-cols-2 small:gap-12"
+      className="group relative grid items-center gap-6 small:grid-cols-12 small:gap-x-12"
       data-testid="featured-article"
     >
-      <Teaser article={article} sizes="(min-width: 1024px) 620px, 100vw" />
-      <div className="flex flex-col items-start gap-4 px-2">
+      {/* Decorative: the title names the link, stretched over the whole article. */}
+      <div className="mx-auto w-[90%] small:col-span-5 small:w-full">
+        <Thumbnail
+          thumbnail={articleImage(article)?.url}
+          size="full"
+          ratio="product"
+          imagePositionClass={imagePositionClass[article.imagePosition]}
+        />
+      </div>
+      <div className="flex flex-col items-start gap-4 px-4 small:col-span-7 small:px-0">
         <ArticleMeta article={article} featured />
         <Heading level={2} size="lg">
           <LocalizedClientLink href={`/magazin/${article.slug}`} className={stretchedLink}>

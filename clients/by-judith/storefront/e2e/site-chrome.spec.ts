@@ -180,10 +180,15 @@ test("the mobile header opens a full-screen menu", async ({ page, isMobile }) =>
   await expect(menu).toBeVisible()
   await expect(menu.getByRole("searchbox", { name: "Hledat produkty" })).toBeVisible()
   await expect(menu.getByRole("link", { name: "Košík (1)" })).toBeVisible()
+  // Akce first, to the home page's action cards (owner, 2026-12-05).
+  const nav = menu.getByRole("navigation", { name: "Hlavní navigace" })
+  await expect(nav.getByRole("listitem").first()).toHaveText("Akce")
+  await expect(nav.getByRole("link", { name: "Akce" })).toHaveAttribute("href", "/cz#akce")
+  await expect(nav.getByRole("link", { name: "Novinky a slevy" })).toHaveCount(0)
 
   await menu.getByText("Procedury").click()
   if (hasPayload) {
-    await expect(menu.getByRole("link", { name: "Východní medicína", exact: true })).toHaveAttribute("href", "/cz/vychodni-medicina")
+    await expect(menu.getByRole("link", { name: "Východní medicína", exact: true })).toHaveAttribute("href", "/cz/tradicni-cinska-medicina")
     await expect(menu.getByRole("link", { name: "Modelace rtů" })).toHaveAttribute("href", "/cz/modelace-rtu")
   }
 
@@ -235,11 +240,11 @@ test("the footer shows the real contact details and no placeholders", async ({
   )
   await expect(footer.getByRole("link", { name: "Obchodní podmínky" })).toHaveAttribute(
     "href",
-    "/cz/content/terms-of-use"
+    "/cz/terms-of-use"
   )
   await expect(footer.getByRole("link", { name: "Cookies" })).toHaveAttribute(
     "href",
-    "/cz/content/cookies"
+    "/cz/cookies"
   )
   // The test build enables analytics, so the consent settings are offered.
   await expect(footer.getByRole("button", { name: "Nastavení cookies" })).toBeVisible()
@@ -248,7 +253,7 @@ test("the footer shows the real contact details and no placeholders", async ({
   await expect(footer.getByRole("link", { name: "DP Masky" })).toHaveCount(0)
   await expect(footer.getByRole("link", { name: "Doprava a platba" })).toHaveAttribute(
     "href",
-    "/cz/content/shipping-and-payment"
+    "/cz/shipping-and-payment"
   )
   await expect(footer.getByTestId("footer-payment-methods")).toHaveAttribute(
     "alt",
@@ -257,5 +262,29 @@ test("the footer shows the real contact details and no placeholders", async ({
   // No placeholders: the brand text and social links are not in this version (owner, 2026-11-22).
   await expect(footer.locator("[data-placeholder]")).toHaveCount(0)
   // The newsletter sign-up is (#98, owner 2026-11-30).
-  await expect(footer.getByRole("textbox", { name: "Adresa pro novinky" })).toBeVisible()
+  await expect(footer.getByRole("textbox", { name: "Adresa pro magazín" })).toBeVisible()
+})
+
+test("the contact page lives at /contact and its help offers O nás", async ({ page }) => {
+  await page.goto("/cz")
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Kontakt" })).toHaveAttribute("href", "/cz/contact")
+
+  await page.goto("/cz/contact", NAVIGATION)
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+  // Help also offers O nás (owner, 2026-12-05), not the page itself.
+  const help = page.getByRole("region", { name: "Potřebujete pomoc?" })
+  await expect(help.getByRole("link")).toHaveText(["Zákaznická podpora", "O nás"])
+  await expect(help.getByRole("link", { name: "O nás" })).toHaveAttribute("href", "/cz/o-nas")
+})
+
+test("the old /content/ addresses redirect to the pages' new ones", async ({ request }) => {
+  // The legacy shop, e-mails sent before 2026-12-05 and search results use them (#130).
+  for (const page of ["contact", "customer-service", "shipping-and-payment", "terms-of-use", "privacy-policy", "cookies"]) {
+    const response = await request.get(`/cz/content/${page}`, { maxRedirects: 0 })
+    expect(response.status(), page).toBe(308)
+    expect(response.headers().location, page).toBe(`/cz/${page}`)
+    expect((await request.get(`/cz/${page}`)).status(), page).toBe(200)
+  }
+  const slovak = await request.get("/sk/content/terms-of-use", { maxRedirects: 0 })
+  expect(slovak.headers().location).toBe("/sk/terms-of-use")
 })

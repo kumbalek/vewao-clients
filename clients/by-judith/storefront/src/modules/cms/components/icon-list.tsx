@@ -31,7 +31,8 @@ const iconUrl = (icon: IconListItem["icon"]) =>
 
 /**
  * The CMS "list with icons" (vewao-clients#101). Computer: the items in a row,
- * icon above the text, centred. Phone: one under another, icon on the left.
+ * icon above the text, both on the left (owner, 2026-12-05; centred before).
+ * Phone: one under another, icon on the left.
  * An item without an icon gets a circle with a gradient in the logo's colours.
  *
  * It renders inside rich-text wrappers whose descendant rules style lists,
@@ -54,7 +55,7 @@ export default function IconList({ block }: { block: IconListBlock }) {
           return (
             <li
               key={item.id ?? index}
-              className="!mt-0 flex items-start gap-4 small:flex-col small:items-center small:gap-5 small:text-center"
+              className="!mt-0 flex items-start gap-4 small:flex-col small:gap-5"
               data-testid="icon-list-item"
             >
               <span

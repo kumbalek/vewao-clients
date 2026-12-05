@@ -11,6 +11,8 @@ export type ButtonLinkProps = ButtonStyleProps & {
   children: React.ReactNode
   "data-testid"?: string
   "aria-describedby"?: string
+  /** A fuller name for screen readers; it should start with the visible text. */
+  "aria-label"?: string
 }
 
 /** Navigation that looks like a button. Use Button for actions. */

@@ -95,17 +95,17 @@ export default function CustomerServicePage() {
           </Heading>
           <ul className="gap-y-2 flex flex-col">
             <li>
-              <UnderlineLink href="/content/shipping-and-payment">
+              <UnderlineLink href="/shipping-and-payment">
                 {t("shippingPaymentLink")}
               </UnderlineLink>
             </li>
             <li>
-              <UnderlineLink href="/content/terms-of-use">
+              <UnderlineLink href="/terms-of-use">
                 {t("termsLink")}
               </UnderlineLink>
             </li>
             <li>
-              <UnderlineLink href="/content/privacy-policy">
+              <UnderlineLink href="/privacy-policy">
                 {t("privacyLink")}
               </UnderlineLink>
             </li>

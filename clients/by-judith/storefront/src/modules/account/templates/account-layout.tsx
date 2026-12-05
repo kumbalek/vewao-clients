@@ -36,7 +36,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = ({ customer, children }) => 
               {t("gotQuestionsText")}
             </Text>
           </div>
-          <LocalizedClientLink href="/content/customer-service" className="text-sm underline hover:text-ink-subtle">
+          <LocalizedClientLink href="/customer-service" className="text-sm underline hover:text-ink-subtle">
             {t("customerServiceLink")}
           </LocalizedClientLink>
         </div>

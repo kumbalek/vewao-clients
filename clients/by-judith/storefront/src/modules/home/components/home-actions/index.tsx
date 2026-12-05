@@ -4,6 +4,7 @@ import { cmsMediaUrl, listCmsHomeActions, type CmsMedia } from "@lib/cms/client"
 import { listActiveSales } from "@lib/data/sale-labels"
 import { homeActionCard, isActionRunning } from "@lib/util/home-actions"
 import ActionCards from "@modules/common/components/action-cards"
+import { homeActionsId } from "content/site"
 
 /**
  * The home page's actions (owner, 2026-12-02): the editors' cards from the
@@ -28,6 +29,8 @@ export default async function HomeActions() {
   return (
     <ActionCards
       cards={cards}
+      // The menu's Akce leads here; the cards' own top padding clears the header.
+      id={homeActionsId}
       // 8rem before the Google rating's band (owner, 2026-12-02).
       className="mb-32"
       labels={{

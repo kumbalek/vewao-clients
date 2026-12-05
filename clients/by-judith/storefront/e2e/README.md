@@ -23,7 +23,7 @@ against the dev backend with Comgate test mode before launch.
 
 The CMS specs need Payload's own database and are skipped without one: pages
 (`cms.spec.ts`), the magazine (`magazin.spec.ts`), procedures (`clinic.spec.ts`,
-`procedures-cms.spec.ts`, Ceník in `cenik-novinky.spec.ts`) and the procedure
+`procedures-cms.spec.ts`, Ceník in `cenik.spec.ts`) and the procedure
 menu in the header specs. `cms.setup.ts` creates the procedure fixtures they
 share once, before the desktop and mobile projects. CI runs them against a Postgres
 service; locally, create an empty database, migrate it and point the run at it:

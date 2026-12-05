@@ -74,7 +74,6 @@ test("the full site's pages are not found", async ({ page }) => {
     "/cz/magazin",
     "/cz/magazin/rozhovor",
     "/cz/cenik",
-    "/cz/novinky",
     "/cz/o-nas",
     "/cz/tradicni-akupunktura",
     "/cz/cms/o-nas",
@@ -90,12 +89,19 @@ test("the e-shop's pages are served", async ({ page }) => {
     "/cz/products/akcni-produkt",
     "/cz/cart",
     "/cz/account",
-    "/cz/content/contact",
-    "/cz/content/terms-of-use",
-    "/cz/content/shipping-and-payment",
+    "/cz/contact",
+    "/cz/terms-of-use",
+    "/cz/shipping-and-payment",
     "/cz/odstoupeni-od-smlouvy",
     "/sk/products/akcni-produkt",
   ]) {
     expect((await page.goto(path))?.status(), path).toBe(200)
   }
+})
+
+test("the contact page's help does not link to O nás, which is not served", async ({ page }) => {
+  await page.goto("/cz/contact")
+  const help = page.getByRole("region", { name: "Potřebujete pomoc?" })
+  await expect(help.getByRole("link", { name: "Zákaznická podpora" })).toBeVisible()
+  await expect(help.getByRole("link", { name: "O nás" })).toHaveCount(0)
 })
