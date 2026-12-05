@@ -39,7 +39,7 @@ export default function NewsletterForm({
     <>
       {t("consent")}{" "}
       <LocalizedClientLink
-        href="/content/privacy-policy"
+        href="/privacy-policy"
         className={clx(
           "underline",
           // In the tip the text is white on ink; in a band, white on its colour.

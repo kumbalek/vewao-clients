@@ -130,7 +130,7 @@ export const privacyPolicy: LegalDocument = {
         {
           kind: "bullets",
           items: [
-            "Nezbytné (technické) cookies (provoz e-shopu, nákupní košík, přihlášení, zabezpečení, uložení vašich voleb včetně nastavení cookies) používáme bez souhlasu, protože jsou nezbytné pro fungování webových stránek a poskytnutí služby, o kterou návštěvník výslovně požádal. Více na https://www.by-judith.com/cz/content/cookies",
+            "Nezbytné (technické) cookies (provoz e-shopu, nákupní košík, přihlášení, zabezpečení, uložení vašich voleb včetně nastavení cookies) používáme bez souhlasu, protože jsou nezbytné pro fungování webových stránek a poskytnutí služby, o kterou návštěvník výslovně požádal. Více na https://www.by-judith.com/cz/cookies",
             "Zajištění bezpečnosti a bezproblémového provozu e-shopu (ochrana před zneužitím a podvodným jednáním): zpracováváme IP adresu, údaje o zařízení a prohlížeči a provozní a bezpečnostní logy na základě oprávněného zájmu správce (čl. 6 odst. 1 písm. f) GDPR).",
             "Objednávkový a kontaktní formulář: údaje, které do nich vyplníte (jméno, kontakt, obsah objednávky či dotazu), použijeme pouze k vyřízení vaší objednávky či dotazu, a to na základě plnění smlouvy nebo opatření přijatých před jejím uzavřením (čl. 6 odst. 1 písm. b) GDPR). Do formulářů a poznámek k objednávce prosím nepište podrobnosti o svém zdravotním stavu. Doba uložení: viz čl. 3.",
             "Vložený obsah a odkazy třetích stran (např. platební brána, mapy, videa, sociální sítě) mohou při jejich zobrazení předávat údaje jejich poskytovatelům, kteří jsou samostatnými správci. Za jejich obsah a zpracování osobních údajů neneseme odpovědnost; řiďte se jejich zásadami ochrany osobních údajů.",

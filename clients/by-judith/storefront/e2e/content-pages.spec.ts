@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test"
 // and the seller box on the terms and the privacy policy.
 
 test("Doprava a platba lists the delivery and payment options", async ({ page }) => {
-  await page.goto("/cz/content/shipping-and-payment")
+  await page.goto("/cz/shipping-and-payment")
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Doprava a platba")
   const shipping = page.getByRole("region", { name: "Možnosti dopravy" })
@@ -25,17 +25,17 @@ test("Doprava a platba lists the delivery and payment options", async ({ page })
 })
 
 test("customer service links to Doprava a platba", async ({ page }) => {
-  await page.goto("/cz/content/customer-service")
+  await page.goto("/cz/customer-service")
 
   const link = page.getByRole("main").getByRole("link", { name: "Doprava a platba" })
-  await expect(link).toHaveAttribute("href", "/cz/content/shipping-and-payment")
+  await expect(link).toHaveAttribute("href", "/cz/shipping-and-payment")
 })
 
 // The terms name the seller in a box, the privacy information as its controller
 // (texts of 2026-12-01, vewao-clients#85); both with the commercial register entry.
 for (const [path, heading] of [
-  ["/cz/content/terms-of-use", "Prodávající:"],
-  ["/cz/content/privacy-policy", "1. Správce osobních údajů"],
+  ["/cz/terms-of-use", "Prodávající:"],
+  ["/cz/privacy-policy", "1. Správce osobních údajů"],
 ]) {
   test(`${path} names the seller with the commercial register entry`, async ({ page }) => {
     await page.goto(path)
@@ -50,7 +50,7 @@ for (const [path, heading] of [
 }
 
 test("the terms name the checkout's last button and link the withdrawal form", async ({ page }) => {
-  await page.goto("/cz/content/terms-of-use")
+  await page.goto("/cz/terms-of-use")
 
   const terms = page.getByTestId("legal-document")
   await expect(terms).toContainText("tlačítko označené „Objednat s povinností platby“")

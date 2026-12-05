@@ -14,7 +14,7 @@ import {
 import type { ConsentRecord } from "@vewao/storefront-kit"
 
 import { cookieConsent } from "content/site"
-import { CONSENT_VERSION, consentCategories, gaMeasurementId } from "@lib/consent"
+import { CONSENT_VERSION, PRIVATE_QUERY_PARAMS, consentCategories, gaMeasurementId } from "@lib/consent"
 
 const COUNTRY = process.env.NEXT_PUBLIC_DEFAULT_REGION || "cz"
 
@@ -37,13 +37,16 @@ function clearAnalyticsCookies() {
   }
 }
 
-/** GA4, rendered only inside the analytics consent gate. */
+/**
+ * GA4, rendered only inside the analytics consent gate. The page view's
+ * address leaves out the query parameters with personal data or secrets.
+ */
 function GoogleAnalytics({ id }: { id: string }) {
   return (
     <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
       <Script id="ga4-config" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`}
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var u=new URL(location.href);${JSON.stringify(PRIVATE_QUERY_PARAMS)}.forEach(function(k){u.searchParams.delete(k)});gtag('config','${id}',{page_location:u.href});`}
       </Script>
     </>
   )
@@ -82,7 +85,7 @@ export default function SiteCookieConsent() {
         version={CONSENT_VERSION}
         categories={categories.map((id) => OPTIONS[id]).filter((option): option is ConsentCategoryOption => !!option)}
         copy={cookieConsent.copy}
-        policyHref={`/${COUNTRY}/content/cookies`}
+        policyHref={`/${COUNTRY}/cookies`}
         policyLabel={cookieConsent.policyLabel}
         onChange={handleChange}
       />

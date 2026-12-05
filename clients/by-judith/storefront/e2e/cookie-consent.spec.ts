@@ -92,7 +92,7 @@ test.describe("first visit", () => {
     await expect(accept).toHaveClass("vw-cookie-consent__button")
     await expect(consent.getByRole("link", { name: "Více o cookies" })).toHaveAttribute(
       "href",
-      "/cz/content/cookies"
+      "/cz/cookies"
     )
 
     expect(gaRequests).toEqual([])
@@ -213,7 +213,7 @@ test("withdrawing analytics deletes _ga and reloads without it", async ({ page, 
 })
 
 test("cookies page lists necessary and analytics cookies and offers settings", async ({ page }) => {
-  await page.goto("/cz/content/cookies")
+  await page.goto("/cz/cookies")
   await expect(page.getByRole("heading", { name: "Cookies", level: 1 })).toBeVisible()
   await expect(page.getByText("_medusa_cart_id", { exact: true })).toBeVisible()
   await expect(page.getByText("vw_consent", { exact: true })).toBeVisible()

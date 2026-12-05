@@ -14,10 +14,11 @@ setup("procedure fixtures", async ({ request }) => {
   const auth = await payloadAuth(request)
   const published = { _status: "published" }
 
-  const east = await ensureDoc(request, auth, "procedure-categories", "slug", "vychodni-medicina", {
+  const east = await ensureDoc(request, auth, "procedure-categories", "slug", "tradicni-cinska-medicina", {
     ...published,
     name: "Východní medicína",
     title: "Tradiční čínská medicína",
+    subtitle: "Podnadpis východní medicíny",
     menuDescription: "Akupunktura, diagnostika a byliny.",
     perex: "Perex východní medicíny.",
     sections: [{ blockType: "textSection", heading: "Jak východní medicína pomáhá?", content: doc(p(text("Text kategorie."))) }],
@@ -32,10 +33,12 @@ setup("procedure fixtures", async ({ request }) => {
   await ensureDoc(request, auth, "procedures", "slug", "testovaci-procedura", {
     ...published,
     name: "Testovací procedura",
+    subtitle: "Podnadpis testovací procedury",
     category: east,
     annotation: "Anotace testovací procedury.",
     annotationLink: "Více o testovací proceduře →",
     perex: "Perex testovací procedury.",
+    card: { points: [{ label: "Délka", text: "45 minut." }, { label: "Pro koho", text: "Pro každého." }] },
     priceSummary: "od 1.000 Kč",
     duration: "45 min",
     priceRows: [
@@ -48,27 +51,30 @@ setup("procedure fixtures", async ({ request }) => {
       { blockType: "pointsSection", heading: "Průběh", style: "steps", points: [{ title: "Diagnostika", text: "Nejdřív pulz." }, { title: "Ošetření", text: "Pak jehličky." }] },
     ],
   })
-  await ensureDoc(request, auth, "procedures", "slug", "druha-procedura", { ...published, name: "Druhá procedura", category: east })
+  await ensureDoc(request, auth, "procedures", "slug", "druha-procedura", {
+    ...published,
+    name: "Druhá procedura",
+    category: east,
+    card: { heading: "Co vás čeká" },
+  })
   const injections = await ensureDoc(request, auth, "procedures", "slug", "injekcni-aplikace", {
     ...published,
     name: "Injekční aplikace",
     category: west,
     ctaLabel: "Rezervovat konzultaci",
-    ctaHref: "/content/contact",
+    ctaHref: "/contact",
   })
   await ensureDoc(request, auth, "procedures", "slug", "modelace-rtu", {
     ...published,
     name: "Modelace rtů",
     parent: injections,
-    priceRows: [{ item: "Baby Lips", price: "5.900 Kč / 0,5 ml" }],
-    sections: [
-      {
-        blockType: "preparation",
-        name: "Neauvia® Organic",
-        tagline: "Modelace a hydratace rtů",
-        points: [{ label: "Princip", text: doc(p(text("Kyselina hyaluronová síťovaná PEG."))) }],
-      },
-    ],
+    priceRows: [{ item: "Baby Lips", price: "5.900 Kč / 0,5 ml", group: "Kyselina hyaluronová" }],
+    // The preparation in its own box, apart from the content (owner, 2026-12-05).
+    details: {
+      name: "Neauvia® Organic",
+      tagline: "Modelace a hydratace rtů",
+      points: [{ label: "Princip", text: doc(p(text("Kyselina hyaluronová síťovaná PEG."))) }],
+    },
   })
 })
 

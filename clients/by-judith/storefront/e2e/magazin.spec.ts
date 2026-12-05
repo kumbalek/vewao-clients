@@ -72,7 +72,7 @@ test.describe("the magazine from the CMS", () => {
     // The newsletter sign-up (#98): a real form, no placeholder.
     const newsletter = page.getByRole("complementary", { name: "Chcete zasílat magazín?" })
     await expect(newsletter.locator("[data-placeholder]")).toHaveCount(0)
-    await expect(newsletter.getByRole("textbox", { name: "Adresa pro novinky" })).toBeVisible()
+    await expect(newsletter.getByRole("textbox", { name: "Adresa pro magazín" })).toBeVisible()
 
     // An article sharing the "akupunktura" topic comes first.
     const related = page.getByRole("region", { name: "Související články" })

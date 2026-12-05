@@ -19,12 +19,28 @@ type Section =
   | { type: "points"; style: "headings" | "labels" | "steps"; heading?: string; intro?: string; points: [string, string][] }
   | { type: "preparation"; name: string; tagline?: string; points: [string, string][] }
 type Seo = { title?: string; description?: string; keywords?: string }
-type Page = { slug: string; name: string; title?: string; perex?: string; seo?: Seo; sections?: Section[] }
+type Page = {
+  slug: string; name: string; title?: string
+  /** The smaller line under the title (owner, 2026-12-05). */
+  subtitle?: string
+  perex?: string; seo?: Seo; sections?: Section[]
+}
 type Category = Page & { menuDescription?: string }
 type Procedure = Page & {
+  /** The card under the title: how the procedure goes, [label, text] (owner, 2026-12-05). */
+  card?: { points: [string, string][] }
+  /** The box of a short procedure's device or preparation, apart from the content (owner, 2026-12-05). */
+  details?: { name: string; tagline?: string; points: [string, string][] }
   category?: string; parent?: string; annotation?: string; annotationLink?: string
   /** The document's button text, for the editor who places the button; not imported. */
   ctaSuggestion?: string
+  /**
+   * The Cena tab (#128): free text, e.g. "od 4.100 Kč"; a row's group is the
+   * heading it shares with its neighbours. A product (its handle, resolved by
+   * the import) and its variant by name put the shop's price in place of the typed one.
+   */
+  priceSummary?: string; duration?: string; priceProduct?: string; priceVariant?: string
+  priceRows?: { item?: string; price?: string; group?: string; product?: string; variant?: string }[]
 }
 type Source = { source: string; categories: Category[]; procedures: Procedure[] }
 
@@ -64,6 +80,7 @@ const page = (p: Page) => ({
   name: p.name,
   slug: p.slug,
   title: p.title ?? null,
+  subtitle: p.subtitle ?? null,
   perex: p.perex ?? null,
   sections: (p.sections ?? []).map((item, index) => section(item, `${p.slug}/${index}`)),
   seo: { title: p.seo?.title ?? null, description: p.seo?.description ?? null, keywords: p.seo?.keywords ?? null },
@@ -83,10 +100,24 @@ const output = {
   // Parents come before their sub-procedures, in menu order.
   procedures: source.procedures.map((p) => ({
     ...page(p),
+    card: { points: (p.card?.points ?? []).map(([label, text]) => ({ label, text })) },
+    details: {
+      name: p.details?.name ?? null,
+      tagline: p.details?.tagline ?? null,
+      points: (p.details?.points ?? []).map(([label, text]) => ({ label, text: richText(text) })),
+    },
     category: p.category ?? null,
     parent: p.parent ?? null,
     annotation: p.annotation ?? null,
     annotationLink: p.annotationLink ?? null,
+    priceSummary: p.priceSummary ?? null,
+    priceProduct: p.priceProduct ?? null,
+    priceVariant: p.priceVariant ?? null,
+    duration: p.duration ?? null,
+    priceRows: (p.priceRows ?? []).map((row) => {
+      if (!row.price && !row.product) throw new Error(`${p.slug}: a price row needs a price or a product`)
+      return { item: row.item ?? null, price: row.price ?? null, group: row.group ?? null, product: row.product ?? null, variant: row.variant ?? null }
+    }),
   })),
 }
 writeFileSync(new URL("./procedures-payload.json", import.meta.url), `${JSON.stringify(output, null, 2)}\n`)

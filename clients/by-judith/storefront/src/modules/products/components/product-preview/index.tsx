@@ -1,4 +1,4 @@
-import { Text } from "@medusajs/ui"
+import { clx, Text } from "@medusajs/ui"
 import type { ReactNode } from "react"
 import { listPriceReferences } from "@lib/data/price-history"
 import { claimForPrice } from "@lib/util/discount-claim"
@@ -18,6 +18,7 @@ export default async function ProductPreview({
   isFeatured,
   region,
   badges,
+  withImage = true,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
@@ -27,6 +28,11 @@ export default async function ProductPreview({
    * "Bestseller": on the photo's top left, one under another.
    */
   badges?: ReactNode
+  /**
+   * The photo on top (default). Without it, a compact card of the texts only,
+   * full width: a procedure's vouchers (owner, 2026-12-05).
+   */
+  withImage?: boolean
 }) {
   const { cheapestPrice } = getProductPrice({
     product,
@@ -49,30 +55,32 @@ export default async function ProductPreview({
     // Full height of its row, so the cards in a row end level (owner, 2026-11-25).
     <div className="group relative h-full" data-testid="product-card">
       {/* The photo at 90 % of the card's width; the texts in the same column (owner, 2026-11-24/25). */}
-      <div className="mx-auto flex h-full w-[90%] flex-col" data-testid="product-wrapper">
-        <div className="relative">
-          <Thumbnail
-            thumbnail={product.thumbnail}
-            images={product.images}
-            size="full"
-            ratio="product"
-            isFeatured={isFeatured}
-            voucherTitle={productVoucherTitle(product)}
-          />
-          {/* Clear of the photo's 3rem corner; over the stretched title link, which still takes the clicks. */}
-          {badges && (
-            <div
-              className="pointer-events-none absolute left-5 top-5 z-[2] flex flex-col items-start gap-2"
-              data-testid="product-badges"
-            >
-              {badges}
-            </div>
-          )}
-        </div>
+      <div className={clx("flex h-full flex-col", withImage ? "mx-auto w-[90%]" : "w-full")} data-testid="product-wrapper">
+        {withImage && (
+          <div className="relative">
+            <Thumbnail
+              thumbnail={product.thumbnail}
+              images={product.images}
+              size="full"
+              ratio="product"
+              isFeatured={isFeatured}
+              voucherTitle={productVoucherTitle(product)}
+            />
+            {/* Clear of the photo's 3rem corner; over the stretched title link, which still takes the clicks. */}
+            {badges && (
+              <div
+                className="pointer-events-none absolute left-5 top-5 z-[2] flex flex-col items-start gap-2"
+                data-testid="product-badges"
+              >
+                {badges}
+              </div>
+            )}
+          </div>
+        )}
         {/* Under the photo (owner, 2026-11-25): the category, the title, then the
             price on the left and the add-to-cart on the right. The category link
             and the add-to-cart sit above the stretched title link. */}
-        <div className="mt-3 flex flex-1 flex-col items-stretch px-4">
+        <div className={clx("flex flex-1 flex-col items-stretch", withImage && "mt-3 px-4")}>
           {category && (
             <LocalizedClientLink
               href={`/categories/${category.handle}`}

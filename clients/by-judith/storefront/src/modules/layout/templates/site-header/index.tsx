@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 import type { MenuCategory } from "@lib/util/menu-categories"
 
 import {
+  actionsLink,
   isFullSitePath,
   contact,
   freeDeliveryFrom,
@@ -125,9 +126,14 @@ export default function SiteHeader({
               className="hidden h-full items-center gap-4 medium:flex large:gap-6"
             >
               {!shopOnly && (
-                <HeaderMenu label={t("procedures")}>
-                  <ProceduresPanel categories={procedureMenu} />
-                </HeaderMenu>
+                <>
+                  <LocalizedClientLink href={actionsLink.href} className={linkClasses}>
+                    {actionsLink.label}
+                  </LocalizedClientLink>
+                  <HeaderMenu label={t("procedures")}>
+                    <ProceduresPanel categories={procedureMenu} />
+                  </HeaderMenu>
+                </>
               )}
               <HeaderMenu label={t("shop")}>
                 <ShopPanel categories={shopCategories} />

@@ -102,7 +102,9 @@ test("successful withdrawal reviews, submits once and confirms", async ({ page, 
   await expect(doneHeading).toBeVisible()
   await expect(doneHeading).toBeFocused()
   await expect(page.getByText("6. října 2026")).toBeVisible()
-  await expect(page.getByText("14:34:56")).toBeVisible()
+  // Without seconds, as in the e-mail (#124, owner 2026-12-04); 12:34:56 UTC is 14:34 in Prague.
+  await expect(page.getByText("6. října 2026 v 14:34")).toBeVisible()
+  await expect(page.getByText("14:34:56")).toHaveCount(0)
   await expect(page.getByTestId("withdrawal-done").getByText("jana@example.cz").first()).toBeVisible()
   await expect(page.getByTestId("withdrawal-done").getByText("Číslo objednávky: 1042")).toBeVisible()
 
@@ -162,6 +164,16 @@ test("order query parameter prefills order number", async ({ page }) => {
   await page.goto("/cz/odstoupeni-od-smlouvy?objednavka=1042")
 
   await expect(page.getByLabel("Číslo objednávky")).toHaveValue("1042")
+})
+
+test("the order e-mail's link fills in order, name and e-mail, then drops name and e-mail from the address", async ({ page }) => {
+  // As the platform builds it (vewao-platform#61), without the country: the storefront redirects to /cz.
+  await page.goto("/odstoupeni-od-smlouvy?objednavka=1042&jmeno=Jana+Nov%C3%A1kov%C3%A1&email=jana%40example.cz")
+
+  await expect(page.getByLabel("Číslo objednávky")).toHaveValue("1042")
+  await expect(page.getByLabel("Jméno a příjmení")).toHaveValue("Jana Nováková")
+  await expect(page.getByLabel("E-mail", { exact: true })).toHaveValue("jana@example.cz")
+  await expect(page).toHaveURL(/\/cz\/odstoupeni-od-smlouvy\?objednavka=1042$/)
 })
 
 test("backend failure shows alert on review", async ({ page }) => {

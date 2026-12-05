@@ -2,7 +2,7 @@ import Image from "next/image"
 
 import { cmsMediaUrl, listCmsNews, type CmsBlock } from "@lib/cms/client"
 import CmsRichText from "./cms-rich-text"
-import { CategoryProducts, ComparisonTable, ProductCard, QuoteFigure } from "./shared-sections"
+import { CategoryProducts, ComparisonTable, ProductCard, QuoteFigure, SelectedProducts } from "./shared-sections"
 import type { LexicalNode, LexicalState } from "@lib/cms/lexical"
 import { ButtonLink, Container, Heading, MediaFrame, Section, Text } from "@modules/design-system"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -28,7 +28,7 @@ function segments(state: LexicalState): { wide: boolean; state: LexicalState }[]
 /** Editors' button labels can be long: they wrap on a phone instead of widening the page. */
 const wrappingButton = "h-auto min-h-11 max-w-full whitespace-normal py-3 text-center"
 
-/** Internal links only: editors type paths such as /content/contact. */
+/** Internal links only: editors type paths such as /contact. */
 const internal = (href: string | null | undefined) => (href && /^\/(?![/\\])/.test(href) ? href : null)
 
 /** Renders CMS page sections on the design system; editors never style them. */
@@ -122,7 +122,7 @@ async function CmsBlockView({ block, context, h1 = false }: { block: CmsBlock; c
         <Section spacing="md">
           <Container width="text" className="flex flex-col gap-6">
             {block.heading && <Heading level={2} size="lg">{block.heading}</Heading>}
-            <QuoteFigure text={block.text} author={block.author} role={block.role} />
+            <QuoteFigure text={block.text} author={block.author} role={block.role} portrait={block.portrait} />
           </Container>
         </Section>
       )
@@ -151,6 +151,15 @@ async function CmsBlockView({ block, context, h1 = false }: { block: CmsBlock; c
               </div>
             )}
             <CategoryProducts countryCode={context.countryCode} category={block.category} limit={block.limit} />
+          </Container>
+        </Section>
+      )
+    case "selectedProducts":
+      return (
+        <Section spacing="md">
+          <Container width="page" className="flex flex-col gap-8">
+            {block.heading && <Heading level={2} size="lg">{block.heading}</Heading>}
+            <SelectedProducts countryCode={context.countryCode} products={block.products} />
           </Container>
         </Section>
       )

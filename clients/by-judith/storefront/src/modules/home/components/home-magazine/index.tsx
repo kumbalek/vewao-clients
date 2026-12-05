@@ -15,9 +15,10 @@ const titleLink =
 /**
  * The home page's Magazín (owner, 2026-12-03, #122), its last section, with
  * no visible headline (2026-12-04): the editors' articles (Úvodní stránka →
- * Magazín), each its photo with its topics and headline under it, beside the
- * paragraphs picked from it. The headline is the article's title or the
- * editors' own. On desktop the paragraphs pin while the photo and headline
+ * Magazín), each its photo with its headline and then its topics under it
+ * (owner, 2026-12-04), beside the paragraphs picked from it, in quotation
+ * marks (same day): they are the interviewee's words. The headline is the
+ * article's title or the editors' own. On desktop the paragraphs pin while the photo and headline
  * scroll past (2026-12-04, in place of a pinned photo): plain CSS sticky
  * within the article's row, so as the row ends they leave with it and the
  * next article's paragraphs come up and pin. On phones: photo, headline,
@@ -35,7 +36,7 @@ export default async function HomeMagazine() {
           {t("heading")}
         </h2>
         <div className="flex flex-col gap-y-16 small:gap-y-24">
-          {items.map(({ article, title, paragraphs }) => {
+          {items.map(({ article, title, paragraphs, quoted }) => {
             const href = `/magazin/${article.slug}`
             const headingId = `home-magazine-${article.id}`
             return (
@@ -61,6 +62,11 @@ export default async function HomeMagazine() {
                     />
                   </LocalizedClientLink>
                   <div className="flex flex-col gap-3 px-4 small:px-0">
+                    <Heading id={headingId} level={3} size="lg">
+                      <LocalizedClientLink href={href} className={titleLink}>
+                        {title}
+                      </LocalizedClientLink>
+                    </Heading>
                     {(article.topics.length > 0 || article.publishedAt) && (
                       <div className="flex flex-wrap items-center gap-2">
                         {article.topics.length > 0 && (
@@ -82,18 +88,16 @@ export default async function HomeMagazine() {
                         )}
                       </div>
                     )}
-                    <Heading id={headingId} level={3} size="lg">
-                      <LocalizedClientLink href={href} className={titleLink}>
-                        {title}
-                      </LocalizedClientLink>
-                    </Heading>
                   </div>
                 </div>
                 <div className={`flex flex-col gap-4 px-4 small:col-span-6 small:col-start-7 small:px-0 ${pinned}`}>
                   {paragraphs.map((paragraph, index) => (
                     // 16px on phones, 18px from 1024px (owner, 2026-12-04).
                     <Text key={index} size="lead" tone="subtle" className="max-w-xl text-base leading-relaxed tracking-normal small:text-lg">
+                      {/* Czech quotation marks around the whole pick, however many paragraphs. */}
+                      {quoted && index === 0 && "„"}
                       {paragraph}
+                      {quoted && index === paragraphs.length - 1 && "“"}
                     </Text>
                   ))}
                   <ArrowLink href={href} className="mt-2 self-start text-xl [&>svg]:h-5 [&>svg]:w-5">

@@ -3,7 +3,7 @@ import "server-only"
 import config from "@payload-config"
 import { unstable_cache } from "next/cache"
 import { cookies, draftMode } from "next/headers"
-import { getPayload } from "payload"
+import { getPayload, type Where } from "payload"
 
 import type { LexicalState } from "./lexical"
 import { sameOriginPath } from "./media-url"
@@ -12,6 +12,7 @@ import type {
   Procedure as CmsProcedure,
   ProcedureCategory as CmsProcedureCategory,
   Product as CmsProduct,
+  Video as CmsVideo,
 } from "../../cms/payload-types"
 import { PREVIEW_COOKIE, previewSecret, verifyPreview, type PreviewGrant } from "./preview-token"
 
@@ -27,13 +28,14 @@ export type CmsBlock =
   | { blockType: "richText"; id: string; content: LexicalState }
   | { blockType: "newsList"; id: string; heading?: string | null; limit?: number | null }
   | { blockType: "productFeature"; id: string; product: { id: number; handle: string; title: string } | number; note?: string | null }
-  | { blockType: "quote"; id: string; heading?: string | null; text: string; author: string; role?: string | null }
+  | { blockType: "quote"; id: string; heading?: string | null; text: string; author: string; role?: string | null; portrait?: CmsMedia | number | null }
   | {
       blockType: "comparisonTable"; id: string; heading?: string | null; intro?: string | null
       columns: { id?: string; label: string }[]; rows: { id?: string; cells: { id?: string; text: string }[] }[]
       highlightColumn?: number | null
     }
   | { blockType: "productRail"; id: string; heading?: string | null; category: string; limit?: number | null; linkLabel?: string | null }
+  | { blockType: "selectedProducts"; id: string; heading?: string | null; products: ({ id: number; handle: string } | number)[] }
   | { blockType: "ctaBand"; id: string; heading: string; text?: string | null; buttonLabel: string; buttonHref: string }
 export type CmsPage = {
   id: number
@@ -58,7 +60,7 @@ export type CmsArticle = {
   createdAt: string
   _status?: "draft" | "published" | null
 }
-export type { CmsHomeAction, CmsProcedure, CmsProcedureCategory, CmsProduct }
+export type { CmsHomeAction, CmsProcedure, CmsProcedureCategory, CmsProduct, CmsVideo }
 export type CmsNews = { id: number; title: string; perex: string; href?: string | null; validUntil?: string | null; image?: CmsMedia | number | null }
 
 /** Fallback if a publish hook could not expire the cache. */
@@ -135,6 +137,21 @@ async function findHomeActions(draft: boolean): Promise<CmsHomeAction[]> {
   // Depth 2: a video's poster is an upload of its own.
   const result = await payload.find({ collection: "home-actions", sort: "_order", depth: 2, limit: 50, draft, overrideAccess: draft })
   return result.docs
+}
+
+async function findVideo(by: { id: number } | { filename: string }): Promise<CmsVideo | null> {
+  const payload = await getPayload({ config })
+  const where: Where = "id" in by ? { id: { equals: by.id } } : { filename: { equals: by.filename } }
+  // Depth 1: the poster is an upload of its own.
+  const result = await payload.find({ collection: "videos", where, depth: 1, limit: 1, overrideAccess: false })
+  return result.docs[0] ?? null
+}
+
+/** A video with its poster, by its id or by its file name (a placeholder's). */
+export function getCmsVideo(by: { id: number } | { filename: string }): Promise<CmsVideo | null> {
+  return unstable_cache(() => findVideo(by), ["cms-video", "id" in by ? `id:${by.id}` : `file:${by.filename}`], {
+    revalidate: MAX_AGE_SECONDS,
+  })()
 }
 
 /** The home page's action cards (Úvodní stránka → Akce), in the editors' order. */

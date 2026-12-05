@@ -83,8 +83,11 @@ export async function getArticle(slug: string, draft = false): Promise<Article |
   return doc ? toArticle(doc) : null
 }
 
-/** An article on the home page, under its headline there, with the paragraphs the editors picked from it. */
-export type HomeMagazineItem = { article: Article; title: string; paragraphs: string[] }
+/**
+ * An article on the home page, under its headline there, with the paragraphs
+ * the editors picked from it; `quoted` when they are those, not the fallback.
+ */
+export type HomeMagazineItem = { article: Article; title: string; paragraphs: string[]; quoted: boolean }
 
 /**
  * The home page's Magazín (Úvodní stránka → Magazín, #122), in the editors'
@@ -104,6 +107,7 @@ export async function listHomeMagazine(): Promise<HomeMagazineItem[]> {
           article,
           title: doc.title?.trim() || article.title,
           paragraphs: picked.length ? picked : [articleExcerpt(article, 400)].filter(Boolean),
+          quoted: picked.length > 0,
         },
       ]
     })

@@ -77,7 +77,8 @@ test.describe("the home page's magazine", () => {
   test("ends the page with the editors' articles in their order, under their headlines, with the picked paragraphs", async ({ page }) => {
     await page.goto("/cz")
     // No visible headline; the section is named for screen readers.
-    const section = page.getByRole("region", { name: "Magazín", exact: true })
+    // In the main content: the footer's sign-up is called "Magazín" too (#124).
+    const section = page.getByRole("main").getByRole("region", { name: "Magazín", exact: true })
     await expect(section).toHaveAttribute("data-testid", "home-magazine")
     const articles = section.getByTestId("home-magazine-article")
     await expect(articles).toHaveCount(2)
@@ -87,12 +88,17 @@ test.describe("the home page's magazine", () => {
     await expect(first.getByRole("heading", { level: 3 })).toHaveText("Akupunktura v praxi")
     await expect(first.getByRole("link", { name: "Akupunktura v praxi" })).toHaveAttribute("href", "/cz/magazin/akupunktura-v-praxi")
     await expect(first.getByRole("link", { name: "Číst celý rozhovor" })).toHaveAttribute("href", "/cz/magazin/akupunktura-v-praxi")
+    // The picked paragraphs are one quotation (owner, 2026-12-04).
     await expect(first.locator("p", { hasText: /vybraný odstavec/ })).toHaveText([
-      "První vybraný odstavec.",
+      "„První vybraný odstavec.",
       "Druhý vybraný odstavec.",
-      "Třetí vybraný odstavec.",
+      "Třetí vybraný odstavec.“",
     ])
     await expect(first.locator("img")).toBeVisible()
+    // The headline under the photo, then the topics (owner, 2026-12-04).
+    const headline = await first.getByRole("heading", { level: 3 }).boundingBox()
+    const topics = await first.getByRole("list", { name: "Témata" }).boundingBox()
+    expect(headline!.y + headline!.height).toBeLessThanOrEqual(topics!.y)
 
     // A headline of its own, still leading to the article; no paragraphs picked: the article's perex.
     const second = articles.nth(1)
@@ -102,6 +108,8 @@ test.describe("the home page's magazine", () => {
       "/cz/magazin/rozhovor-s-testovaci-klientkou"
     )
     await expect(second).toContainText("Perex testovacího rozhovoru.")
+    // The editors' perex is not the interviewee's words: no quotation marks.
+    await expect(second.locator("p", { hasText: "Perex testovacího rozhovoru." })).toHaveText("Perex testovacího rozhovoru.")
   })
 
   test("on desktop the paragraphs stay pinned while the photo and headline scroll past, then leave with them", async ({ page, isMobile }) => {
@@ -159,16 +167,16 @@ test("the newsletter band under the magazine signs up for the magazine", async (
   await expect(form.locator('input[name="source"]')).toHaveValue("magazin")
   await expect(form.getByRole("button", { name: "Odebírat" })).toBeVisible()
   // Stacked on a phone, the field keeps its full height (it had collapsed to its text).
-  const field = form.getByRole("textbox", { name: "Adresa pro novinky" })
+  const field = form.getByRole("textbox", { name: "Adresa pro magazín" })
   expect((await field.boundingBox())!.height).toBeCloseTo(44, 0)
 
   // The consent sits behind an "i" beside the button, and still describes the field.
-  await expect(field).toHaveAccessibleDescription(/^Odesláním souhlasíte se zasíláním novinek e-mailem/)
+  await expect(field).toHaveAccessibleDescription(/^Odesláním souhlasíte se zasíláním magazínu e-mailem/)
   const privacy = form.getByRole("link", { name: "Zásadách ochrany osobních údajů" })
   await expect(privacy).toBeHidden()
   await form.getByRole("button", { name: "Informace o odběru" }).click()
   await expect(privacy).toBeVisible()
-  await expect(privacy).toHaveAttribute("href", "/cz/content/privacy-policy")
+  await expect(privacy).toHaveAttribute("href", "/cz/privacy-policy")
   // Opened next to the button, the panel stays on the screen.
   const panel = await form.getByRole("tooltip").boundingBox()
   expect(panel!.x).toBeGreaterThanOrEqual(0)

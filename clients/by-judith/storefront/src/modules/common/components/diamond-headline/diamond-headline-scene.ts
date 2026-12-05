@@ -2,24 +2,33 @@ import * as THREE from "three"
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
 
 import {
+  glassColour,
   glassMaterial,
   loadForest,
   studioEnvironment,
   studioLights,
 } from "@modules/common/glass/glass"
 import { paintPaper } from "@modules/common/glass/paper"
+import { TINTS, type Tint } from "@modules/common/glass/tints"
 
 /**
- * A headline with three pieces of the diamond around it, like the hero's
- * intro claims (owner, 2026-12-02): random facets of the logo, the hero's
- * glass, floating just in front of the text and catching its edges, drifting
- * and turning slowly. The text is drawn behind them, so they bend it where
+ * A headline with pieces of the diamond around it, like the hero's intro
+ * claims (owner, 2026-12-02): random facets of the logo (three, or as many as
+ * asked for, up to one in each of the six spots), the hero's glass, floating
+ * just in front of the text and catching its edges, drifting and turning
+ * slowly. The text is drawn behind them, so they bend it where
  * they overlap. One scene unit is one CSS pixel at the text's depth.
+ *
+ * With a tint (owner, 2026-12-05, the procedure pages) each piece takes its
+ * facet's colour from the hero's palette of that name instead of clear glass;
+ * only facets with a colour of some depth are picked, not the white one or
+ * the palest, which would look clear.
  */
 
 const FOV = 14
 const LOGO_SVG = "/logo_new.svg"
-const PIECES = 3
+/** How many pieces float around the text unless asked for more or fewer (at most one a spot). */
+export const DEFAULT_PIECES = 3
 /** A piece's longest side, in em of the heading, picked between these. */
 const PIECE_EM: [number, number] = [0.7, 1.1]
 /** How far in front of the text the pieces float, in pixels, picked between these. */
@@ -41,6 +50,8 @@ const FPS = 30
 const FADE_IN_MS = 700
 /** The paper behind reaches past the canvas by this much. */
 const OVERSCAN_PX = 4
+/** A tinted piece's colour is at most this light (HSL, 0 to 1). */
+const MAX_LIGHTNESS = 0.72
 
 export type DiamondHeadlineScene = { dispose: () => void }
 
@@ -49,17 +60,42 @@ const between = ([low, high]: [number, number]) =>
 
 /**
  * Where a piece may sit, around the text's box (in the host's pixels, y
- * down) for a piece of half-size r: beside it, or over a corner, reaching
- * into the letters a little.
+ * down), for a piece that reaches `reach` from its middle however it turns
+ * and drifts: beside the text, or above or below it, always clear of the
+ * letters (owner, 2026-12-05: the coloured pieces over the letters hurt
+ * reading). Above and below, they spread over `wide`, the box made at least
+ * MIN_SPREAD_EM wide, so a short title's pieces do not crowd. A piece is made
+ * smaller where the host's padding on its side has too little room for it;
+ * beside the text, where that would leave it smaller than MIN_PIECE_EM (a
+ * phone, with little padding at the sides), it goes above or below instead.
  */
 type Box = { left: number; right: number; top: number; bottom: number }
-const SPOTS: ((box: Box, r: number) => [number, number])[] = [
-  (box, r) => [box.left - 0.55 * r, (box.top + box.bottom) / 2],
-  (box, r) => [box.right + 0.55 * r, (box.top + box.bottom) / 2],
-  (box, r) => [box.left + 0.2 * (box.right - box.left), box.top - 0.4 * r],
-  (box, r) => [box.right - 0.2 * (box.right - box.left), box.top - 0.4 * r],
-  (box, r) => [box.left + 0.3 * (box.right - box.left), box.bottom + 0.4 * r],
-  (box, r) => [box.right - 0.3 * (box.right - box.left), box.bottom + 0.4 * r],
+type Spot = {
+  side: "left" | "right" | "top" | "bottom"
+  at: (box: Box, reach: number, wide: Box) => [number, number]
+  /** Where it goes when its side has no room for it. */
+  instead?: Spot
+}
+const MIN_SPREAD_EM = 5
+const MIN_PIECE_EM = 0.55
+/** The space kept between a piece and the letters, in em. */
+const GAP_EM = 0.12
+const across = (wide: Box, share: number) => wide.left + share * (wide.right - wide.left)
+const SPOTS: Spot[] = [
+  {
+    side: "left",
+    at: (box, reach) => [box.left - reach, (box.top + box.bottom) / 2],
+    instead: { side: "top", at: (box, reach, wide) => [across(wide, 0.5), box.top - reach] },
+  },
+  {
+    side: "right",
+    at: (box, reach) => [box.right + reach, (box.top + box.bottom) / 2],
+    instead: { side: "bottom", at: (box, reach, wide) => [across(wide, 0.5), box.bottom + reach] },
+  },
+  { side: "top", at: (box, reach, wide) => [across(wide, 0.2), box.top - reach] },
+  { side: "top", at: (box, reach, wide) => [across(wide, 0.8), box.top - reach] },
+  { side: "bottom", at: (box, reach, wide) => [across(wide, 0.3), box.bottom + reach] },
+  { side: "bottom", at: (box, reach, wide) => [across(wide, 0.7), box.bottom + reach] },
 ]
 
 /** Indexes 0..count-1 in random order. */
@@ -86,17 +122,25 @@ function facetGeometry(shape: THREE.Shape) {
   const centre = box.getCenter(new THREE.Vector3())
   geometry.translate(-centre.x, -centre.y, -centre.z)
   geometry.computeVertexNormals()
+  geometry.computeBoundingSphere()
+  const longest = Math.max(box.max.x - box.min.x, box.max.y - box.min.y)
   return {
     geometry,
-    longest: Math.max(box.max.x - box.min.x, box.max.y - box.min.y),
+    longest,
+    // How far it reaches from its middle, turned any way, per unit of its longest side.
+    radius: geometry.boundingSphere!.radius / longest,
   }
 }
 
 export async function createDiamondHeadlineScene(
   host: HTMLElement,
   heading: HTMLElement,
-  options: { reducedMotion: boolean }
+  options: { reducedMotion: boolean; tint?: Tint | null; pieces?: number }
 ): Promise<DiamondHeadlineScene> {
+  const count = Math.max(
+    1,
+    Math.min(options.pieces ?? DEFAULT_PIECES, SPOTS.length)
+  )
   const forestLoad = loadForest()
   const [svg] = await Promise.all([
     fetch(LOGO_SVG).then((response) => response.text()),
@@ -124,8 +168,21 @@ export async function createDiamondHeadlineScene(
   scene.environment = environment.texture
   for (const lamp of studioLights()) scene.add(lamp)
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10)
-  // The hero's glass, as it is: the intro's facets.
+  // The hero's glass, as it is: the intro's facets, clear or each in its
+  // facet's colour (the palette lists the logo's facets in order).
   const glass = glassMaterial()
+  const palette =
+    options.tint && TINTS[options.tint].length === shapes.length
+      ? TINTS[options.tint]
+      : null
+  const hsl = { h: 0, s: 0, l: 0 }
+  const candidates = shapes
+    .map((_, index) => index)
+    .filter(
+      (index) =>
+        !palette ||
+        new THREE.Color(palette[index]).getHSL(hsl).l <= MAX_LIGHTNESS
+    )
 
   // The paper behind: the page's colour with the heading on it, opaque.
   const paper = document.createElement("canvas")
@@ -137,18 +194,22 @@ export async function createDiamondHeadlineScene(
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), paperMaterial)
   scene.add(plane)
 
-  // Three random facets, each in a spot of its own, with its own size, depth,
-  // turn and drift.
-  const spots = shuffled(SPOTS.length).slice(0, PIECES)
-  const pieces = shuffled(shapes.length)
-    .slice(0, PIECES)
-    .map((at, index) => {
-      const { geometry, longest } = facetGeometry(shapes[at])
-      const mesh = new THREE.Mesh(geometry, glass)
+  // Random facets, each in a spot of its own, with its own size, depth, turn
+  // and drift.
+  const spots = shuffled(SPOTS.length).slice(0, count)
+  const pieces = shuffled(candidates.length)
+    .slice(0, count)
+    .map((pick, index) => {
+      const at = candidates[pick]
+      const { geometry, longest, radius } = facetGeometry(shapes[at])
+      const material = palette ? glass.clone() : glass
+      if (palette) glassColour(palette[at], material.color)
+      const mesh = new THREE.Mesh(geometry, material)
       scene.add(mesh)
       return {
         mesh,
         longest,
+        radius,
         spot: SPOTS[spots[index]],
         em: between(PIECE_EM),
         z: between(FRONT_PX),
@@ -163,6 +224,11 @@ export async function createDiamondHeadlineScene(
         base: new THREE.Vector3(),
       }
     })
+
+  // Every glass in the scene: the clear one, or the pieces' own colours.
+  const materials = Array.from(
+    new Set([glass, ...pieces.map((piece) => piece.mesh.material)])
+  )
 
   const size = {
     width: 1,
@@ -201,9 +267,27 @@ export async function createDiamondHeadlineScene(
       top: text.top - origin.top,
       bottom: text.bottom - origin.top,
     }
+    const half = Math.max(box.right - box.left, MIN_SPREAD_EM * size.font) / 2
+    const middle = (box.left + box.right) / 2
+    const wide = { ...box, left: middle - half, right: middle + half }
+    const room = {
+      left: box.left,
+      right: width - box.right,
+      top: box.top,
+      bottom: height - box.bottom,
+    }
+    // The drift moves a piece up to DRIFT_EM on each axis.
+    const margin = (DRIFT_EM * Math.SQRT2 + GAP_EM) * size.font
+    // The largest a piece can be on a side: its whole reach, twice over, in the room there.
+    const fits = (spot: Spot, piece: { radius: number }) =>
+      (room[spot.side] / 2 - margin) / piece.radius
     for (const piece of pieces) {
-      const pixels = piece.em * size.font
-      const [x, y] = piece.spot(box, pixels / 2)
+      const spot =
+        piece.spot.instead && fits(piece.spot, piece) < MIN_PIECE_EM * size.font
+          ? piece.spot.instead
+          : piece.spot
+      const pixels = Math.max(0, Math.min(piece.em * size.font, fits(spot, piece)))
+      const [x, y] = spot.at(box, pixels * piece.radius + margin, wide)
       const scale = grow(piece.z)
       piece.mesh.scale.setScalar((pixels / piece.longest) * scale)
       piece.base.set((x - width / 2) * scale, (height / 2 - y) * scale, piece.z)
@@ -241,10 +325,12 @@ export async function createDiamondHeadlineScene(
   const probe = new THREE.WebGLRenderTarget(1, 1)
   renderer.setRenderTarget(probe)
   await renderer.compileAsync(scene, camera)
-  glass.side = THREE.BackSide
+  for (const material of materials) material.side = THREE.BackSide
   await renderer.compileAsync(scene, camera)
-  glass.side = THREE.DoubleSide
-  glass.needsUpdate = true
+  for (const material of materials) {
+    material.side = THREE.DoubleSide
+    material.needsUpdate = true
+  }
   renderer.setRenderTarget(null)
   probe.dispose()
   draw()
@@ -295,7 +381,7 @@ export async function createDiamondHeadlineScene(
       plane.geometry.dispose()
       paperTexture.dispose()
       paperMaterial.dispose()
-      glass.dispose()
+      for (const material of materials) material.dispose()
       environment.dispose()
       renderer.dispose()
       renderer.domElement.remove()

@@ -4,7 +4,8 @@
     {
       "name": "Východní medicína",
       "slug": "tradicni-cinska-medicina",
-      "title": "Tradiční čínská medicína: Obnova vnitřní rovnováhy a zdraví organismu",
+      "title": "Tradiční čínská medicína",
+      "subtitle": "Obnova vnitřní rovnováhy a zdraví organismu",
       "perex": "Tradiční čínská medicína (TCM) nahlíží na lidské tělo jako na dokonale propojený systém. Pokud se objeví nemoc, bolest, chronický zánět nebo kožní reakce, jde o volání těla o pomoc kvůli narušené rovnováze. U nás v Acupuncture by JuditH nevnímáme symptomy jako nepřítele, kterého je nutné pouze potlačit. Hledáme skutečný pramen potíží a pomáháme organismu nastartovat jeho vlastní samoozdravné procesy.",
       "sections": [
         {
@@ -53,7 +54,8 @@
     {
       "name": "Západní medicína",
       "slug": "zapadni-medicina",
-      "title": "Západní medicína a estetická péče: Špičkové technologie a lékařská preciznost",
+      "title": "Západní medicína a estetická péče",
+      "subtitle": "Špičkové technologie a lékařská preciznost",
       "perex": "Západní estetická medicína v pojetí Clinic by JuditH představuje spojení nejmodernějších vědeckých poznatků, inovativních medicínských přístrojů a chirurgie s absolutním citem pro detail. Odmítáme umělé trendy, nepřirozený objem a ztrátu mimiky. Naším cílem je zachovat vaši jedinečnou tvář, navrátit pleti ztracený tonus, odstranit únavu a podtrhnout vaši přirozenou krásu s maximálním důrazem na bezpečnost a dlouhodobý efekt.",
       "sections": [
         {
@@ -104,7 +106,8 @@
     {
       "name": "Diagnostika TCM",
       "slug": "diagnostika-tcm",
-      "title": "Diagnostika TCM v Praze: Poznejte skutečnou příčinu svých obtíží",
+      "title": "Diagnostika TCM v Praze",
+      "subtitle": "Poznejte skutečnou příčinu svých obtíží",
       "perex": "Západní medicína často rozděluje tělo na jednotlivé orgány a zaměřuje se na potlačení konkrétního příznaku. V Acupuncture by JuditH se na vaše zdraví díváme jako na ucelený příběh. Než navrhneme jakýkoliv terapeutický krok, musíme vaše tělo do hloubky pochopit. Vstupní diagnostika tradiční čínské medicíny (TCM) přímo u Judity Halvové představuje první a nejdůležitější krok na cestě k obnovení vnitřní rovnováhy a trvalého zdraví.",
       "sections": [
         {
@@ -310,201 +313,6 @@
           }
         },
         {
-          "blockType": "textSection",
-          "heading": "Co přesně osobní diagnostika TCM obsahuje?",
-          "content": {
-            "root": {
-              "type": "root",
-              "version": 1,
-              "format": "",
-              "indent": 0,
-              "direction": "ltr",
-              "children": [
-                {
-                  "type": "paragraph",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "text",
-                      "version": 1,
-                      "text": "Během konzultace získáte komplexní obraz o fungování svého organismu:",
-                      "format": 0,
-                      "detail": 0,
-                      "mode": "normal",
-                      "style": ""
-                    }
-                  ],
-                  "textFormat": 0,
-                  "textStyle": ""
-                },
-                {
-                  "type": "list",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Diagnostika z pulzu:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Čtení stavu vnitřních orgánových okruhů, hladiny životní energie Qi a kvality krve.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 1
-                    },
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Diagnostika z jazyka:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Vyhodnocení barvy, tvaru, rýh a povlaku, které odhalují přítomnost toxinů, vnitřní horkosti či vlhkosti v těle.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 2
-                    },
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Podrobný rozbor životního stylu a symptomů:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Prověření stravovacích návyků, spánku, termoregulace těla a emoční zátěže.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 3
-                    },
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Individuální léčebný plán:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Návrh přesné receptury bylinných odvarů ",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Herbs by JuditH",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " a doporučení frekvence tradiční či permanentní akupunktury ",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Acupuncture by JuditH",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": ".",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 4
-                    }
-                  ],
-                  "listType": "number",
-                  "tag": "ol",
-                  "start": 1
-                }
-              ]
-            }
-          }
-        },
-        {
           "blockType": "quote",
           "heading": "Reálné výsledky a zkušenosti klientů",
           "text": "Dlouholeté trápení s atopickým ekzémem vyřešila až akupunktura a bylinné odvary na míru. Bála jsem se strašlivě, ale hned při první návštěvě jsem pochopila, že tenoučké jehličky v rukou paní majitelky nejsou můj nepřítel. Naopak! Vpichy většinou téměř nepostřehnete a výsledky se dostavují rychlostí blesku – ať už jde o ekzém, kde v akutní fázi cítíte úlevu do pár dní, nebo o ztrátu hlasu, kdy už večer odzpíváte náročný muzikál. Ze srdce děkuji za péči a pravidelné chvíle relaxu.",
@@ -517,15 +325,46 @@
         "description": "Vstupní diagnostika tradiční čínské medicíny u Judity Halvové v Praze. Odhalte skutečnou příčinu zdravotních potíží pomocí pulzu, jazyka a celostního rozboru.",
         "keywords": "diagnostika TCM Praha, tradiční čínská medicína Praha, vyšetření čínská medicína, Judita Halvová, léčba ekzému čínská medicína, bylinné odvary na míru, akupunktura Praha"
       },
+      "card": {
+        "points": [
+          {
+            "label": "Diagnostika z pulzu",
+            "text": "Čtení stavu vnitřních orgánových okruhů, hladiny životní energie Qi a kvality krve."
+          },
+          {
+            "label": "Diagnostika z jazyka",
+            "text": "Vyhodnocení barvy, tvaru, rýh a povlaku, které odhalují přítomnost toxinů, vnitřní horkosti či vlhkosti v těle."
+          },
+          {
+            "label": "Podrobný rozbor životního stylu a symptomů",
+            "text": "Prověření stravovacích návyků, spánku, termoregulace těla a emoční zátěže."
+          },
+          {
+            "label": "Individuální léčebný plán",
+            "text": "Návrh přesné receptury bylinných odvarů Herbs by JuditH a doporučení frekvence tradiční či permanentní akupunktury Acupuncture by JuditH."
+          }
+        ]
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Než začneme léčit, musíme vaše tělo do hloubky poznat. Komplexní diagnostika zahrnuje podrobný rozbor anamnézy, životního stylu, detailní pulzovou diagnostiku a diagnostiku dle obrazu jazyka. Díky tomu přesně lokalizujeme energetické blokády, patogenní horkost, vlhkost či oslabení klíčových orgánových okruhů.",
-      "annotationLink": "Více o vstupní diagnostice TCM →"
+      "annotationLink": "Více o vstupní diagnostice TCM →",
+      "priceSummary": "3.000 Kč",
+      "priceProduct": "vstupni-osobni-diagnostika-judity-halvove",
+      "priceVariant": null,
+      "duration": "45 minut",
+      "priceRows": []
     },
     {
       "name": "Tradiční akupunktura",
       "slug": "tradicni-akupunktura",
-      "title": "Tradiční akupunktura v Praze: Obnova toku životní energie a úleva od bolesti",
+      "title": "Tradiční akupunktura v Praze",
+      "subtitle": "Obnova toku životní energie a úleva od bolesti",
       "perex": "Akupunktura je jedním z nejstarších a nejprověřenějších léčebných systémů světa. V by JuditH ji vnímáme jako jemné, avšak mimořádně přesné umění komunikace s lidským tělem. Pomocí aplikace sterilních mikrojehliček do specifických akupunkturních bodů obnovujeme plynulý tok energie Qi v meridiánech, uvolňujeme hluboké blokády a navracíme tělu schopnost samoléčby.",
       "sections": [
         {
@@ -678,26 +517,6 @@
               "text": "Léčba refluxu, žaludečních neuróz, syndromu dráždivého tračníku a funkčních trávicích potíží."
             }
           ]
-        },
-        {
-          "blockType": "pointsSection",
-          "heading": "Průběh ošetření",
-          "intro": null,
-          "style": "labels",
-          "points": [
-            {
-              "title": "Jemnost a bezpečí",
-              "text": "Používáme výhradně jednorázové, ultra tenké sterilní jehličky z prvotřídní chirurgické oceli. Vpich je díky speciální technice téměř nepostřehnutelný."
-            },
-            {
-              "title": "Čas pro hlubokou regeneraci",
-              "text": "Po zavedení jehliček odpočíváte v klidném prostředí naší kliniky po dobu 20 až 40 minut. Většina klientů během ošetření zažívá stav hluboké relaxace či usíná."
-            },
-            {
-              "title": "Individuální přístup",
-              "text": "Body volíme vždy na základě aktuálního stavu a vstupního pulzového vyšetření."
-            }
-          ]
         }
       ],
       "seo": {
@@ -705,15 +524,71 @@
         "description": "Špičková tradiční akupunktura v Praze pod vedením Judity Halvové. Cílené uvolnění bolesti, regulace hormonů, zmírnění stresu a podpora regenerace těla.",
         "keywords": "akupunktura Praha, tradiční akupunktura, léčba akupunkturou Praha, uvolnění bolesti akupunktura, akupunktura pro ženy, Acupuncture by JuditH"
       },
+      "card": {
+        "points": [
+          {
+            "label": "Jemnost a bezpečí",
+            "text": "Používáme výhradně jednorázové, ultra tenké sterilní jehličky z prvotřídní chirurgické oceli. Vpich je díky speciální technice téměř nepostřehnutelný."
+          },
+          {
+            "label": "Čas pro hlubokou regeneraci",
+            "text": "Po zavedení jehliček odpočíváte v klidném prostředí naší kliniky po dobu 20 až 40 minut. Většina klientů během ošetření zažívá stav hluboké relaxace či usíná."
+          },
+          {
+            "label": "Individuální přístup",
+            "text": "Body volíme vždy na základě aktuálního stavu a vstupního pulzového vyšetření."
+          }
+        ]
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Akupunktura patří k nejstarším, nejprověřenějším a nejhlubším léčebným systémům světa. V sekci Acupuncture by JuditH k ní přistupujeme s absolutním respektem k její autentické tradici, kterou Judita Halvová prohlubovala přímo u mistrů v Číně. Pomocí aplikace sterilních mikrojehliček do přesně definovaných akupunkturních bodů obnovujeme plynulý tok energie Qi, odstraňujeme vnitřní blokády meridiánů a probouzíme v organismu jeho přirozené samoozdravné procesy.",
-      "annotationLink": "Více o akupunktuře a tradiční akupunktuře →"
+      "annotationLink": "Více o akupunktuře a tradiční akupunktuře →",
+      "priceSummary": "od 3.500 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": [
+        {
+          "item": "1 sezení",
+          "price": "3.500 Kč",
+          "group": "Senior terapeut",
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Balíček 5 sezení",
+          "price": "15.000 Kč",
+          "group": "Senior terapeut",
+          "product": "balicek-5x-akupunktura-u-senior-terapeuta",
+          "variant": null
+        },
+        {
+          "item": "1 sezení",
+          "price": "4.500 Kč",
+          "group": "Judita Halvová Exclusive",
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Balíček 5 sezení",
+          "price": "20.000 Kč",
+          "group": "Judita Halvová Exclusive",
+          "product": null,
+          "variant": null
+        }
+      ]
     },
     {
       "name": "Permanentní akupunktura",
       "slug": "permanentni-akupunktura",
-      "title": "Permanentní akupunktura v Praze: Revoluční metoda v TCM",
+      "title": "Permanentní akupunktura v Praze",
+      "subtitle": "Revoluční metoda v TCM",
       "perex": "Žijeme v dynamické době a pro moderního člověka je čas tím nejcennějším. Klasická akupunktura vyžaduje pravidelné a časté návštěvy kliniky. Judita Halvová proto přináší metodu, která spojuje hloubku tradičního učení s maximální efektivitou 21. století: permanentní akupunkturu. Tato metoda poskytuje tělu nepřetržitou terapeutickou péči 24 hodin denně po dobu několika týdnů.",
       "sections": [
         {
@@ -843,15 +718,44 @@
         "description": "Inovativní permanentní akupunktura v Praze. Nepřetržitá stimulace bodů po 60 dní. Aplikace pouze 1× za 1–2 měsíce. Objednejte se.",
         "keywords": "permanentní akupunktura Praha, TCM, permanentní akupunktura na hubnutí, léčba alopecie, Judita Halvová"
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Vedle klasické akupunktury nabízíme naši specializaci – permanentní akupunkturu. Žijeme v dynamické době, kdy je čas tou nejvzácnější hodnotou. Běžná akupunktura vyžaduje pravidelné a časté návštěvy. Judita Halvová proto v rámci konceptu Acupuncture by JuditH přináší inovativní řešení pro 21. století: permanentní akupunkturu. Tato metoda kombinuje hloubku tradičního učení s maximálním komfortem pro klienta – poskytuje tělu trvalý léčebný impuls 24 hodin denně po dobu několika týdnů, aniž byste museli trávit hodiny na opakovaných terapiích. Ta působí v těle nepřetržitě až po dobu 60 dní a vyžaduje návštěvu pouze jednou za 1–2 měsíce, což představuje maximálně efektivní péči pro časově vytížené klienty.",
-      "annotationLink": "Více o akupunktuře a permanentní akupunktuře →"
+      "annotationLink": "Více o akupunktuře a permanentní akupunktuře →",
+      "priceSummary": "od 10.000 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": [
+        {
+          "item": "Permanentní akupunktura",
+          "price": "od 10.000 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Hubnoucí permanentní akupunktura (vstupní konzultace, diagnostika InBody, dietetika dle TCM)",
+          "price": "20.000 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        }
+      ]
     },
     {
       "name": "Bylinná fytoterapie na míru",
       "slug": "bylinna-fytoterapie",
-      "title": "Fytoterapie by JuditH: Autentická síla bylinných receptur na míru",
+      "title": "Fytoterapie by JuditH",
+      "subtitle": "Autentická síla bylinných receptur na míru",
       "perex": "V tradiční čínské medicíně je bylinná fytoterapie považována za nejhlubší pilíř vnitřní přeměny. Zatímco akupunktura energii v těle směruje a uvolňuje její blokády, byliny mají moc dodat tělu to, co mu chybí – vyživit krev, doplnit esenci a očistit tkáně. Bylinné odvary na míru staví Judita Halvová na původních formulích, které studovala během dlouhodobých odborných stáží přímo u MUDr. Penga v Číně. Jsou individuálně předepisovány každému klientovi na míru, na základě diagnostiky dle TCM.",
       "sections": [
         {
@@ -917,30 +821,6 @@
               "text": "Naše prémiová řada cílených bylinných receptur a vyvíjených doplňků stravy (včetně nově vyvinutého speciálního bylinného proteinu pro regeneraci a posílení imunity)."
             }
           ]
-        },
-        {
-          "blockType": "pointsSection",
-          "heading": "Jak probíhá sestavení vaší bylinné směsi?",
-          "intro": null,
-          "style": "steps",
-          "points": [
-            {
-              "title": "Osobní konzultace s Juditou Halvovou",
-              "text": "Vyšetření pulzu a jazyka."
-            },
-            {
-              "title": "Návrh receptury",
-              "text": "Sestavení přesného poměru bylin pro vyrovnání vaší specifické disbalance."
-            },
-            {
-              "title": "Příprava směsi",
-              "text": "Certifikované namíchání z prověřených surovin a doručení přímo k vám nebo k vyzvednutí na klinice."
-            },
-            {
-              "title": "Kontrola",
-              "text": "Po dobrání předepsané kombinace bylin (obvykle 3 až 4 týdny) vyhodnotíme posun a směs přizpůsobíme další fázi léčby."
-            }
-          ]
         }
       ],
       "seo": {
@@ -948,15 +828,46 @@
         "description": "Autentická bylinná fytoterapie a směsi na míru Chinese Herbs Formula by JuditH v Praze. Čisté certifikované byliny TCM pro hloubkovou léčbu a regeneraci.",
         "keywords": "čínská fytoterapie Praha, Chinese Herbs Formula by JuditH, bylinné odvary TCM, byliny na míru Praha, Judita Halvová byliny, léčivé houby TCM"
       },
+      "card": {
+        "points": [
+          {
+            "label": "Osobní konzultace s Juditou Halvovou",
+            "text": "Vyšetření pulzu a jazyka."
+          },
+          {
+            "label": "Návrh receptury",
+            "text": "Sestavení přesného poměru bylin pro vyrovnání vaší specifické disbalance."
+          },
+          {
+            "label": "Příprava směsi",
+            "text": "Certifikované namíchání z prověřených surovin a doručení přímo k vám nebo k vyzvednutí na klinice."
+          },
+          {
+            "label": "Kontrola",
+            "text": "Po dobrání předepsané kombinace bylin (obvykle 3 až 4 týdny) vyhodnotíme posun a směs přizpůsobíme další fázi léčby."
+          }
+        ]
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Byliny jsou pilířem vnitřní očisty a regenerace. Judita Halvová staví na originálních recepturách získaných během dlouhodobé praxe u MUDr. Penga přímo v Číně. Pro každého klienta předepisujeme individuální bylinné odvary a směsi z přísně testovaných, certifikovaných surovin, které vyživují krev, čistí tkáně a doplňují životní energii.",
-      "annotationLink": "Více o fytoterapii na míru →"
+      "annotationLink": "Více o fytoterapii na míru →",
+      "priceSummary": "individuálně",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": []
     },
     {
       "name": "Chinese Herbs Formula",
       "slug": "chinese-herbs-formula",
-      "title": "Chinese Herbs Formula by JuditH: Autentická síla čínských bylin pro každý den",
+      "title": "Chinese Herbs Formula by JuditH",
+      "subtitle": "Autentická síla čínských bylin pro každý den",
       "perex": "Proč vznikla Herbs by JuditH? Odpověď je jednoduchá. S narůstajícím počtem dotazů od lidí z celé republiky vznikla myšlenka dopřát autentickou sílu čínských bylin i těm, kteří nemohou pravidelně docházet osobně na naši pražskou kliniku. Tak se zrodila řada Chinese Herbs Formula by JuditH.",
       "sections": [
         {
@@ -1195,15 +1106,29 @@
         "description": "Bylinné tablety Chinese Herbs Formula by JuditH podle receptur tradiční čínské medicíny. Čisté, laboratorně testované byliny pro každodenní rovnováhu těla i mysli.",
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "tradicni-cinska-medicina",
       "parent": null,
       "annotation": "Kolekce bylinných tablet z čistých, přírodních a laboratorně testovaných ingrediencí, navržených tak, aby harmonizovaly tělo i mysl v každodenním životě.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": null,
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": []
     },
     {
       "name": "Injekční aplikace",
       "slug": "injekcni-aplikace",
-      "title": "Injekční aplikace a bioremodelace pleti v Praze: Přirozené omlazení bez ztráty mimiky",
+      "title": "Injekční aplikace a bioremodelace pleti v Praze",
+      "subtitle": "Přirozené omlazení bez ztráty mimiky",
       "perex": "Moderní estetická dermatologie v pojetí Clinic by JuditH nestojí na umělém přidávání objemu ani na znehybnění rysů. Věříme v buněčnou biostimulaci, hloubkovou hydrataci a respekt k přirozené anatomii tváře.\n\nVeškeré injekční zákroky u nás provádějí zkušení lékaři nebo certifikovaný zdravotnický personál. Používáme výhradně originální, biokompatibilní preparáty nejvyšší švýcarské a německé kvality, které tělo stimulují k vlastní tvorbě kolagenu a elastinu.",
       "sections": [
         {
@@ -1267,15 +1192,29 @@
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "zapadni-medicina",
       "parent": null,
       "annotation": "Zaměřujeme se na bioremodelaci a obnovu kolagenu bez chirurgického zásahu. Využíváme prémiové kolagenové stimulátory Radiesse® či RRS® Long Lasting, hloubkový skinbooster s glycerolem Belotero® Revive i cílenou mezoterapii pro oční okolí (RRS® HA Eyes) a zastavení padání vlasů (XL Hair®).",
-      "annotationLink": "Prohlédnout injekční ošetření →"
+      "annotationLink": "Prohlédnout injekční ošetření →",
+      "priceSummary": null,
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": []
     },
     {
       "name": "Biostimulace a mezoterapie",
       "slug": "mezoterapie-regenerace-pleti",
       "title": null,
+      "subtitle": null,
       "perex": null,
       "sections": [
         {
@@ -2268,285 +2207,371 @@
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": null,
       "parent": "injekcni-aplikace",
       "annotation": "Kolagenové stimulátory Radiesse® a RRS® HA Long Lasting, hloubkový skinbooster Belotero® Revive, mezoterapie očního okolí RRS® HA Eyes, vlasová mezoterapie XL Hair® a léčba podkožního akné.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "od 1.000 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": [
+        {
+          "item": "Radiesse®",
+          "price": "13.000 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "RRS® HA Long Lasting",
+          "price": "6.000 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "RRS® HA Eyes (1,5 ml)",
+          "price": "2.500 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "XL Hair® – vlasová mezoterapie",
+          "price": "dle doporučení",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Mezoterapeutické koktejly (1 ml, dle aplikované látky)",
+          "price": "od 1.000 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        }
+      ]
     },
     {
       "name": "Baby botox",
       "slug": "aplikace-botulotoxinu",
       "title": "Baby botox a jemná relaxace mimiky",
+      "subtitle": null,
       "perex": null,
-      "sections": [
-        {
-          "blockType": "preparation",
-          "name": "Baby botox",
-          "tagline": null,
-          "points": [
-            {
-              "label": "Princip",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Aplikace certifikované látky uvolňující mimické svaly ve velmi nízkých, cílených mikrodávkách (tzv. ",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Baby botox",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": ").",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Účinek",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Na rozdíl od starších metod nezpůsobuje výraz tváře bez mimiky. Pouze jemně zklidňuje hyperaktivní svalová vlákna, díky čemuž se pokožka přirozeně vyhladí a nevznikají trvalé zlomy.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Ideální pro",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Vyhlazení mračivky mezi obočím, horizontálních vrásek na čele a jemných vějířků kolem očí při zachování přirozené hybnosti svalů.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      ],
+      "sections": [],
       "seo": {
         "title": null,
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": "Baby botox",
+        "tagline": null,
+        "points": [
+          {
+            "label": "Princip",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Aplikace certifikované látky uvolňující mimické svaly ve velmi nízkých, cílených mikrodávkách (tzv. ",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      },
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Baby botox",
+                        "format": 1,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      },
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": ").",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Účinek",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Na rozdíl od starších metod nezpůsobuje výraz tváře bez mimiky. Pouze jemně zklidňuje hyperaktivní svalová vlákna, díky čemuž se pokožka přirozeně vyhladí a nevznikají trvalé zlomy.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Ideální pro",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Vyhlazení mračivky mezi obočím, horizontálních vrásek na čele a jemných vějířků kolem očí při zachování přirozené hybnosti svalů.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
       "category": null,
       "parent": "injekcni-aplikace",
       "annotation": "Na rozdíl od starších metod nezpůsobuje výraz tváře bez mimiky. Pouze jemně zklidňuje hyperaktivní svalová vlákna, díky čemuž se pokožka přirozeně vyhladí a nevznikají trvalé zlomy.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "6.900 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": []
     },
     {
       "name": "Modelace rtů",
       "slug": "modelace-rtu",
       "title": "Modelace a hydratace rtů Neauvia®",
+      "subtitle": null,
       "perex": null,
-      "sections": [
-        {
-          "blockType": "preparation",
-          "name": "Neauvia®",
-          "tagline": null,
-          "points": [
-            {
-              "label": "Princip",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Prémiová organická kyselina hyaluronová síťovaná bezpečným polymerem.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Účinek",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Rty získají jemnou plnost, precizní kontury a hloubkovou hydrataci. Zákrok nezpůsobuje nepřirozený „kachní“ efekt – dbáme na harmonii horního a dolního rtu i anatomii vašeho obličeje.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Ideální pro",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Zvýraznění kontur rtů, jemné zvětšení objemu, korekci asymetrie a vyhlazení drobných periorálních vrásek.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      ],
+      "sections": [],
       "seo": {
         "title": null,
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": "Neauvia®",
+        "tagline": null,
+        "points": [
+          {
+            "label": "Princip",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Prémiová organická kyselina hyaluronová síťovaná bezpečným polymerem.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Účinek",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Rty získají jemnou plnost, precizní kontury a hloubkovou hydrataci. Zákrok nezpůsobuje nepřirozený „kachní“ efekt – dbáme na harmonii horního a dolního rtu i anatomii vašeho obličeje.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Ideální pro",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Zvýraznění kontur rtů, jemné zvětšení objemu, korekci asymetrie a vyhlazení drobných periorálních vrásek.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
       "category": null,
       "parent": "injekcni-aplikace",
       "annotation": "Rty získají jemnou plnost, precizní kontury a hloubkovou hydrataci. Zákrok nezpůsobuje nepřirozený „kachní“ efekt – dbáme na harmonii horního a dolního rtu i anatomii vašeho obličeje.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "od 5.900 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": [
+        {
+          "item": "Baby Lips (0,5 ml)",
+          "price": "5.900 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Classic Lips (1 ml)",
+          "price": "7.900 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Exclusive Lips (1 ml, výplň s anestetikem)",
+          "price": "8.600 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        }
+      ]
     },
     {
       "name": "Přístrojová ošetření",
       "slug": "pristrojove-osetreni",
-      "title": "Špičková přístrojová ošetření v Praze: Technologie pro přirozené mládí",
+      "title": "Špičková přístrojová ošetření v Praze",
+      "subtitle": "Technologie pro přirozené mládí",
       "perex": "V Clinic by JuditH sázíme na technologie, které nenahrazují přirozenou strukturu tkáně, ale stimulují kůži k samoozdravné a omlazující aktivitě. Investujeme výhradně do celosvětově certifikovaných originálních přístrojů (zlatých standardů lékařské dermatologie), u kterých je bezpečnost i klinická účinnost podložena desítkami mezinárodních studií.\n\nNaší absolutní vlajkovou lodí je nejmodernější ultrazvukový lifting Ultherapy® Prime, doplněný o precizní mikrojehličkování Dermapen™ 4 a plazmovou mikrochirurgii Plexr®.",
       "sections": [
         {
@@ -2575,15 +2600,29 @@
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "zapadni-medicina",
       "parent": null,
       "annotation": "Věříme zlatým standardům v oboru světové dermatologie. Provádíme originální medicinální mikrojehličkování Dermapen™ 4 pro vyhlazení jizev po akné. Pro zpevnění pleti používáme neinvazivní ultrazvukový lifting Ultherapy® Prime, který je zárukou obnovy kontur obličeje bez operace, a výborné zkušenosti máme s plazmovou mikrochirurgií Plexr® pro bezskalpelové odstranění kožních lézí.",
-      "annotationLink": "Prohlédnout přístrojová ošetření →"
+      "annotationLink": "Prohlédnout přístrojová ošetření →",
+      "priceSummary": null,
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": []
     },
     {
       "name": "Ultherapy® Prime",
       "slug": "ultherapy-prime",
-      "title": "Ultherapy® Prime v Praze: Budoucnost liftingu bez skalpelu a rekonvalescence",
+      "title": "Ultherapy® Prime v Praze",
+      "subtitle": "Budoucnost liftingu bez skalpelu a rekonvalescence",
       "perex": "Zastavte čas s nejpřesnější a nejbezpečnější technologií současné lékařské estetiky. Ultherapy® Prime představuje jediné neinvazivní ošetření s prestižní certifikací americké FDA, které díky mikro-fokusovanému ultrazvuku zpevňuje a pozvedá povadlou pleť ve stejné hloubce, jaké dříve dosahoval pouze chirurgický facelift.",
       "sections": [
         {
@@ -2905,145 +2944,6 @@
         },
         {
           "blockType": "textSection",
-          "heading": "Jak probíhá ošetření v Clinic by JuditH?",
-          "content": {
-            "root": {
-              "type": "root",
-              "version": 1,
-              "format": "",
-              "indent": 0,
-              "direction": "ltr",
-              "children": [
-                {
-                  "type": "list",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Osobní konzultace:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Zhodnotíme elasticitu vaší pleti, určíme vhodné zóny a naplánujeme přesný počet ultrazvukových linií.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 1
-                    },
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Přesné zacílení s DeepSEE™:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Na pokožku naneseme ultrazvukový gel a pomocí sondy promítneme strukturu tkáně na obrazovku.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 2
-                    },
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Aplikace mikropulzů:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Hlavice vysílá cílené tepelné impulzy do hloubky 1,5 mm, 3,0 mm a 4,5 mm. Ošetření trvá 30 až 90 minut dle rozsahu partie.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 3
-                    },
-                    {
-                      "type": "listitem",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Ihned zpět do života:",
-                          "format": 1,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        },
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": " Kůže může být bezprostředně po zákroku lehce narůžovělá, což během 1–2 hodin zcela odezní. Můžete se okamžitě nalíčit a pokračovat v denním programu.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "value": 4
-                    }
-                  ],
-                  "listType": "number",
-                  "tag": "ol",
-                  "start": 1
-                }
-              ]
-            }
-          }
-        },
-        {
-          "blockType": "textSection",
           "heading": "Jaký je rozdíl mezi protokolem Prime a Prime Plus?",
           "content": {
             "root": {
@@ -3328,267 +3228,440 @@
         "description": "Originální Ultherapy® Prime v Praze. Zpevnění kontur a lifting SMAS bez operace a rekonvalescence. Jediné ošetření s FDA a DeepSEE™. Rezervujte si konzultaci.",
         "keywords": "Ultherapy Prime Praha, Ultherapy Praha, neinvazivní lifting obličeje, ultrazvukový lifting Praha, neinvazivní facelift, zpevnění podbradku, lifting obočí bez operace, SMAS lifting Praha"
       },
+      "card": {
+        "points": [
+          {
+            "label": "Osobní konzultace",
+            "text": "Zhodnotíme elasticitu vaší pleti, určíme vhodné zóny a naplánujeme přesný počet ultrazvukových linií."
+          },
+          {
+            "label": "Přesné zacílení s DeepSEE™",
+            "text": "Na pokožku naneseme ultrazvukový gel a pomocí sondy promítneme strukturu tkáně na obrazovku."
+          },
+          {
+            "label": "Aplikace mikropulzů",
+            "text": "Hlavice vysílá cílené tepelné impulzy do hloubky 1,5 mm, 3,0 mm a 4,5 mm. Ošetření trvá 30 až 90 minut dle rozsahu partie."
+          },
+          {
+            "label": "Ihned zpět do života",
+            "text": "Kůže může být bezprostředně po zákroku lehce narůžovělá, což během 1–2 hodin zcela odezní. Můžete se okamžitě nalíčit a pokračovat v denním programu."
+          }
+        ]
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": null,
       "parent": "pristrojove-osetreni",
       "annotation": "Zlatý standard světové estetické medicíny v nové, ještě výkonnější a přesnější generaci.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "od 6.000 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": "30–90 minut",
+      "priceRows": [
+        {
+          "item": "Brow lift",
+          "price": "6.000 Kč",
+          "group": "Prime",
+          "product": "ultherapy-aplikace-na-jednotlive-partie",
+          "variant": "Brow lift"
+        },
+        {
+          "item": "Brow lift a oční okolí",
+          "price": "12.000 Kč",
+          "group": "Prime",
+          "product": "ultherapy-aplikace-na-jednotlive-partie",
+          "variant": "Brow lift a oční okolí"
+        },
+        {
+          "item": "Lower face",
+          "price": "22.000 Kč",
+          "group": "Prime",
+          "product": "ultherapy-aplikace-na-jednotlive-partie",
+          "variant": "Lower face"
+        },
+        {
+          "item": "Horní část krku/podbradek",
+          "price": "15.000 Kč",
+          "group": "Prime",
+          "product": "ultherapy-aplikace-na-jednotlive-partie",
+          "variant": "Horní část krku/podbradek"
+        },
+        {
+          "item": "Facelift (tváře + horní část krku/podbradek)",
+          "price": "35.000 Kč",
+          "group": "Prime",
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Full facelift (facelift s brow liftem)",
+          "price": "40.000 Kč",
+          "group": "Prime",
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Krk",
+          "price": "15.000 Kč",
+          "group": "Prime",
+          "product": "ultherapy-aplikace-na-jednotlive-partie",
+          "variant": "Krk"
+        },
+        {
+          "item": "Dekolt",
+          "price": "17.000 Kč",
+          "group": "Prime",
+          "product": "ultherapy-aplikace-na-jednotlive-partie",
+          "variant": "Dekolt"
+        },
+        {
+          "item": "Brow lift",
+          "price": "9.000 Kč",
+          "group": "Prime Plus",
+          "product": "ultherapy-prime-plus-aplikace-na-jednotlive-partie",
+          "variant": "Brow lift"
+        },
+        {
+          "item": "Brow lift a oční okolí",
+          "price": "18.000 Kč",
+          "group": "Prime Plus",
+          "product": "ultherapy-prime-plus-aplikace-na-jednotlive-partie",
+          "variant": "Brow lift a oční okolí"
+        },
+        {
+          "item": "Lower face",
+          "price": "38.000 Kč",
+          "group": "Prime Plus",
+          "product": "ultherapy-prime-plus-aplikace-na-jednotlive-partie",
+          "variant": "Lower face"
+        },
+        {
+          "item": "Horní část krku/podbradek",
+          "price": "24.000 Kč",
+          "group": "Prime Plus",
+          "product": "ultherapy-prime-plus-aplikace-na-jednotlive-partie",
+          "variant": "Horní část krku/podbradek"
+        },
+        {
+          "item": "Facelift (tváře + horní část krku/podbradek)",
+          "price": "50.000 Kč",
+          "group": "Prime Plus",
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Full facelift (facelift s brow liftem)",
+          "price": "55.000 Kč",
+          "group": "Prime Plus",
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Krk",
+          "price": "22.000 Kč",
+          "group": "Prime Plus",
+          "product": "ultherapy-prime-plus-aplikace-na-jednotlive-partie",
+          "variant": "Krk"
+        },
+        {
+          "item": "Dekolt",
+          "price": "24.000 Kč",
+          "group": "Prime Plus",
+          "product": "ultherapy-prime-plus-aplikace-na-jednotlive-partie",
+          "variant": "Dekolt"
+        }
+      ]
     },
     {
       "name": "Dermapen™ 4",
       "slug": "dermapen-world",
-      "title": "Dermapen™ 4 – Medicinální mikrojehličkování nové generace",
+      "title": "Dermapen™ 4",
+      "subtitle": "Medicinální mikrojehličkování nové generace",
       "perex": "Jediný originální Dermapen určený pro lékařskou léčbu jizev, akné a zkvalitnění struktury pleti.",
-      "sections": [
-        {
-          "blockType": "preparation",
-          "name": "Dermapen™ 4",
-          "tagline": null,
-          "points": [
-            {
-              "label": "Princip ošetření",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Původní patentovaný přístroj Dermapen™ 4 vytváří pomocí mikroskopických jehliček až 1 920 mikrokanálků za sekundu. Tím spouští kaskádu přirozeného hojení a masivní tvorbu kolagenu a elastinu.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Hloubková infuze účinných látek",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Mikroskopickými kanálky vpravujeme hluboko do dermis vysoce koncentrovaná mezoterapeutická séra s kyselinou hyaluronovou, peptidy a antioxidanty, přesně na míru potřebám vaší pleti.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Ideální pro",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Vyhlazení jizviček po akné, stažení rozšířených pórů, zjemnění jemných linek a redukci pigmentových skvrn na obličeji, krku i dekoltu. Pleť je po regeneraci hladká a sjednocená.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      ],
+      "sections": [],
       "seo": {
         "title": null,
         "description": null,
         "keywords": null
+      },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": "Dermapen™ 4",
+        "tagline": null,
+        "points": [
+          {
+            "label": "Princip ošetření",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Původní patentovaný přístroj Dermapen™ 4 vytváří pomocí mikroskopických jehliček až 1 920 mikrokanálků za sekundu. Tím spouští kaskádu přirozeného hojení a masivní tvorbu kolagenu a elastinu.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Hloubková infuze účinných látek",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Mikroskopickými kanálky vpravujeme hluboko do dermis vysoce koncentrovaná mezoterapeutická séra s kyselinou hyaluronovou, peptidy a antioxidanty, přesně na míru potřebám vaší pleti.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Ideální pro",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Vyhlazení jizviček po akné, stažení rozšířených pórů, zjemnění jemných linek a redukci pigmentových skvrn na obličeji, krku i dekoltu. Pleť je po regeneraci hladká a sjednocená.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          }
+        ]
       },
       "category": null,
       "parent": "pristrojove-osetreni",
       "annotation": "Jediný originální Dermapen určený pro lékařskou léčbu jizev, akné a zkvalitnění struktury pleti.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "od 4.100 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": [
+        {
+          "item": "Dermapen™ 4 MG Collection",
+          "price": "od 5.800 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        },
+        {
+          "item": "Dermapen™ 4 Body",
+          "price": "od 4.100 Kč",
+          "group": null,
+          "product": null,
+          "variant": null
+        }
+      ]
     },
     {
       "name": "Plexr®",
       "slug": "plexr",
-      "title": "Plexr® – Plazmové bezkontaktní odstranění výrůstků a lézí",
+      "title": "Plexr®",
+      "subtitle": "Plazmové bezkontaktní odstranění výrůstků a lézí",
       "perex": "Přesná mikrochirurgie čtvrtým skupenstvím hmoty – plazmou.",
-      "sections": [
-        {
-          "blockType": "preparation",
-          "name": "Plexr®",
-          "tagline": null,
-          "points": [
-            {
-              "label": "Princip ošetření",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Přístroj generuje mikroskopický plazmový výboj mezi hrotem aplikátoru a pokožkou. Dochází k tzv. sublimaci (okamžitému odpaření) cílové tkáně, aniž by paprsek pronikal do hlubokých vrstev kůže nebo způsobil krvácení.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Nejšetrnější řešení pro kožní výrůstky",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Plexr® je ideální pro rychlé, bezkrevné a sterilní odstranění fibromů, bradaviček, xantelazmat (tukových polštářků na víčkách) a keratóz i v těch nejjemnějších partiích.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "label": "Výsledek",
-              "text": {
-                "root": {
-                  "type": "root",
-                  "version": 1,
-                  "format": "",
-                  "indent": 0,
-                  "direction": "ltr",
-                  "children": [
-                    {
-                      "type": "paragraph",
-                      "version": 1,
-                      "format": "",
-                      "indent": 0,
-                      "direction": "ltr",
-                      "children": [
-                        {
-                          "type": "text",
-                          "version": 1,
-                          "text": "Zákrok nezanechává jizvy ani nutnost šití. Na místě ošetření vznikne drobný stroupek, který během 5–7 dnů přirozeně odpadne.",
-                          "format": 0,
-                          "detail": 0,
-                          "mode": "normal",
-                          "style": ""
-                        }
-                      ],
-                      "textFormat": 0,
-                      "textStyle": ""
-                    }
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      ],
+      "sections": [],
       "seo": {
         "title": null,
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": "Plexr®",
+        "tagline": null,
+        "points": [
+          {
+            "label": "Princip ošetření",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Přístroj generuje mikroskopický plazmový výboj mezi hrotem aplikátoru a pokožkou. Dochází k tzv. sublimaci (okamžitému odpaření) cílové tkáně, aniž by paprsek pronikal do hlubokých vrstev kůže nebo způsobil krvácení.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Nejšetrnější řešení pro kožní výrůstky",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Plexr® je ideální pro rychlé, bezkrevné a sterilní odstranění fibromů, bradaviček, xantelazmat (tukových polštářků na víčkách) a keratóz i v těch nejjemnějších partiích.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Výsledek",
+            "text": {
+              "root": {
+                "type": "root",
+                "version": 1,
+                "format": "",
+                "indent": 0,
+                "direction": "ltr",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "version": 1,
+                    "format": "",
+                    "indent": 0,
+                    "direction": "ltr",
+                    "children": [
+                      {
+                        "type": "text",
+                        "version": 1,
+                        "text": "Zákrok nezanechává jizvy ani nutnost šití. Na místě ošetření vznikne drobný stroupek, který během 5–7 dnů přirozeně odpadne.",
+                        "format": 0,
+                        "detail": 0,
+                        "mode": "normal",
+                        "style": ""
+                      }
+                    ],
+                    "textFormat": 0,
+                    "textStyle": ""
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
       "category": null,
       "parent": "pristrojove-osetreni",
       "annotation": "Plexr® je ideální pro rychlé, bezkrevné a sterilní odstranění fibromů, bradaviček, xantelazmat (tukových polštářků na víčkách) a keratóz i v těch nejjemnějších partiích.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "od 1.000 Kč / útvar",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": []
     },
     {
       "name": "Plastická chirurgie",
       "slug": "plasticka-chirurgie",
-      "title": "Plastická chirurgie v Praze: Lékařská preciznost s citem pro přirozenost",
+      "title": "Plastická chirurgie v Praze",
+      "subtitle": "Lékařská preciznost s citem pro přirozenost",
       "perex": "Plastická chirurgie v Clinic by JuditH nevytváří uniformní rysy. Vnímáme ji jako špičkové mikrochirurgické řemeslo, jehož cílem je odstranit známky únavy, ulevit od funkčních potíží a navrátit obličeji jeho přirozenou harmonii a svěžest.\n\nChirurgické výkony na naší klinice vede vyhledávaný lékař MUDr. Boris Jegorov. U nás na Clinic by JuditH se zaměřuje na šetrné ambulantní zákroky prováděné v lokální anestezii, které zaručují maximální komfort, bezpečnost a téměř neviditelné zhojení bez nutnosti hospitalizace.",
       "sections": [
         {
@@ -3633,15 +3706,29 @@
         "description": "Ambulantní plastická chirurgie v Praze vedená MUDr. Borisem Jegorovem. Šetrná blefaroplastika horních i dolních víček a kožní excize v lokální anestezii.",
         "keywords": "plastická chirurgie Praha, blefaroplastika Praha, operace očních víček Praha, MUDr. Boris Jegorov, operace horních víček, operace dolních víček, kožní excize Praha, odstranění znamének chirurgicky"
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": "zapadni-medicina",
       "parent": null,
       "annotation": "Zákroky v oblasti obličeje vyžadují mimořádnou chirurgickou preciznost a estetický cit. Plastické a korektivní výkony na naší klinice vede vyhledávaný plastický chirurg MUDr. Boris Jegorov. Specializujeme se na ambulantní blefaroplastiku (korekci horních a dolních očních víček) prováděnou v šetrné lokální anestezii. Precizně vedený mikrořez v záhybu víčka odstraní převislou kůži i unavený pohled, zanechává téměř neviditelnou jizvu a navrací očím otevřený, mladistvý a odpočatý výraz.",
-      "annotationLink": "Více o plastické chirurgii a MUDr. Jegorovovi →"
+      "annotationLink": "Více o plastické chirurgii a MUDr. Jegorovovi →",
+      "priceSummary": null,
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": null,
+      "priceRows": []
     },
     {
       "name": "Blefaroplastika",
       "slug": "blefaroplastika",
-      "title": "Blefaroplastika – Korekce horních a dolních očních víček",
+      "title": "Blefaroplastika",
+      "subtitle": "Korekce horních a dolních očních víček",
       "perex": "Oči jsou ústředním bodem tváře, ale pokožka kolem nich stárne nejrychleji. Převislá kůže horních víček a tukové váčky pod očima nepřidávají pouze unavený a starší výraz, ale často způsobují i pocit tíhy, slzení, pálení a zúžení zorného pole.",
       "sections": [
         {
@@ -3670,15 +3757,29 @@
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": null,
       "parent": "plasticka-chirurgie",
       "annotation": "Ambulantní korekce horních a dolních očních víček v šetrné lokální anestezii. Precizně vedený mikrořez v záhybu víčka odstraní převislou kůži i unavený pohled, zanechává téměř neviditelnou jizvu a navrací očím otevřený, mladistvý a odpočatý výraz.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "17.000 Kč",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": "45–60 minut",
+      "priceRows": []
     },
     {
       "name": "Chirurgická excize",
       "slug": "chirurgicka-excize",
-      "title": "Chirurgické kožní excize (odstranění mateřských znamének a lézí)",
+      "title": "Chirurgické kožní excize",
+      "subtitle": "Odstranění mateřských znamének a lézí",
       "perex": "Bezpečné a precizní chirurgické snesení kožních útvarů, u kterých je žádoucí histologické ověření nebo které vystupují v mechanicky drážděných místech (pod ramínky, v pase, ve vousech).",
       "sections": [
         {
@@ -3707,15 +3808,29 @@
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": null,
       "parent": "plasticka-chirurgie",
       "annotation": "Bezpečné a precizní chirurgické snesení kožních útvarů, u kterých je žádoucí histologické ověření nebo které vystupují v mechanicky drážděných místech (pod ramínky, v pase, ve vousech).",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": "od 2.500 Kč dle rozsahu",
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": "15–20 minut",
+      "priceRows": []
     },
     {
       "name": "Přímý browlift",
       "slug": "primy-brow-lift",
-      "title": "Přímý browlift (chirurgické pozvednutí obočí)",
+      "title": "Přímý browlift",
+      "subtitle": "Chirurgické pozvednutí obočí",
       "perex": "Často bývá problém unaveného očního okolí mylně přisuzován pouze víčkům, ačkoliv je primární příčinou pokleslé obočí.",
       "sections": [
         {
@@ -3768,10 +3883,23 @@
         "description": null,
         "keywords": null
       },
+      "card": {
+        "points": []
+      },
+      "details": {
+        "name": null,
+        "tagline": null,
+        "points": []
+      },
       "category": null,
       "parent": "plasticka-chirurgie",
       "annotation": "Často bývá problém unaveného očního okolí mylně přisuzován pouze víčkům, ačkoliv je primární příčinou pokleslé obočí.",
-      "annotationLink": null
+      "annotationLink": null,
+      "priceSummary": null,
+      "priceProduct": null,
+      "priceVariant": null,
+      "duration": "cca 45 minut",
+      "priceRows": []
     }
   ]
 }

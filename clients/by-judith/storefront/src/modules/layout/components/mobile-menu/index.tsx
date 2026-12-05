@@ -5,7 +5,7 @@ import Image from "next/image"
 import { useTranslations } from "next-intl"
 import React, { useState } from "react"
 
-import type { NavLink, ProcedureCategory } from "content/site"
+import { actionsLink, type NavLink, type ProcedureCategory } from "content/site"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { CopyText, Placeholder } from "@modules/common/components/placeholder"
 import { ButtonLink } from "@modules/design-system"
@@ -110,6 +110,13 @@ export default function MobileMenu({
             <SearchForm countryCode={countryCode} />
             <nav aria-label={t("mainNavigation")} className="mt-2">
               <ul className="divide-y divide-line">
+                {!shopOnly && (
+                  <li>
+                    <LocalizedClientLink href={actionsLink.href} className={rowClasses}>
+                      {actionsLink.label}
+                    </LocalizedClientLink>
+                  </li>
+                )}
                 {!shopOnly && (
                   <li>
                     <Section title={t("procedures")}>

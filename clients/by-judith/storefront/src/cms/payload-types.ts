@@ -414,6 +414,10 @@ export interface Page {
              * Např. herečka a zpěvačka.
              */
             role?: string | null;
+            /**
+             * Malá kulatá fotka vlevo vedle jména, nejlépe čtvercová. Prázdné = počáteční písmeno.
+             */
+            portrait?: (number | null) | Media;
             id?: string | null;
             blockName?: string | null;
             blockType: 'quote';
@@ -461,6 +465,16 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'productRail';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * V řadě v tomto pořadí (přetažením). Produkt, který se v e-shopu neprodává, se nezobrazí.
+             */
+            products: (number | Product)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'selectedProducts';
           }
         | {
             heading?: string | null;
@@ -626,10 +640,17 @@ export interface ProcedureCategory {
   shareLink?: string | null;
   menuDescription?: string | null;
   /**
-   * Prázdné = název v menu.
+   * Krátký, např. Tradiční čínská medicína. Prázdné = název v menu.
    */
   title?: string | null;
+  /**
+   * Menší řádek pod nadpisem, např. Obnova vnitřní rovnováhy a zdraví organismu.
+   */
+  subtitle?: string | null;
   perex?: string | null;
+  /**
+   * Při sdílení odkazu; na stránce kategorie se neukazuje.
+   */
   image?: (number | null) | Media;
   /**
    * Pod obsahem následují procedury kategorie s anotacemi.
@@ -746,10 +767,77 @@ export interface Procedure {
    */
   shareLink?: string | null;
   /**
-   * Prázdné = název v menu.
+   * Krátký, např. Ultherapy® Prime v Praze. Prázdné = název v menu.
    */
   title?: string | null;
+  /**
+   * Menší řádek pod nadpisem, např. Budoucnost liftingu bez skalpelu a rekonvalescence.
+   */
+  subtitle?: string | null;
+  /**
+   * Karta s videem jako akce na úvodní stránce: jak procedura probíhá, v očíslovaných bodech. Tlačítko karty je Text a Odkaz tlačítka níže.
+   */
+  card?: {
+    /**
+     * Malý nadpis nad body. Prázdné = Jak probíhá procedura.
+     */
+    heading?: string | null;
+    /**
+     * Krátký název v odznaku s číslem, pod ním popis, např. Diagnostika z pulzu / Čtení stavu vnitřních orgánových okruhů. Prázdné = zatím zástupné body (jak dlouho trvá, pro koho je, co dělá).
+     */
+    points?:
+      | {
+          /**
+           * Krátký, např. Osobní konzultace
+           */
+          label: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * V pravém sloupci vedle perexu. Prázdné = obrázek procedury, bez něj zatím video z akce Vouchery na celostní diagnostiku a akupunkturu.
+     */
+    video?: (number | null) | Video;
+  };
   perex?: string | null;
+  /**
+   * Box v levém sloupci pod kartou, např. přístroj nebo preparát krátké procedury (Dermapen™ 4): název, podtitul a vlastnosti. Prázdné = box se neukáže.
+   */
+  details?: {
+    /**
+     * Např. Dermapen™ 4
+     */
+    name?: string | null;
+    tagline?: string | null;
+    /**
+     * Např. Princip, Účinek, Ideální pro, Výsledek.
+     */
+    points?:
+      | {
+          label: string;
+          text: {
+            root: {
+              type: string;
+              children: {
+                type: any;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          };
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Na kartě procedury v rozcestníku, při sdílení odkazu a na stránce procedury místo videa, když procedura video nemá.
+   */
   image?: (number | null) | Media;
   sections?:
     | (
@@ -826,6 +914,10 @@ export interface Procedure {
              * Např. herečka a zpěvačka.
              */
             role?: string | null;
+            /**
+             * Malá kulatá fotka vlevo vedle jména, nejlépe čtvercová. Prázdné = počáteční písmeno.
+             */
+            portrait?: (number | null) | Media;
             id?: string | null;
             blockName?: string | null;
             blockType: 'quote';
@@ -874,6 +966,16 @@ export interface Procedure {
             blockName?: string | null;
             blockType: 'productRail';
           }
+        | {
+            heading?: string | null;
+            /**
+             * V řadě v tomto pořadí (přetažením). Produkt, který se v e-shopu neprodává, se nezobrazí.
+             */
+            products: (number | Product)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'selectedProducts';
+          }
       )[]
     | null;
   /**
@@ -890,21 +992,44 @@ export interface Procedure {
    */
   annotationLink?: string | null;
   /**
-   * Např. od 1.000 Kč
+   * Např. od 1.000 Kč. S produktem jen náhrada, když produkt e-shop nenabízí.
    */
   priceSummary?: string | null;
   /**
    * Např. 45 minut
    */
   duration?: string | null;
+  /**
+   * Nepovinné. Zobrazí se cena produktu z e-shopu a odkaz na něj.
+   */
+  priceProduct?: (number | null) | Product;
+  /**
+   * Název varianty v e-shopu, např. Brow lift. Prázdné = nejnižší cena produktu, u více cen „od …“.
+   */
+  priceVariant?: string | null;
   priceRows?:
     | {
         /**
          * Prázdné = cena celé procedury.
          */
         item?: string | null;
-        price: string;
+        /**
+         * S produktem jen náhrada, když produkt e-shop nenabízí.
+         */
+        price?: string | null;
         hidden?: boolean | null;
+        /**
+         * Nepovinné. Zobrazí se cena produktu z e-shopu a odkaz na něj.
+         */
+        product?: (number | null) | Product;
+        /**
+         * Název varianty v e-shopu, např. Brow lift. Prázdné = nejnižší cena produktu, u více cen „od …“.
+         */
+        variant?: string | null;
+        /**
+         * Nepovinné. Řádky jdoucí po sobě se stejnou skupinou mají společný nadpis, např. Ultherapy® Prime Plus.
+         */
+        group?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -1301,6 +1426,7 @@ export interface PagesSelect<T extends boolean = true> {
               text?: T;
               author?: T;
               role?: T;
+              portrait?: T;
               id?: T;
               blockName?: T;
             };
@@ -1345,6 +1471,14 @@ export interface PagesSelect<T extends boolean = true> {
               category?: T;
               limit?: T;
               linkLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        selectedProducts?:
+          | T
+          | {
+              heading?: T;
+              products?: T;
               id?: T;
               blockName?: T;
             };
@@ -1418,6 +1552,7 @@ export interface ProcedureCategoriesSelect<T extends boolean = true> {
   shareLink?: T;
   menuDescription?: T;
   title?: T;
+  subtitle?: T;
   perex?: T;
   image?: T;
   sections?:
@@ -1486,7 +1621,34 @@ export interface ProceduresSelect<T extends boolean = true> {
   parent?: T;
   shareLink?: T;
   title?: T;
+  subtitle?: T;
+  card?:
+    | T
+    | {
+        heading?: T;
+        points?:
+          | T
+          | {
+              label?: T;
+              text?: T;
+              id?: T;
+            };
+        video?: T;
+      };
   perex?: T;
+  details?:
+    | T
+    | {
+        name?: T;
+        tagline?: T;
+        points?:
+          | T
+          | {
+              label?: T;
+              text?: T;
+              id?: T;
+            };
+      };
   image?: T;
   sections?:
     | T
@@ -1537,6 +1699,7 @@ export interface ProceduresSelect<T extends boolean = true> {
               text?: T;
               author?: T;
               role?: T;
+              portrait?: T;
               id?: T;
               blockName?: T;
             };
@@ -1584,6 +1747,14 @@ export interface ProceduresSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        selectedProducts?:
+          | T
+          | {
+              heading?: T;
+              products?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   ctaLabel?: T;
   ctaHref?: T;
@@ -1591,12 +1762,17 @@ export interface ProceduresSelect<T extends boolean = true> {
   annotationLink?: T;
   priceSummary?: T;
   duration?: T;
+  priceProduct?: T;
+  priceVariant?: T;
   priceRows?:
     | T
     | {
         item?: T;
         price?: T;
         hidden?: T;
+        product?: T;
+        variant?: T;
+        group?: T;
         id?: T;
       };
   seo?:

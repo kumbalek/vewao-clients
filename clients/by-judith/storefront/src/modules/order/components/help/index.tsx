@@ -1,14 +1,22 @@
 import { Heading } from "@medusajs/ui"
 import UnderlineLink from "@modules/common/components/interactive-link"
-import React from "react"
+import React, { useId } from "react"
 import { useTranslations } from "next-intl"
 
-const Help = ({ hide }: { hide?: string }) => {
+type HelpProps = {
+  hide?: "service" | "contact"
+  /** Link to O nás too; the page exists only on the full site (#47). */
+  about?: boolean
+}
+
+const Help = ({ hide, about }: HelpProps) => {
   const t = useTranslations("confirm")
+  const headingId = useId()
 
   return (
-    <div className="mt-6">
+    <section className="mt-6" aria-labelledby={headingId}>
       <Heading
+        id={headingId}
         level="h2"
         className="flex flex-col gap-y-3 text-ui-fg-base text-3xl mb-4"
       >
@@ -18,21 +26,26 @@ const Help = ({ hide }: { hide?: string }) => {
         <ul className="gap-y-2 flex flex-col">
           {hide !== "service" && (
             <li>
-              <UnderlineLink href="/content/customer-service">
+              <UnderlineLink href="/customer-service">
                 {t("customerService")}
               </UnderlineLink>
             </li>
           )}
+          {about && (
+            <li>
+              <UnderlineLink href="/o-nas">{t("about")}</UnderlineLink>
+            </li>
+          )}
           {hide !== "contact" && (
             <li>
-              <UnderlineLink href="/content/contact">
+              <UnderlineLink href="/contact">
                 {t("contact")}
               </UnderlineLink>
             </li>
           )}
         </ul>
       </div>
-    </div>
+    </section>
   )
 }
 

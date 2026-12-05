@@ -55,9 +55,9 @@ export default function SiteFooter({
     ...shopCategories.map((c) => ({ label: c.title, href: `/categories/${c.handle}` })),
     { label: t("magazin"), href: "/magazin" },
     { label: t("about"), href: "/o-nas" },
-    { label: t("customerService"), href: "/content/customer-service" },
-    { label: t("shippingPayment"), href: "/content/shipping-and-payment" },
-    { label: t("contact"), href: "/content/contact" },
+    { label: t("customerService"), href: "/customer-service" },
+    { label: t("shippingPayment"), href: "/shipping-and-payment" },
+    { label: t("contact"), href: "/contact" },
   ]
   const quickLinks = shopOnly ? allLinks.filter((link) => !isFullSitePath(link.href)) : allLinks
 

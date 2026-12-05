@@ -4,7 +4,9 @@
  * diamonds, the categories' images (content/dia_*.jpeg), which colour the
  * logo's facets each in a shade of its own. Each facet's colour is the median
  * of the image's pixels inside it, in the order of the facets in
- * public/logo_new.svg (30); the white facet stays clear.
+ * public/logo_new.svg (30); the white facet stays clear. The procedure
+ * pages' headlines take the same colours for their pieces (owner,
+ * 2026-12-05).
  */
 export type Tint = "east" | "herbs" | "west"
 

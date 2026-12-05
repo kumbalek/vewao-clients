@@ -28,7 +28,14 @@ export type ActionOffer = {
 
 /** The card beside the text: an image, or a short muted video. */
 export type ActionMedia =
-  | { kind: "image"; src: string; alt: string }
+  | {
+      kind: "image"
+      src: string
+      alt: string
+      /** Its size in pixels, if known: a box that keeps the image's own shape uses it. */
+      width?: number
+      height?: number
+    }
   | {
       kind: "video"
       src: string
@@ -36,6 +43,9 @@ export type ActionMedia =
       label: string
       /** Shown until the video plays, and instead of it where it does not start by itself. */
       poster?: string
+      /** Its size in pixels, if known (its poster's): its box keeps the video's own shape before it loads. */
+      width?: number
+      height?: number
     }
 
 export type ActionCard = {
@@ -49,9 +59,9 @@ export type ActionCard = {
   offersTitle?: string
   offers: ActionOffer[]
   note?: string
-  /** A shop path without the country code, or an https:// address. */
-  href: string
-  cta: string
+  /** A shop path without the country code, or an https:// address; without it and `cta`, no button. */
+  href?: string
+  cta?: string
   media: ActionMedia | null
 }
 
@@ -124,10 +134,13 @@ const present = <T,>(element: T | null): element is T => element !== null
 export default function ActionCards({
   cards,
   labels,
+  id,
   className,
 }: {
   cards: ActionCard[]
   labels: ActionCardsLabels
+  /** The section's id, for links to it (the menu's Akce). */
+  id?: string
   /** The section's place on its page, e.g. its margin. */
   className?: string
 }) {
@@ -332,7 +345,7 @@ export default function ActionCards({
   const pairTail = (pair: number) => `${(lastPair - pair) * PAIR_STEP}px`
 
   return (
-    <section aria-labelledby={headingId} className={className} data-testid="action-cards">
+    <section id={id} aria-labelledby={headingId} className={className} data-testid="action-cards">
       <h2 id={headingId} className="sr-only">
         {labels.section}
       </h2>
@@ -481,79 +494,7 @@ export default function ActionCards({
                         className="flex min-h-0 flex-1 flex-col"
                         data-testid="action-card-text"
                       >
-                        {card.brand && (
-                          <p className="text-xs uppercase tracking-[0.2em]">
-                            {card.brand}
-                          </p>
-                        )}
-                        <Heading
-                          level={3}
-                          size="xl"
-                          className="mt-3 text-balance text-2xl small:text-5xl"
-                        >
-                          {card.title}
-                        </Heading>
-                        {card.lead.length > 0 && steps < 4 && (
-                          <div className="mt-5 flex flex-col gap-3 text-sm small:text-base">
-                            {(steps >= 2
-                              ? card.lead.slice(0, 1)
-                              : card.lead
-                            ).map((paragraph, at) => (
-                              <p key={at}>{paragraph}</p>
-                            ))}
-                          </div>
-                        )}
-                        {card.offersTitle && steps < 3 && (
-                          <p className="mt-5 text-xs uppercase tracking-[0.15em]">
-                            {card.offersTitle}
-                          </p>
-                        )}
-                        {card.offers.length > 0 && (
-                          <ul className="mt-4 flex flex-col gap-4">
-                            {card.offers.map((offer, at) => {
-                              const priced = Boolean(offer.now)
-                              return (
-                                <li key={at}>
-                                  <p className="text-sm small:text-base">
-                                    <span className="small:text-lg">
-                                      {offer.name}
-                                    </span>
-                                    {offer.tag && (
-                                      <span className="ml-2 inline-block rounded-full bg-ink px-2.5 py-0.5 align-middle text-xs text-white">
-                                        {offer.tag}
-                                      </span>
-                                    )}
-                                    {!priced && offer.text && (
-                                      <>: {offer.text}</>
-                                    )}
-                                  </p>
-                                  {priced && offer.text && steps < 1 && (
-                                    <p className="mt-1 text-sm">{offer.text}</p>
-                                  )}
-                                  {priced && (
-                                    <p className="mt-1 text-sm">
-                                      {offer.detail && (
-                                        <span>{offer.detail} · </span>
-                                      )}
-                                      {offer.was && (
-                                        <s className="mr-2">{offer.was}</s>
-                                      )}
-                                      <span className="text-base">
-                                        {offer.now}
-                                      </span>
-                                    </p>
-                                  )}
-                                </li>
-                              )
-                            })}
-                          </ul>
-                        )}
-                        {card.note && steps < 3 && (
-                          <p className="mt-4 text-sm">{card.note}</p>
-                        )}
-                        <div className="mt-auto pt-6">
-                          <ButtonLink href={card.href}>{card.cta}</ButtonLink>
-                        </div>
+                        <ActionCardBody card={card} steps={steps} />
                       </div>
                     </div>
                   </div>
@@ -584,6 +525,95 @@ export default function ActionCards({
 }
 
 /**
+ * A text card's content: brand, title, lead, offers, note and the button at
+ * the bottom; `steps` leaves out what does not fit (MOST_LEFT_OUT). Its parts
+ * are the children of the caller's flex column.
+ */
+export function ActionCardBody({ card, steps = 0 }: { card: ActionCard; steps?: number }) {
+  return (
+    <>
+      {card.brand && (
+        <p className="text-xs uppercase tracking-[0.2em]">
+          {card.brand}
+        </p>
+      )}
+      <Heading
+        level={3}
+        size="xl"
+        className="mt-3 text-balance text-2xl small:text-5xl"
+      >
+        {card.title}
+      </Heading>
+      {card.lead.length > 0 && steps < 4 && (
+        <div className="mt-5 flex flex-col gap-3 text-sm small:text-base">
+          {(steps >= 2
+            ? card.lead.slice(0, 1)
+            : card.lead
+          ).map((paragraph, at) => (
+            <p key={at}>{paragraph}</p>
+          ))}
+        </div>
+      )}
+      {card.offersTitle && steps < 3 && (
+        <p className="mt-5 text-xs uppercase tracking-[0.15em]">
+          {card.offersTitle}
+        </p>
+      )}
+      {card.offers.length > 0 && (
+        <ul className="mt-4 flex flex-col gap-4">
+          {card.offers.map((offer, at) => {
+            const priced = Boolean(offer.now)
+            return (
+              <li key={at}>
+                <p className="text-sm small:text-base">
+                  <span className="small:text-lg">
+                    {offer.name}
+                  </span>
+                  {offer.tag && (
+                    <span className="ml-2 inline-block rounded-full bg-ink px-2.5 py-0.5 align-middle text-xs text-white">
+                      {offer.tag}
+                    </span>
+                  )}
+                  {!priced && offer.text && (
+                    <>: {offer.text}</>
+                  )}
+                </p>
+                {priced && offer.text && steps < 1 && (
+                  <p className="mt-1 text-sm">{offer.text}</p>
+                )}
+                {priced && (
+                  <p className="mt-1 text-sm">
+                    {offer.detail && (
+                      <span>{offer.detail} · </span>
+                    )}
+                    {offer.was && (
+                      <s className="mr-2">{offer.was}</s>
+                    )}
+                    <span className="text-base">
+                      {offer.now}
+                    </span>
+                  </p>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {card.note && steps < 3 && (
+        <p className="mt-4 text-sm">{card.note}</p>
+      )}
+      {card.href && card.cta && (
+        <div className="mt-auto pt-6">
+          <ButtonLink href={card.href} data-testid="action-card-cta">
+            {card.cta}
+          </ButtonLink>
+        </div>
+      )}
+    </>
+  )
+}
+
+/**
  * Resolves once an image has loaded, or a video's poster (what shows until it
  * plays); also when either fails, so that the stack shows anyway.
  */
@@ -601,12 +631,12 @@ function mediaLoaded(element: HTMLImageElement | HTMLVideoElement) {
  * stop it (WCAG 2.2.2: motion longer than five seconds). With reduced motion
  * it waits for the button; until it plays, its poster shows.
  */
-function ActionVideo({
+export function ActionVideo({
   media,
   labels,
 }: {
   media: Extract<ActionMedia, { kind: "video" }>
-  labels: ActionCardsLabels
+  labels: Pick<ActionCardsLabels, "pauseVideo" | "playVideo">
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   // The visitor's choice by the button; until then reduced motion decides.
