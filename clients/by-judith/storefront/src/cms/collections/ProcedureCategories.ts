@@ -31,9 +31,22 @@ export const ProcedureCategories: CollectionConfig = {
           label: 'Obsah',
           fields: [
             { name: 'menuDescription', label: 'Krátký popis v menu', type: 'textarea' },
-            { name: 'title', label: 'Nadpis stránky (H1)', type: 'text', admin: { description: 'Prázdné = název v menu.' } },
+            { name: 'title', label: 'Nadpis stránky (H1)', type: 'text', admin: { description: 'Krátký, např. Tradiční čínská medicína. Prázdné = název v menu.' } },
+            // The long H1 sentences split in two, as the procedures' (owner, 2026-12-05).
+            {
+              name: 'subtitle',
+              label: 'Podnadpis',
+              type: 'text',
+              admin: { description: 'Menší řádek pod nadpisem, např. Obnova vnitřní rovnováhy a zdraví organismu.' },
+            },
             { name: 'perex', label: 'Perex', type: 'textarea' },
-            { name: 'image', label: 'Obrázek', type: 'upload', relationTo: 'media' },
+            {
+              name: 'image',
+              label: 'Obrázek',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: 'Při sdílení odkazu; na stránce kategorie se neukazuje.' },
+            },
             {
               name: 'sections',
               label: 'Obsah stránky',

@@ -1,4 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
+import { clx } from "@medusajs/ui"
 import { getTranslations } from "next-intl/server"
 
 import { listMenuCategories } from "@lib/data/categories"
@@ -27,12 +28,18 @@ const BESTSELLERS = [
  * shop's product cards with a "Bestseller" badge, four columns from 1024px,
  * two on tablets, one under another on phones. A product that is not
  * published or cannot be loaded is left out; with no categories and no
- * products, no section.
+ * products, no section. Ceník shows it too, under its price list, with a
+ * line of text above it (owner, 2026-12-05, #128).
  */
 export default async function HomeShop({
   countryCode,
+  className,
+  intro,
 }: {
   countryCode: string
+  className?: string
+  /** A sentence above the categories; the home page has none. */
+  intro?: string
 }) {
   const region = await getRegion(countryCode)
   if (!region) return null
@@ -55,13 +62,18 @@ export default async function HomeShop({
   return (
     <section
       aria-labelledby="home-shop-heading"
-      className="content-container max-w-7xl py-12 small:py-24"
+      className={clx("content-container max-w-7xl py-12 small:py-24", className)}
       data-testid="home-shop"
     >
       {/* No visible headline on the home page (owner, 2026-12-02); its name for screen readers. */}
       <h2 id="home-shop-heading" className="sr-only">
         {t("heading")}
       </h2>
+      {intro && (
+        <p className="mx-auto mb-10 max-w-2xl text-center text-lg text-ink-subtle [text-wrap:balance] small:mb-12" data-testid="home-shop-intro">
+          {intro}
+        </p>
+      )}
       {categories.length > 0 && (
         // The Shop menu's boxes, top-level categories only: here their
         // subcategories would push the products down on hover.

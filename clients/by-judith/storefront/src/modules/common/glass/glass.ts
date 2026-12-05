@@ -113,6 +113,24 @@ export function glassMaterial(): THREE.MeshPhysicalMaterial {
   })
 }
 
+/**
+ * The glass colour through which a piece shows `colour`: the light passes the
+ * glass twice, its back faces and its front, and takes the colour each time,
+ * so each gets the square root.
+ */
+export function glassColour(
+  colour: string,
+  target: THREE.Color = new THREE.Color()
+): THREE.Color {
+  const { r, g, b } = target.set(colour)
+  return target.setRGB(
+    Math.sqrt(r),
+    Math.sqrt(g),
+    Math.sqrt(b),
+    THREE.LinearSRGBColorSpace
+  )
+}
+
 /** A faint cool fill from the lower left keeps the shadow side's colour; a warm rim from behind lights the bevels. */
 export function studioLights(): THREE.DirectionalLight[] {
   const fill = new THREE.DirectionalLight(0xdfe8ff, 0.22)

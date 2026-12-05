@@ -218,7 +218,8 @@
     "pendingUnknown": "Vaše platba čeká na ověření, o stavu objednávky Vás informujeme e-mailem.",
     "needHelp": "Potřebujete pomoc?",
     "contact": "Kontakt",
-    "customerService": "Zákaznická podpora"
+    "customerService": "Zákaznická podpora",
+    "about": "O nás"
   },
   "menu": {
     "cart": "Košík",
@@ -292,12 +293,12 @@
     "accountLabel": "Můj účet",
     "quickLinks": "Rychlé odkazy",
     "contactAndHours": "Kontakt a otevírací doba",
-    "newsletter": "Newsletter",
+    "newsletter": "Magazín",
     "customerService": "Zákaznická podpora",
     "contact": "Kontakt",
     "magazin": "Magazín",
     "about": "O nás",
-    "copyright": "© {year} Clinic by JuditH",
+    "copyright": "© {year} By Judith",
     "shippingPayment": "Doprava a platba",
     "paymentMethods": "Podporované platební metody: Comgate, Visa, Mastercard, Google Pay a Apple Pay"
   },
@@ -324,8 +325,7 @@
   "about": {
     "title": "O nás",
     "description": "Beauty Body Clinic – klinika čínské a estetické medicíny Judity Halvové.",
-    "team": "Náš tým",
-    "readMore": "Celý medailonek"
+    "team": "Náš tým"
   },
   "procedures": {
     "home": "Hlavní stránka",
@@ -334,12 +334,25 @@
     "price": "Cena",
     "duration": "Délka",
     "priceList": "Ceník",
+    "vouchers": "Zakoupit poukaz",
+    "voucherOf": "Poukaz {index} z {total}",
+    "previousVoucher": "Předchozí poukaz",
+    "nextVoucher": "Další poukaz",
+    "fullPriceList": "Celý ceník",
     "faq": "Nejčastější otázky a odpovědi",
     "benefits": "Přínosy",
     "expect": "Co očekávat",
     "therapist": "Terapeut",
     "related": "Související procedury",
-    "empty": "V této kategorii zatím nejsou žádné procedury."
+    "empty": "V této kategorii zatím nejsou žádné procedury.",
+    "card": {
+      "heading": "Jak probíhá procedura",
+      "placeholders": [
+        { "label": "Jak dlouho trvá", "text": "Délka ošetření a počet sezení – doplníme." },
+        { "label": "Pro koho je", "text": "Komu procedura pomůže a s jakými potížemi – doplníme." },
+        { "label": "Co dělá", "text": "Co procedura dělá a jaký výsledek můžete čekat – doplníme." }
+      ]
+    }
   },
   "search": {
     "title": "Výsledky hledání „{query}“",
@@ -430,20 +443,21 @@
   "newsletter": {
     "text": "Nové články z magazínu, novinky z kliniky a akce e-mailem.",
     "emailLabel": "Váš e-mail",
-    "fieldLabel": "Adresa pro novinky",
+    "fieldLabel": "Adresa pro magazín",
     "submit": "Odebírat",
-    "consent": "Odesláním souhlasíte se zasíláním novinek e-mailem. Odhlásit se můžete v každém e-mailu. Více v",
+    "consent": "Odesláním souhlasíte se zasíláním magazínu e-mailem. Odhlásit se můžete v každém e-mailu. Více v",
     "privacy": "Zásadách ochrany osobních údajů",
+    "consentInfo": "Informace o odběru",
     "sent": "Děkujeme! Poslali jsme vám e-mail. Odběr prosím potvrďte kliknutím na odkaz v něm.",
     "invalid": "Zadejte prosím platný e-mail.",
     "error": "Přihlášení k odběru se nepodařilo. Zkuste to prosím znovu.",
-    "confirmTitle": "Potvrzení odběru novinek",
-    "confirmText": "Potvrďte prosím, že chcete dostávat naše novinky e-mailem.",
+    "confirmTitle": "Potvrzení odběru Magazínu",
+    "confirmText": "Potvrďte prosím, že chcete dostávat náš magazín e-mailem.",
     "confirmButton": "Potvrdit odběr",
-    "confirmed": "Hotovo, odběr novinek je potvrzený. Děkujeme!",
+    "confirmed": "Hotovo, odběr magazínu je potvrzený. Děkujeme!",
     "confirmInvalid": "Odkaz je neplatný nebo vypršel. Přihlaste se k odběru prosím znovu.",
     "toHome": "Zpět na úvodní stránku",
-    "registerCheckbox": "Chci odebírat novinky"
+    "registerCheckbox": "Chci odebírat magazín"
   },
   "diamondHero": {
     "label": "Naše nabídka",
@@ -474,5 +488,16 @@
     "categories": "Kategorie",
     "bestsellers": "Bestsellery",
     "bestseller": "Bestseller"
+  },
+  "homeMagazine": {
+    "heading": "Magazín",
+    "read": "Číst celý rozhovor",
+    "topics": "Témata"
+  },
+  "homeNewsletter": {
+    "title": "Odebírejte Magazín",
+    "interviews": "Rozhovory se zajímavými lidmi, kteří navštěvují naši kliniku",
+    "noAds": "Žádná zbytečná reklama, jen to, co vás zajímá",
+    "allInterviews": "Nebo si přečtěte všechny rozhovory zde"
   }
 }

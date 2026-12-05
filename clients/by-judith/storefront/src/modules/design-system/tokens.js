@@ -36,11 +36,15 @@ const colors = {
   greige: "#CAC8B6", // scrollbar thumb, quiet fills
   sand: {
     light: "#F5EBD7", // light end of the hero glow
-    DEFAULT: "#EBD2B4", // warm end of the hero glow
+    DEFAULT: "#EBD2B4", // warm end of the hero glow; Východní medicína's procedure cards
   },
+  // Západní medicína's procedure cards (owner, 2026-12-05): line's colour as a fill.
+  linen: "#E3DDC9",
   // The warm near-black backdrop of the doctor's clips (home, #106), so a
   // section around them reads as the same studio. White text 17.1:1.
   studio: "#1E1B17",
+  // The home page's newsletter band (owner, 2026-12-04, #123). White text 5.5:1.
+  terracotta: "#965A40",
   // Status.
   danger: "#E11D48", // 4.7:1: errors, required markers
   success: "#15803D", // 5.0:1: confirmations

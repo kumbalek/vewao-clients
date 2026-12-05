@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react"
 
 import { contact } from "content/site"
+import { PRIVATE_QUERY_PARAMS } from "@lib/consent"
 import {
   submitWithdrawal,
   type WithdrawalInput,
@@ -17,7 +18,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const dateTime = new Intl.DateTimeFormat("cs-CZ", {
   dateStyle: "long",
-  timeStyle: "medium",
+  timeStyle: "short",
   timeZone: "Europe/Prague",
 })
 
@@ -90,6 +91,15 @@ export default function WithdrawalForm({ initial }: { initial?: Partial<Withdraw
   const [receipt, setReceipt] = useState<WithdrawalReceipt | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const firstRender = useRef(true)
+
+  // The e-mail's link brings the name and e-mail in the query (#124): they are
+  // in the form now and need not stay in the address bar, history or a shared link.
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (!PRIVATE_QUERY_PARAMS.some((name) => url.searchParams.has(name))) return
+    for (const name of PRIVATE_QUERY_PARAMS) url.searchParams.delete(name)
+    window.history.replaceState(null, "", url)
+  }, [])
 
   useEffect(() => {
     if (firstRender.current) {

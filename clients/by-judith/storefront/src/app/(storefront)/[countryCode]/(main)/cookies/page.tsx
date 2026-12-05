@@ -131,7 +131,7 @@ export default function CookiesPage() {
 
         <Text size="sm" tone="subtle">
           Více o zpracování osobních údajů najdete v{" "}
-          <LocalizedClientLink href="/content/privacy-policy" className="underline hover:text-ink">
+          <LocalizedClientLink href="/privacy-policy" className="underline hover:text-ink">
             zásadách ochrany osobních údajů
           </LocalizedClientLink>
           . Dotazy posílejte na {contact.email}.

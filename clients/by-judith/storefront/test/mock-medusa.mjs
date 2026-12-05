@@ -130,13 +130,7 @@ const clinic = {
     { slug: "mgr-testovaci-terapeutka", title: "Mgr. Testovací Terapeutka", body: "První odstavec medailonku.\n\nDruhý odstavec medailonku.", metadata: { ...photo, role: "terapeutka", image_alt: "Testovací terapeutka", poradi: 1 } },
   ]
 }
-// Editors' news (seed/setup-novinky.ts): pinned, expired and open-ended.
-const novinky = [
-  { slug: "nova-procedura", title: "Nová procedura v nabídce", body: null, metadata: { perex: "Nově nabízíme testovací proceduru.", odkaz: "/testovaci-procedura", poradi: 1 } },
-  { slug: "stara-akce", title: "Skončená akce", body: null, metadata: { perex: "Už neplatí.", platnost_do: "2020-01-31" } },
-  { slug: "podzimni-sleva", title: "Podzimní sleva", body: null, metadata: { perex: "Sleva na vybrané služby.", odkaz: "https://example.com/akce", platnost_do: "2099-12-31" } },
-]
-const contentCollections = { ...clinic, novinky }
+const contentCollections = { ...clinic }
 for (const [slug, items] of Object.entries(contentCollections)) {
   items.forEach((item, i) => Object.assign(item, {
     id: item.id ?? `ci_${slug}_${i}`, tags: item.tags ?? [], status: "published", published_at: null,

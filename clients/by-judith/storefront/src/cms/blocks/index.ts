@@ -55,6 +55,14 @@ export const Quote: Block = {
     { name: 'text', label: 'Citace', type: 'textarea', required: true },
     { name: 'author', label: 'Autor', type: 'text', required: true },
     { name: 'role', label: 'Kdo to je', type: 'text', admin: { description: 'Např. herečka a zpěvačka.' } },
+    // A small round portrait beside the name (owner, 2026-12-05).
+    {
+      name: 'portrait',
+      label: 'Portrét',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Malá kulatá fotka vlevo vedle jména, nejlépe čtvercová. Prázdné = počáteční písmeno.' },
+    },
   ],
 }
 
@@ -118,6 +126,24 @@ export const ProductRail: Block = {
   ],
 }
 
+/** Products an editor picks from the shop's, in their order: one row that scrolls sideways (owner, 2026-12-05). */
+export const SelectedProducts: Block = {
+  slug: 'selectedProducts',
+  labels: { singular: 'Vybrané produkty', plural: 'Vybrané produkty' },
+  fields: [
+    { name: 'heading', label: 'Nadpis (H2)', type: 'text' },
+    {
+      name: 'products',
+      label: 'Produkty',
+      type: 'relationship',
+      relationTo: 'products',
+      hasMany: true,
+      required: true,
+      admin: { description: 'V řadě v tomto pořadí (přetažením). Produkt, který se v e-shopu neprodává, se nezobrazí.' },
+    },
+  ],
+}
+
 /** A closing call to action: heading, text and one button. */
 export const CtaBand: Block = {
   slug: 'ctaBand',
@@ -126,8 +152,8 @@ export const CtaBand: Block = {
     { name: 'heading', label: 'Nadpis (H2)', type: 'text', required: true },
     { name: 'text', label: 'Text', type: 'textarea' },
     { name: 'buttonLabel', label: 'Text tlačítka', type: 'text', required: true },
-    { name: 'buttonHref', label: 'Odkaz (např. /content/contact)', type: 'text', required: true },
+    { name: 'buttonHref', label: 'Odkaz (např. /contact)', type: 'text', required: true },
   ],
 }
 
-export const pageBlocks = [Hero, RichText, Quote, ComparisonTable, ProductFeature, ProductRail, NewsList, CtaBand]
+export const pageBlocks = [Hero, RichText, Quote, ComparisonTable, ProductFeature, ProductRail, SelectedProducts, NewsList, CtaBand]

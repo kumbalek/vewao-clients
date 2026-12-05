@@ -1,15 +1,17 @@
-import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
-import type { CategoryBranch } from "@lib/util/procedures"
+import { categoryTint, type CategoryBranch } from "@lib/util/procedures"
 import EditLink from "@modules/cms/components/edit-link"
+import ClinicHeading from "@modules/clinic/components/clinic-heading"
 import ProcedureCard from "@modules/clinic/components/procedure-card"
 import ProcedureSections from "@modules/clinic/components/procedure-sections"
-import { Heading, MediaFrame, Section, Text } from "@modules/design-system"
+import { Heading, Section, Text } from "@modules/design-system"
 
 /**
  * A procedure category, Východní or Západní medicína (wireframe 02): its
- * introduction and sections, then its procedures with their annotations.
+ * title, subtitle and perex as a procedure's (owner, 2026-12-05), its
+ * sections, then its procedures with their annotations. Its image is for
+ * sharing only.
  */
 export default async function ProcedureCategoryTemplate({
   branch,
@@ -24,33 +26,21 @@ export default async function ProcedureCategoryTemplate({
 
   return (
     <>
-      <Section spacing="lg">
-        <div className="grid items-center gap-10 small:grid-cols-[3fr_2fr] small:gap-16">
-          <div className="flex flex-col items-start gap-6">
-            <Heading level={1} size="display">
-              {category.title}
-            </Heading>
-            {edit && <EditLink collection="procedure-categories" id={category.id} label={`Upravit kategorii ${category.name}`} />}
-            {category.perex && <Text size="lead">{category.perex}</Text>}
+      <Section spacing="md">
+        <ClinicHeading title={category.title} subtitle={category.subtitle} perex={category.perex} tint={categoryTint(category)} />
+        {edit && (
+          <div className="mt-6 flex justify-center">
+            <EditLink collection="procedure-categories" id={category.id} label={`Upravit kategorii ${category.name}`} />
           </div>
-          {category.image && (
-            <MediaFrame ratio="portrait" className="mx-auto w-full max-w-md">
-              <Image
-                src={category.image.url}
-                alt={category.image.alt ?? ""}
-                fill
-                priority
-                sizes="(min-width: 1024px) 450px, 100vw"
-                className="object-cover"
-              />
-            </MediaFrame>
-          )}
-        </div>
+        )}
       </Section>
 
+      {/* The perex's column, as on a procedure. */}
       {category.sections.length > 0 && (
-        <Section spacing="md" width="text" className="pt-0 small:pt-0">
-          <ProcedureSections sections={category.sections} />
+        <Section spacing="md" className="pt-0 small:pt-0">
+          <div className="mx-auto max-w-3xl">
+            <ProcedureSections sections={category.sections} />
+          </div>
         </Section>
       )}
 

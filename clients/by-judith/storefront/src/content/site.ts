@@ -47,27 +47,39 @@ export type ProcedureCategory = {
 }
 
 /** Pages of the full site, hidden while only the e-shop is live (SITE_MODE=shop, #47). */
-export const fullSitePaths = ["/magazin", "/cenik", "/novinky", "/o-nas"]
+export const fullSitePaths = ["/magazin", "/cenik", "/o-nas"]
 export const isFullSitePath = (href?: string) =>
   !!href && fullSitePaths.some((path) => href === path || href.startsWith(`${path}/`))
 
-/** Top-level navigation after the two menus (Procedury, Shop). */
+/** The home page's action cards (Úvodní stránka → Akce), the target of `actionsLink`. */
+export const homeActionsId = "akce"
+
+/**
+ * First in the navigation, before the two menus (owner, 2026-12-05): the
+ * action cards on the home page. Full site only; the e-shop's front page
+ * has no actions.
+ */
+export const actionsLink = { label: "Akce", href: `#${homeActionsId}` } satisfies NavLink
+
+/**
+ * Top-level navigation after the two menus (Procedury, Shop). Novinky a slevy
+ * and its page are gone; Akce took their place (owner, 2026-12-05).
+ */
 export const navigationLinks: NavLink[] = [
   { label: "Magazín", href: "/magazin" },
   { label: "Ceník", href: "/cenik" },
-  { label: "Novinky a slevy", href: "/novinky" },
-  { label: "Kontakt", href: "/content/contact" },
+  { label: "Kontakt", href: "/contact" },
 ]
 
 export const footer = {
   about: pending("krátký popis značky a kliniky") as Copy,
   social: pending("odkazy na sociální sítě") as Copy,
   legal: [
-    { label: "Ochrana osobních údajů", href: "/content/privacy-policy" },
-    { label: "Obchodní podmínky", href: "/content/terms-of-use" },
+    { label: "Ochrana osobních údajů", href: "/privacy-policy" },
+    { label: "Obchodní podmínky", href: "/terms-of-use" },
     // The withdrawal function must stay easy to find on every page (§ 1830a).
     { label: "Odstoupit od smlouvy", href: "/odstoupeni-od-smlouvy" },
-    { label: "Cookies", href: "/content/cookies" },
+    { label: "Cookies", href: "/cookies" },
   ] satisfies NavLink[],
 }
 

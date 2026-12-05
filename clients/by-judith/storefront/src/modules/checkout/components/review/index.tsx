@@ -48,7 +48,7 @@ const Review = ({ cart, isPickup }: { cart: any; isPickup: boolean }) => {
                 <Text className="txt-medium-plus text-ui-fg-base mb-1 max-w-64">
                   {t("agreeText")}
                 </Text>
-                <InteractiveLink newTab={true} href="/content/terms-of-use">
+                <InteractiveLink newTab={true} href="/terms-of-use">
                   {t("agreeLink")}
                 </InteractiveLink>
               </div>

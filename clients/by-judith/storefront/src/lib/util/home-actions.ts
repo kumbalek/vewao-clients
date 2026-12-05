@@ -4,7 +4,7 @@ import type {
   ActionOffer,
 } from "@modules/common/components/action-cards"
 
-type Upload = { url?: string | null; alt?: string | null }
+type Upload = { url?: string | null; alt?: string | null; width?: number | null; height?: number | null }
 
 /** A home page action as Payload gives it (Úvodní stránka → Akce), its uploads populated or not. */
 export type HomeActionDoc = {
@@ -29,7 +29,7 @@ export type HomeActionDoc = {
   ctaLabel: string
   ctaHref: string
   image?: Upload | number | null
-  video?: (Upload & { poster?: Upload | number | null }) | number | null
+  video?: VideoUpload | number | null
   sales?: string[] | null
 }
 
@@ -58,21 +58,33 @@ export function isActionRunning(
   return !codes.length || codes.some((code) => running.has(code))
 }
 
+export type VideoUpload = Upload & { poster?: Upload | number | null }
+
+/** A video upload as a card's media, its poster if that was populated; null without a file. */
+export function videoMedia(
+  upload: VideoUpload | number | null | undefined,
+  fileSrc: (url: string) => string
+): ActionMedia | null {
+  const video = populated(upload)
+  if (!video) return null
+  const poster = populated(video.poster ?? null)
+  return {
+    kind: "video",
+    src: fileSrc(video.url),
+    label: video.alt?.trim() ?? "",
+    poster: poster ? fileSrc(poster.url) : undefined,
+    // The poster is a frame of the video: its size is the video's.
+    ...(poster?.width && poster.height ? { width: poster.width, height: poster.height } : {}),
+  }
+}
+
 /** The card's media: its video if it has one, else its image. */
 function actionMedia(
   doc: HomeActionDoc,
   fileSrc: (url: string) => string
 ): ActionMedia | null {
-  const video = populated(doc.video)
-  if (video) {
-    const poster = populated(video.poster ?? null)
-    return {
-      kind: "video",
-      src: fileSrc(video.url),
-      label: video.alt?.trim() ?? "",
-      poster: poster ? fileSrc(poster.url) : undefined,
-    }
-  }
+  const video = videoMedia(doc.video, fileSrc)
+  if (video) return video
   const image = populated(doc.image)
   return image
     ? { kind: "image", src: fileSrc(image.url), alt: image.alt?.trim() ?? "" }

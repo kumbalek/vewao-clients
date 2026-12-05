@@ -28,7 +28,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   const entry = page.kind === "category" ? page.branch.category : page.procedure
-  const title = entry.seo.title || entry.title
+  // Without a meta title, the page's heading and its subtitle.
+  const heading = entry.subtitle ? `${entry.title} – ${entry.subtitle}` : entry.title
+  const title = entry.seo.title || heading
   const description = entry.seo.description || (entry.perex ? clip(entry.perex, 160) : undefined)
   return {
     title,
@@ -46,7 +48,7 @@ export default async function FlatPage(props: Props) {
   const path = `/${countryCode}/${slug}`
   // A signed CMS preview of this page shows its latest draft.
   const grant = await previewGrantFor(path)
-  const page = isShopOnly() ? null : await getProcedurePage(slug, Boolean(grant))
+  const page = isShopOnly() ? null : await getProcedurePage(slug, Boolean(grant), countryCode)
   if (!page) {
     const cmsPage = await getCmsPage(slug, Boolean(grant)).catch(() => null)
     if (!cmsPage) notFound()

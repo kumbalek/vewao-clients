@@ -81,6 +81,12 @@ test("a video replaces the image, with its poster when it has one", () => {
     homeActionCard({ ...doc, video: { url: "https://shop.test/api/videos/file/u.mp4", alt: "Ošetření", poster: 9 } }, src).media,
     { kind: "video", src: "/api/videos/file/u.mp4", label: "Ošetření", poster: undefined }
   )
+  // The poster's size is the video's: its box keeps the video's shape.
+  const poster = { url: "https://shop.test/api/media/file/p.jpg", width: 720, height: 1280 }
+  assert.deepEqual(
+    homeActionCard({ ...doc, video: { url: "https://shop.test/api/videos/file/u.mp4", alt: "Ošetření", poster } }, src).media,
+    { kind: "video", src: "/api/videos/file/u.mp4", label: "Ošetření", poster: "/api/media/file/p.jpg", width: 720, height: 1280 }
+  )
 })
 
 test("a badge shows with its text, its gift only when chosen", () => {

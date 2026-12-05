@@ -1,20 +1,38 @@
 import { clx } from "@medusajs/ui"
-import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
+import { getProcedureMedia, getVoucherProducts } from "@lib/data/procedures"
 import { getBaseURL } from "@lib/util/env"
-import { breadcrumbs, type Located } from "@lib/util/procedures"
+import {
+  breadcrumbs,
+  procedureCard,
+  procedureTint,
+  purchaseHandles,
+  shownPriceRows,
+  type CardPoint,
+  type Located,
+} from "@lib/util/procedures"
 import EditLink from "@modules/cms/components/edit-link"
+import ActionMediaBox from "@modules/common/components/action-cards/action-media-box"
 import Breadcrumbs from "@modules/common/components/breadcrumbs"
+import ClinicHeading from "@modules/clinic/components/clinic-heading"
+import HowItGoes from "@modules/clinic/components/how-it-goes"
+import PriceListBox from "@modules/clinic/components/price-list-box"
 import ProcedureCard from "@modules/clinic/components/procedure-card"
-import ProcedureSections from "@modules/clinic/components/procedure-sections"
-import { ButtonLink, Card, Heading, MediaFrame, Section, Text } from "@modules/design-system"
+import ProcedureSections, { PreparationCard } from "@modules/clinic/components/procedure-sections"
+import ProcedureVouchers from "@modules/clinic/components/procedure-vouchers"
+import { Heading, Section, Text } from "@modules/design-system"
 
 type ProcedurePage = Extract<Located, { kind: "procedure" }>
 
 /**
- * A procedure or sub-procedure (wireframe 03): its content beside a booking
- * box with the price, then its sub-procedures and the procedures beside it.
+ * A procedure or sub-procedure (wireframe 03), top to bottom (owner,
+ * 2026-12-05): its title as a diamond headline with pieces in the colour of
+ * what it is, and its subtitle; two columns of boxes, each as tall as its
+ * content (one column on phones, left first): on the left the perex, the
+ * price box with the vouchers' box beside it, how the procedure goes and its
+ * details box; on the right its video (else its image); then its content in
+ * one column, its sub-procedures and the procedures beside it.
  */
 export default async function ProcedureTemplate({
   page,
@@ -26,17 +44,22 @@ export default async function ProcedureTemplate({
   /** A CMS preview with edit links. */
   edit?: boolean
 }) {
-  const t = await getTranslations("procedures")
+  const [t, tCards, media, vouchers] = await Promise.all([
+    getTranslations("procedures"),
+    getTranslations("actionCards"),
+    getProcedureMedia(page.procedure),
+    getVoucherProducts(purchaseHandles(page.procedure), countryCode),
+  ])
   const { procedure, children, siblings } = page
+  // How the procedure goes, and the editor's button (owner, 2026-11-30: no booking yet).
+  const card = procedureCard(page, {
+    heading: t("card.heading"),
+    placeholders: t.raw("card.placeholders") as CardPoint[],
+  })
+  const cardHeadingId = `procedure-${procedure.id}-how`
   const path = [{ name: t("home"), href: "/" }, ...breadcrumbs(page)]
-  const prices = procedure.priceRows
-  const facts = [
-    { label: t("price"), value: procedure.priceSummary },
-    { label: t("duration"), value: procedure.duration },
-  ].filter((fact) => fact.value)
-  // A pinned box taller than the screen would hide its lower rows until the
-  // article ends; long price lists scroll with the page instead.
-  const pinBox = prices.length <= 6
+  const prices = shownPriceRows(procedure.priceRows)
+  const hasPriceBox = Boolean(procedure.priceSummary || procedure.duration || prices.length)
   const related = siblings.slice(0, 3)
 
   return (
@@ -44,77 +67,94 @@ export default async function ProcedureTemplate({
       <BreadcrumbData path={[...path, { name: procedure.name, href: procedure.href }]} countryCode={countryCode} />
       <Section spacing="md" className="pb-0 small:pb-0">
         <Breadcrumbs path={path} />
+        <ClinicHeading title={procedure.title} subtitle={procedure.subtitle} tint={procedureTint(page)} />
+        {edit && (
+          <div className="mt-2 flex justify-center">
+            <EditLink collection="procedures" id={procedure.id} label={`Upravit proceduru ${procedure.name}`} />
+          </div>
+        )}
       </Section>
 
-      <Section spacing="md">
-        <div className="grid items-start gap-10 small:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] small:gap-16">
-          <Card tone="outline" className={clx("small:order-last", pinBox && "small:sticky small:top-28")}>
-            <Heading level={1} size="lg">
-              {procedure.title}
-            </Heading>
-            {edit && (
-              <div className="mt-4">
-                <EditLink collection="procedures" id={procedure.id} label={`Upravit proceduru ${procedure.name}`} />
-              </div>
-            )}
-            {facts.length > 0 && (
-              <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-                {facts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt className="text-xs uppercase tracking-widest text-ink-muted">{fact.label}</dt>
-                    <dd className="mt-1 text-xl text-ink">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {/* Only the button an editor placed (owner, 2026-11-30): no booking yet. */}
-            {procedure.ctaLabel && procedure.ctaHref && (
-              <div className="mt-8">
-                <ButtonLink href={procedure.ctaHref} size="lg" fullWidth data-testid="procedure-cta">
-                  {procedure.ctaLabel}
-                </ButtonLink>
-              </div>
-            )}
-            {prices.length > 0 && (
-              <div className="mt-8">
-                <Heading level={2} size="sm">
-                  {t("priceList")}
-                </Heading>
-                <dl className="mt-2 divide-y divide-line text-sm" data-testid="price-list">
-                  {prices.map((row, index) => (
-                    <div key={index} className="flex justify-between gap-4 py-3">
-                      <dt className="text-ink-subtle">{row.item ?? procedure.name}</dt>
-                      <dd className="text-right text-ink">{row.price}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            )}
-          </Card>
-
-          {/* min-w-0: a wide comparison table scrolls in its box instead of widening the page. */}
-          <div className="flex min-w-0 flex-col gap-10">
-            {procedure.image && (
-              <MediaFrame ratio="landscape">
-                <Image
-                  src={procedure.image.url}
-                  alt={procedure.image.alt ?? ""}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 700px, 100vw"
-                  className="object-cover"
-                />
-              </MediaFrame>
-            )}
+      <Section spacing="md" className="small:pt-16">
+        {/* items-start and columns of their own: no box stretches to the one beside it. */}
+        <div className="grid items-start gap-4 small:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] small:gap-6">
+          <div className="flex min-w-0 flex-col gap-4 small:gap-6" data-testid="procedure-main">
             {procedure.perex && (
-              <Text size="lead" className="whitespace-pre-line" data-testid="procedure-perex">
-                {procedure.perex}
-              </Text>
+              <div className="rounded-card bg-surface p-8 small:p-10">
+                <Text
+                  size="lead"
+                  className="whitespace-pre-line leading-relaxed text-ink small:text-xl small:leading-relaxed"
+                  data-testid="procedure-perex"
+                >
+                  {procedure.perex}
+                </Text>
+              </div>
             )}
-            {procedure.sections.length > 0 && <ProcedureSections sections={procedure.sections} countryCode={countryCode} />}
+            {(hasPriceBox || vouchers) && (
+              // Beside the vouchers, each half the column; from 1024px the price box as
+              // tall as the vouchers' box (owner, 2026-12-05): its cell adds no height to
+              // the row (contain: size) and takes the row's, which the vouchers' box sets.
+              // With a price list, both at least 24rem: room for the short price beside a cut list's first rows.
+              <div
+                className={clx(
+                  "grid gap-4 small:gap-6",
+                  vouchers && "small:grid-cols-2",
+                  vouchers && prices.length > 0 && "small:auto-rows-[minmax(24rem,auto)]"
+                )}
+              >
+                {hasPriceBox && (
+                  <div className={clx("min-w-0", vouchers && "small:[contain:size]")}>
+                    <PriceListBox
+                      price={procedure.priceSummary}
+                      duration={procedure.duration}
+                      rows={prices}
+                      name={procedure.name}
+                      labels={{ price: t("price"), duration: t("duration"), priceList: t("priceList"), fullPriceList: t("fullPriceList") }}
+                      className={vouchers ? "small:h-full" : undefined}
+                    />
+                  </div>
+                )}
+                {vouchers && (
+                  <ProcedureVouchers
+                    products={vouchers.products}
+                    region={vouchers.region}
+                    heading={t("vouchers")}
+                    labels={{
+                      previous: t("previousVoucher"),
+                      next: t("nextVoucher"),
+                      slideOf: (index, total) => t("voucherOf", { index, total }),
+                    }}
+                  />
+                )}
+              </div>
+            )}
+            <HowItGoes id={cardHeadingId} heading={card.heading} points={card.points} cta={card.cta} tone={card.tone} />
+            {procedure.details && (
+              <PreparationCard
+                name={procedure.details.name}
+                tagline={procedure.details.tagline}
+                points={procedure.details.points}
+                data-testid="procedure-details"
+              />
+            )}
           </div>
+
+          {media && (
+            <div className="min-w-0" data-testid="procedure-aside">
+              <ActionMediaBox media={media} labels={{ pauseVideo: tCards("pauseVideo"), playVideo: tCards("playVideo") }} />
+            </div>
+          )}
         </div>
       </Section>
+
+      {procedure.sections.length > 0 && (
+        <Section spacing="md" className="pt-0 small:pt-0">
+          {/* min-w-0: a wide comparison table scrolls in its box instead of widening the page. */}
+          <div className="mx-auto min-w-0 max-w-3xl">
+            <ProcedureSections sections={procedure.sections} countryCode={countryCode} />
+          </div>
+        </Section>
+      )}
 
       {children.length > 0 && (
         <Section spacing="md" aria-labelledby="procedures-offer">

@@ -38,6 +38,15 @@ const nextConfig = {
         destination: "/:countryCode/shop",
         permanent: true,
       },
+      // Contact, customer service, shipping, terms, privacy and cookies were
+      // under /content/ in the legacy shop and until 2026-12-05 (#130); e-mails
+      // and search results still link there. Country codes only, never /admin
+      // or /api.
+      {
+        source: "/:countryCode([a-z]{2})/content/:page+",
+        destination: "/:countryCode/:page+",
+        permanent: true,
+      },
     ]
   },
   images: {

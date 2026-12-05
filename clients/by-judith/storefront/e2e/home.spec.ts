@@ -57,6 +57,134 @@ test("the home page ends with Východní and Západní medicína beside the doct
   await expect.poll(() => clip.locator("video").evaluate((video: HTMLVideoElement) => video.ended), { timeout: 10_000 }).toBe(true)
 })
 
+test.describe("the home page's magazine", () => {
+  test.skip(!hasPayload, NEEDS_PAYLOAD)
+
+  // Viewport positions of an article's photo, headline and paragraphs (its second column).
+  const positions = (article: Locator) =>
+    article.evaluate((element) => {
+      const photo = element.querySelector("a")!.getBoundingClientRect()
+      const text = element.children[1].getBoundingClientRect()
+      return {
+        photoTop: photo.top,
+        photoBottom: photo.bottom,
+        titleTop: element.querySelector("h3")!.getBoundingClientRect().top,
+        textTop: text.top,
+        textBottom: text.bottom,
+      }
+    })
+
+  test("ends the page with the editors' articles in their order, under their headlines, with the picked paragraphs", async ({ page }) => {
+    await page.goto("/cz")
+    // No visible headline; the section is named for screen readers.
+    // In the main content: the footer's sign-up is called "Magazín" too (#124).
+    const section = page.getByRole("main").getByRole("region", { name: "Magazín", exact: true })
+    await expect(section).toHaveAttribute("data-testid", "home-magazine")
+    const articles = section.getByTestId("home-magazine-article")
+    await expect(articles).toHaveCount(2)
+
+    const first = articles.nth(0)
+    await expect(first.getByRole("list", { name: "Témata" }).getByRole("listitem")).toHaveText(["Akupunktura", "Fytoterapie"])
+    await expect(first.getByRole("heading", { level: 3 })).toHaveText("Akupunktura v praxi")
+    await expect(first.getByRole("link", { name: "Akupunktura v praxi" })).toHaveAttribute("href", "/cz/magazin/akupunktura-v-praxi")
+    await expect(first.getByRole("link", { name: "Číst celý rozhovor" })).toHaveAttribute("href", "/cz/magazin/akupunktura-v-praxi")
+    // The picked paragraphs are one quotation (owner, 2026-12-04).
+    await expect(first.locator("p", { hasText: /vybraný odstavec/ })).toHaveText([
+      "„První vybraný odstavec.",
+      "Druhý vybraný odstavec.",
+      "Třetí vybraný odstavec.“",
+    ])
+    await expect(first.locator("img")).toBeVisible()
+    // The headline under the photo, then the topics (owner, 2026-12-04).
+    const headline = await first.getByRole("heading", { level: 3 }).boundingBox()
+    const topics = await first.getByRole("list", { name: "Témata" }).boundingBox()
+    expect(headline!.y + headline!.height).toBeLessThanOrEqual(topics!.y)
+
+    // A headline of its own, still leading to the article; no paragraphs picked: the article's perex.
+    const second = articles.nth(1)
+    await expect(second.getByRole("heading", { level: 3 })).toHaveText("Klientka o akupunktuře")
+    await expect(second.getByRole("link", { name: "Klientka o akupunktuře" })).toHaveAttribute(
+      "href",
+      "/cz/magazin/rozhovor-s-testovaci-klientkou"
+    )
+    await expect(second).toContainText("Perex testovacího rozhovoru.")
+    // The editors' perex is not the interviewee's words: no quotation marks.
+    await expect(second.locator("p", { hasText: "Perex testovacího rozhovoru." })).toHaveText("Perex testovacího rozhovoru.")
+  })
+
+  test("on desktop the paragraphs stay pinned while the photo and headline scroll past, then leave with them", async ({ page, isMobile }) => {
+    test.skip(isMobile, "pinned only from 1024px")
+    await page.goto("/cz")
+    const articles = page.getByTestId("home-magazine-article")
+    await expect(articles).toHaveCount(2)
+    const [first, second] = [articles.nth(0), articles.nth(1)]
+    const scrollTo = (article: Locator, y: number) =>
+      article.evaluate((element, top) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - top), y)
+
+    // The paragraphs pin 2rem under the header, which by now has pinned too.
+    await scrollTo(first, 600)
+    const pin = (await page.getByRole("banner").evaluate((header) => header.getBoundingClientRect().bottom)) + 32
+
+    // The article comes up as one, then its paragraphs stop while the photo goes on.
+    await scrollTo(first, pin + 50)
+    const before = await positions(first)
+    expect(before.textTop).toBeCloseTo(pin + 50, -1)
+    expect(before.photoTop).toBeCloseTo(pin + 50, -1)
+    await scrollTo(first, pin - 100)
+    const pinned = await positions(first)
+    expect(pinned.textTop).toBeCloseTo(pin, -1)
+    expect(pinned.photoTop).toBeCloseTo(pin - 100, -1)
+
+    // Past the first article: its paragraphs have left with it, the next
+    // article's paragraphs have come up and pinned.
+    await scrollTo(second, pin - 50)
+    const [gone, next] = [await positions(first), await positions(second)]
+    expect(next.textTop).toBeCloseTo(pin, -1)
+    expect(next.photoTop).toBeCloseTo(pin - 50, -1)
+    expect(gone.textBottom).toBeLessThan(next.photoTop)
+  })
+
+  test("on a phone the photo, headline and paragraphs follow one another", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phone layout")
+    await page.goto("/cz")
+    const first = page.getByTestId("home-magazine-article").first()
+    await first.scrollIntoViewIfNeeded()
+    const { photoBottom, titleTop, textTop } = await positions(first)
+    expect(photoBottom).toBeLessThanOrEqual(titleTop)
+    expect(titleTop).toBeLessThan(textTop)
+    expect(await first.evaluate((element) => getComputedStyle(element.children[1]).position)).toBe("static")
+  })
+})
+
+test("the newsletter band under the magazine signs up for the magazine", async ({ page }) => {
+  await page.goto("/cz")
+  const band = page.getByRole("region", { name: "Odebírejte Magazín" })
+  await expect(band.getByRole("listitem")).toHaveText([
+    "Rozhovory se zajímavými lidmi, kteří navštěvují naši kliniku",
+    "Žádná zbytečná reklama, jen to, co vás zajímá",
+  ])
+  const form = band.getByTestId("newsletter-form-magazin")
+  await expect(form.locator('input[name="source"]')).toHaveValue("magazin")
+  await expect(form.getByRole("button", { name: "Odebírat" })).toBeVisible()
+  // Stacked on a phone, the field keeps its full height (it had collapsed to its text).
+  const field = form.getByRole("textbox", { name: "Adresa pro magazín" })
+  expect((await field.boundingBox())!.height).toBeCloseTo(44, 0)
+
+  // The consent sits behind an "i" beside the button, and still describes the field.
+  await expect(field).toHaveAccessibleDescription(/^Odesláním souhlasíte se zasíláním magazínu e-mailem/)
+  const privacy = form.getByRole("link", { name: "Zásadách ochrany osobních údajů" })
+  await expect(privacy).toBeHidden()
+  await form.getByRole("button", { name: "Informace o odběru" }).click()
+  await expect(privacy).toBeVisible()
+  await expect(privacy).toHaveAttribute("href", "/cz/privacy-policy")
+  // Opened next to the button, the panel stays on the screen.
+  const panel = await form.getByRole("tooltip").boundingBox()
+  expect(panel!.x).toBeGreaterThanOrEqual(0)
+  expect(panel!.x + panel!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+
+  await expect(band.getByRole("link", { name: "Nebo si přečtěte všechny rozhovory zde" })).toHaveAttribute("href", "/cz/magazin")
+})
+
 test("pages without a dark hero keep the white header", async ({ page }) => {
   await page.goto("/cz/shop")
   await expect.poll(() => background(page.getByRole("banner"))).toBe(WHITE)

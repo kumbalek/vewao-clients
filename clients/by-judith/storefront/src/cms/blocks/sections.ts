@@ -1,4 +1,4 @@
-import type { Block } from 'payload'
+import type { Block, Field } from 'payload'
 
 // Content sections of procedure and category pages (content/procedury.md).
 // Each maps to one storefront component, so editors fill in content and
@@ -48,6 +48,20 @@ export const PointsSection: Block = {
   ],
 }
 
+/** A preparation's or device's labelled points; also a procedure's details box. */
+export const preparationPoints: Field = {
+  name: 'points',
+  label: 'Vlastnosti',
+  type: 'array',
+  minRows: 1,
+  labels: { singular: 'Vlastnost', plural: 'Vlastnosti' },
+  admin: { description: 'Např. Princip, Účinek, Ideální pro, Výsledek.' },
+  fields: [
+    { name: 'label', label: 'Popisek', type: 'text', required: true },
+    { name: 'text', label: 'Text', type: 'richText', required: true },
+  ],
+}
+
 /** A preparation or device (Radiesse®, Ultherapy® Prime) with labelled points. */
 export const PreparationSection: Block = {
   slug: 'preparation',
@@ -55,18 +69,7 @@ export const PreparationSection: Block = {
   fields: [
     { name: 'name', label: 'Název (H3)', type: 'text', required: true },
     { name: 'tagline', label: 'Podtitul', type: 'text' },
-    {
-      name: 'points',
-      label: 'Vlastnosti',
-      type: 'array',
-      minRows: 1,
-      labels: { singular: 'Vlastnost', plural: 'Vlastnosti' },
-      admin: { description: 'Např. Princip, Účinek, Ideální pro, Výsledek.' },
-      fields: [
-        { name: 'label', label: 'Popisek', type: 'text', required: true },
-        { name: 'text', label: 'Text', type: 'richText', required: true },
-      ],
-    },
+    preparationPoints,
   ],
 }
 
