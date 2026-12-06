@@ -11,10 +11,23 @@ import { staticVariants, staticVariantsConfig } from "@lib/util/static-variants"
 import { GIFT_PACKAGING_HANDLE } from "@lib/util/gift-packaging"
 import { getProductPageTexts } from "@lib/data/product-texts"
 import PreviewBar from "@modules/cms/components/preview-bar"
+import { lexicalToPlainText } from "@lib/cms/lexical"
+import { metaDescription } from "@lib/util/seo"
+import { getBaseURL } from "@lib/util/env"
+import { productJsonLd } from "@lib/util/product-json-ld"
+import type { ProductTexts } from "@lib/cms/product-texts"
+import { openGraph } from "@lib/util/open-graph"
 
 type Props = {
   params: Promise<{ countryCode: string; handle: string }>
 }
+
+/** For search results: the texts the page shows (CMS, else Medusa's), else the name. */
+const describe = (texts: ProductTexts, title: string) =>
+  metaDescription([
+    texts.subtitle,
+    lexicalToPlainText(texts.description) || lexicalToPlainText(texts.mainDescription),
+  ]) || title
 
 // Resolve catalogue routes on demand; building the app does not require a live backend.
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -39,14 +52,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
+  const { texts } = await getProductPageTexts(product, `/${params.countryCode}/products/${handle}`)
+  const description = describe(texts, product.title)
   return {
-    title: `${product.title} | JuditH`,
-    description: `${product.title}`,
-    openGraph: {
-      title: `${product.title} | JuditH`,
-      description: `${product.title}`,
-      images: product.thumbnail ? [product.thumbnail] : [],
-    },
+    title: product.title,
+    description,
+    openGraph: openGraph({
+      title: product.title,
+      description,
+      images: product.thumbnail ? [{ url: product.thumbnail, alt: product.title }] : [],
+    }),
   }
 }
 
@@ -83,9 +98,18 @@ export default async function ProductPage(props: Props) {
         .catch(() => null)
     : null
   const edit = grant?.mode === "edit"
+  const jsonLd = productJsonLd(pricedProduct, {
+    url: `${getBaseURL()}${path}`,
+    description: describe(texts, pricedProduct.title),
+  })
 
   return (
     <>
+      {/* JSON in a script element: "<" escaped so text cannot end the element. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <ProductTemplate
         product={pricedProduct}
         region={region}

@@ -287,6 +287,6 @@ test("the former home page is the e-shop's front page", async ({ page }) => {
   await page.goto("/cz/shop")
 
   await expect(page).toHaveURL(/\/cz\/shop$/)
-  await expect(page).toHaveTitle("Shop")
+  await expect(page).toHaveTitle("Shop | JuditH")
   await expect(page.getByTestId("category-rail").first()).toBeVisible()
 })

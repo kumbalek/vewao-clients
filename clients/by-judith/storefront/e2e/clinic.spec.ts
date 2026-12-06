@@ -65,8 +65,8 @@ test.describe("procedures", () => {
 
   test("a procedure shows its title on top, two columns of boxes, then its content", async ({ page }) => {
     await page.goto("/cz/testovaci-procedura")
-    // Without a meta title: the heading and its subtitle.
-    await expect(page).toHaveTitle("Testovací procedura – Podnadpis testovací procedury")
+    // Without a meta title: the heading and its subtitle, then the brand.
+    await expect(page).toHaveTitle("Testovací procedura – Podnadpis testovací procedury | JuditH")
     await expect(page.getByRole("heading", { level: 1, name: "Testovací procedura" })).toBeVisible()
     // The title on top as a diamond headline, outside the booking box (owner, 2026-12-05).
     await expect(page.getByTestId("diamond-headline").getByRole("heading", { level: 1 })).toHaveText("Testovací procedura")

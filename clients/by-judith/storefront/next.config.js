@@ -24,6 +24,24 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  // No X-Powered-By (Next's, or the "Next.js, Payload" withPayload adds).
+  poweredByHeader: false,
+  // Baseline security headers (pre-launch review, 2026-12-06). Frames only from
+  // the site itself: Payload's live preview shows the pages in an iframe on
+  // /admin. HSTS for this host only; browsers ignore it over plain http.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        ],
+      },
+    ]
+  },
   // The herb lines were collections until 2026-11-22; they are Herbs'
   // subcategories now (vewao-clients#67). Old links keep working.
   async redirects() {

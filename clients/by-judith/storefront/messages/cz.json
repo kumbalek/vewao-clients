@@ -8,11 +8,11 @@
     "404Title": "404",
     "404Description": "Něco se pokazilo",
     "accountTitle": "Účet",
-    "accountDescription": "Přehlad vašeho účtu",
+    "accountDescription": "Přehled vašeho účtu",
     "addressesTitle": "Adresy",
-    "addressesDescription": "Přehlad vašich adres",
+    "addressesDescription": "Přehled vašich adres",
     "ordersTitle": "Objednávky",
-    "ordersDescription": "Přehlad vašich objednávek",
+    "ordersDescription": "Přehled vašich objednávek",
     "orderTitle": "Objednávka číslo {orderId}",
     "orderDescription": "Vaše objednávka",
     "orderConfirmationTitle": "Potvrzení objednávky",
@@ -24,7 +24,7 @@
     "profileTitle": "Profil",
     "profileDescription": "Upravte si váš profil",
     "loginTitle": "Přihlášení",
-    "loginDescription": "Přihlašte se do vašeho účtu",
+    "loginDescription": "Přihlaste se do vašeho účtu",
     "cartTitle": "Košík",
     "cartDescription": "Váš košík a informace o zboží v košíku",
     "storeTitle": "Produkty",
@@ -43,23 +43,23 @@
     "claim": "Objevte moudrost mistrů tradiční čínské medicíny a sílu bylin ukrytou v každé tabletě.",
     "showProduct": "Zobrazit",
     "dnTitle": "Řekla o nás",
-    "dnReview1": "Čínské byliny od Judity jsou absolutní zázrak – ať už ty na nachlazení (podchytíte v začátku a nemoc se nerozjede!), ekzém (tady to chce trpělivost a trochu víc času, ale remise se dostaví!), nebo hlasivky (ráno jsem nemluvila a večer už jsem odzpívala hlavni roli v muzikálu)...",
+    "dnReview1": "Čínské byliny od Judity jsou absolutní zázrak – ať už ty na nachlazení (podchytíte v začátku a nemoc se nerozjede!), ekzém (tady to chce trpělivost a trochu víc času, ale remise se dostaví!), nebo hlasivky (ráno jsem nemluvila a večer už jsem odzpívala hlavní roli v muzikálu)...",
     "dnReview2": "Pokud bych měla volit mezi chemií a bylinkami, byliny vyhrají na plné čáře!",
     "jh1": "Zakladatelka renomované Beauty Body Clinic, se již roky věnuje tradiční čínské medicíně. Své bohaté zkušenosti získala během let nejen studiem v Institutu TCM, ale především na stážích v Zhongfang Pure Chinese Medicine Hospital. Tyto znalosti uplatňuje nejen v aplikaci akupunktury, ale také na poli fytoterapie, která je jedním ze čtyř základních kamenů TCM. Její bylinné odvary na míru užívají klienti po celé České republice a je vyhledávanou odbornicí z řad široké veřejnosti i VIP klientů z české kulturní scény.",
-    "jh2": "Receptura na přípravu těchto bylinných přípravků je inspirována původními předpisy starých čínských mistrů a Judita si jejich originální přípravu sama osvojila přímo v daleké Číně pod vedením jednoho z celosvětově nejuznávenějších fytoterapeutů, pana doktora Mr. Penga. S ním také nadále pokračuje každý týden v online studiu a pracují spolu na kazuistice těch nejsložitějších případů.",
-    "jh3": "Zároveň se neustále vzdělává na v TCM Academy of Integrative Medicine, kde absolvovala nejkomplexnější online program onkologické akupunktury a nyní studuje alchymistickou akupunkturu.",
-    "jh4": "Postupem času spolu s počtem přibývajících dotazů vznikl nápad dopřát sílu čínských bylin i klientům, kteří nejsou našimi klienty na klinice. A zrodila se Chinese herbs formula by JuditH. Značka bylinných tablet, které  jsou vyrobeny z čistých, přírodních ingrediencí, vybraných tak, aby harmonizovaly vaše tělo i mysl. Ve spolupráci s přední českou firmou na výrobu doplňků stravy jsme vyvinuly receptury, které jsou plné čínských bylin v té nejlepší kvalitě a možné síle. Řídíme se přesvědčením, že zdraví je komplexní a zaměřili jsme se na podporu nejčastějších potíží, se kterými nás klienti navštěvují. Vznikla tak jedinečná zlatá řada s produkty Antistress, Energy, Allergy a Skin doplněna akutní řadou Tussi Acute, Viro Acute a Runny Nose Acute. Další produkty jsou ve vývoji a postupně budeme naše portfolio rozšiřovat.",
+    "jh2": "Receptura na přípravu těchto bylinných přípravků je inspirována původními předpisy starých čínských mistrů a Judita si jejich originální přípravu sama osvojila přímo v daleké Číně pod vedením jednoho z celosvětově nejuznávenějších fytoterapeutů, pana doktora Penga. S ním také nadále pokračuje každý týden v online studiu a pracují spolu na kazuistice těch nejsložitějších případů.",
+    "jh3": "Zároveň se neustále vzdělává v TCM Academy of Integrative Medicine, kde absolvovala nejkomplexnější online program onkologické akupunktury a nyní studuje alchymistickou akupunkturu.",
+    "jh4": "Postupem času spolu s počtem přibývajících dotazů vznikl nápad dopřát sílu čínských bylin i klientům, kteří nejsou našimi klienty na klinice. A zrodila se Chinese herbs formula by JuditH. Značka bylinných tablet, které jsou vyrobeny z čistých, přírodních ingrediencí, vybraných tak, aby harmonizovaly vaše tělo i mysl. Ve spolupráci s přední českou firmou na výrobu doplňků stravy jsme vyvinuly receptury, které jsou plné čínských bylin v té nejlepší kvalitě a možné síle. Řídíme se přesvědčením, že zdraví je komplexní a zaměřili jsme se na podporu nejčastějších potíží, se kterými nás klienti navštěvují. Vznikla tak jedinečná zlatá řada s produkty Antistress, Energy, Allergy a Skin doplněna akutní řadou Tussi Acute, Viro Acute a Runny Nose Acute. Další produkty jsou ve vývoji a postupně budeme naše portfolio rozšiřovat.",
     "jh5": "Prozkoumejte naši nabídku a přesvědčte se o tom, že tradiční čínská medicína může pomoci i vám. Vyberte si produkty, které vám přinesou nejen podporu zdraví, ale i pocit harmonie a pohody na každodenní bázi."
   },
   "404": {
     "title": "404",
-    "text": "Stránka kterou hledáte nebyla nalezena.",
-    "cartText": "Košík který hledáte neexistuje. Smažte vaše cookies a zkuste to znovu.",
+    "text": "Stránka, kterou hledáte nebyla nalezena.",
+    "cartText": "Košík, který hledáte neexistuje. Smažte vaše cookies a zkuste to znovu.",
     "link": "Zpátky domů"
   },
   "addresses": {
     "title": "Doručovací adresy",
-    "text": "Zobrazte a upravte si vaše doručovací adresy, můžete si jich přidat tolik kolik potřebujete. Přidané adresy budou k dispozici při objednávce."
+    "text": "Zobrazte a upravte si vaše doručovací adresy, můžete si jich přidat tolik, kolik potřebujete. Přidané adresy budou k dispozici při objednávce."
   },
   "orders": {
     "title": "Objednávky",
@@ -67,7 +67,7 @@
   },
   "profile": {
     "title": "Profil",
-    "text": "Zde si můžete upravit vaše jméno, email, telefon nebo fakturační adresu."
+    "text": "Zde si můžete upravit vaše jméno, e-mail, telefon nebo fakturační adresu."
   },
   "cart": {
     "title": "Košík",
@@ -104,7 +104,7 @@
     "notInStock": "Není skladem"
   },
   "signIn": {
-    "title": "Zeregistrujte se",
+    "title": "Zaregistrujte se",
     "text": "Vytvořte si váš účet pro příjemnější nakupování.",
     "firstNameLabel": "Jméno",
     "lastNameLabel": "Příjmení",
@@ -116,19 +116,19 @@
     "and": "a",
     "termsOfUse": "Všeobecnými obchodními podmínkami",
     "alreadyMember": "Už máte účet?",
-    "login": "Přihlašte se",
+    "login": "Přihlaste se",
     "signInButton": "Zaregistrujte se"
   },
   "login": {
     "title": "Vítejte zpět",
-    "text": "Přihlašte se pro zobrazení vašich objednávek nebo úpravu vašeho profilu.",
+    "text": "Přihlaste se pro zobrazení vašich objednávek nebo úpravu vašeho profilu.",
     "emailLabel": "E-mail",
     "passwordLabel": "Heslo",
-    "loginButton": "Přihlašte se",
+    "loginButton": "Přihlaste se",
     "notMember": "Nemáte účet?",
     "signIn": "Zaregistrujte se",
     "alreadyAccountTitle": "Máte u nás účet?",
-    "alreadyAccountText": "Přihlašte se pro lepší nakupování."
+    "alreadyAccountText": "Přihlaste se pro lepší nakupování."
   },
   "customerService": {
     "gotQuestions": "Máte dotaz?",
@@ -206,16 +206,16 @@
     "orderSuccessful": "vaše objednávka byla úspěšná.",
     "summary": "Objednáno",
     "detailsSentTo": "Potvrzení objednávky jsme vám odeslali na",
-    "detailsSentToEmail": "Potvrzení objednávky jsme vám odeslali na váš email.",
+    "detailsSentToEmail": "Potvrzení objednávky jsme vám odeslali na váš e-mail.",
     "orderDate": "Datum objednávky",
     "orderNumber": "Číslo objednávky",
     "orderStatus": "Stav objednávky",
     "paymentStatus": "Stav platby",
     "canceledTitle": "Vaše platba byla zrušena.",
     "pendingTitle": "Vaše platba ještě nebyla vyřízena.",
-    "pendingSentToEmail": "O vyřízení vás budeme informovat na váš email.",
+    "pendingSentToEmail": "O vyřízení vás budeme informovat na váš e-mail.",
     "checkPayment": "Ověřit stav platby",
-    "pendingUnknown": "Vaše platba čeká na ověření, o stavu objednávky Vás informujeme e-mailem.",
+    "pendingUnknown": "Vaše platba čeká na ověření, o stavu objednávky vás informujeme e-mailem.",
     "needHelp": "Potřebujete pomoc?",
     "contact": "Kontakt",
     "customerService": "Zákaznická podpora",

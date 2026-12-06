@@ -14,8 +14,10 @@ import ShopFront from "@modules/home/templates/shop-front"
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata")
   // While only the e-shop is live (#47), the home page is the e-shop's front page.
-  if (isShopOnly()) return { title: t("homeTitle"), description: t("shopDescription") }
-  return { title: t("homeTitle"), description: t("homeDescription") }
+  // The brand alone, without the site's " | JuditH" after it.
+  const title = { absolute: t("homeTitle") }
+  if (isShopOnly()) return { title, description: t("shopDescription") }
+  return { title, description: t("homeDescription") }
 }
 
 /**

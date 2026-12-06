@@ -96,6 +96,68 @@ test("keeps non-production hosts out of search results", async ({ page }) => {
   const robots = await page.request.get("/robots.txt")
   expect(robots.headers()["content-type"]).toContain("text/plain")
   expect(await robots.text()).toContain("Allow: /")
+  expect(await robots.text()).toContain(`Sitemap: ${SHOP}/sitemap.xml`)
+})
+
+test("the sitemap lists the public pages in both countries, with their twins", async ({ page }) => {
+  const response = await page.request.get("/sitemap.xml")
+  expect(response.ok()).toBe(true)
+  const xml = await response.text()
+  for (const country of ["cz", "sk"]) {
+    expect(xml).toContain(`<loc>${SHOP}/${country}</loc>`)
+    expect(xml).toContain(`<loc>${SHOP}/${country}/contact</loc>`)
+    expect(xml).toContain(`<loc>${SHOP}/${country}/categories/gold-edition</loc>`)
+    expect(xml).toContain(`<loc>${SHOP}/${country}/products/akcni-produkt</loc>`)
+  }
+  expect(xml).toContain(`hreflang="cs-SK" href="${SHOP}/sk/products/akcni-produkt"`)
+  expect(xml).toContain(`hreflang="x-default" href="${SHOP}/cz/products/akcni-produkt"`)
+  // Gift packaging is added at checkout only; one shopper's pages are not listed.
+  expect(xml).not.toContain("darkove-baleni")
+  expect(xml).not.toContain("/cart<")
+})
+
+test("pages name their canonical address, their twin and the brand; one shopper's pages are noindex", async ({ page }) => {
+  const head = page.locator("head")
+  await page.goto("/sk/products/akcni-produkt")
+  await expect(page).toHaveTitle("Akční produkt | JuditH")
+  await expect(head.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SHOP}/sk/products/akcni-produkt`)
+  await expect(head.locator('link[rel="alternate"][hreflang="cs-CZ"]')).toHaveAttribute("href", `${SHOP}/cz/products/akcni-produkt`)
+  await expect(head.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", `${SHOP}/cz/products/akcni-produkt`)
+  // The texts the page shows, not the name again.
+  await expect(head.locator('meta[name="description"]')).toHaveAttribute("content", /Popis produktu/)
+  await expect(head.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "JuditH")
+  // Search results can show the price in the country's currency.
+  const data = await page.locator('script[type="application/ld+json"]').allTextContents()
+  const product = data.map((text) => JSON.parse(text)).find((item) => item["@type"] === "Product")
+  expect(product.name).toBe("Akční produkt")
+  expect([product.offers].flat()[0]).toMatchObject({ priceCurrency: "EUR", url: `${SHOP}/sk/products/akcni-produkt` })
+
+  // A page without an image of its own shares the default one.
+  await page.goto("/cz/contact")
+  await expect(page).toHaveTitle("Kontakt | JuditH")
+  await expect(head.locator('meta[property="og:image"]')).toHaveAttribute("content", `${SHOP}/og-default.png`)
+  await expect(head.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SHOP}/cz/contact`)
+
+  await page.goto("/cz/cart")
+  await expect(head.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow")
+  await expect(head.locator('link[rel="canonical"]')).toHaveCount(0)
+})
+
+test("serves pages to clients without cookies, such as crawlers, without a redirect", async ({ playwright }) => {
+  // A fresh context: no cookies from beforeEach, and none kept between requests.
+  const crawler = await playwright.request.newContext({ baseURL: SHOP, storageState: { cookies: [], origins: [] } })
+  const home = await crawler.get("/cz", { maxRedirects: 0 })
+  expect(home.status()).toBe(200)
+  expect(home.headers()["set-cookie"]).toContain("_medusa_cache_id=")
+  await crawler.dispose()
+})
+
+test("security headers on every page, without naming the framework", async ({ page }) => {
+  const headers = (await page.request.get("/cz")).headers()
+  expect(headers["x-content-type-options"]).toBe("nosniff")
+  expect(headers["x-frame-options"]).toBe("SAMEORIGIN")
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin")
+  expect(headers["x-powered-by"]).toBeUndefined()
 })
 
 test("offers Comgate without loading obsolete payment scripts", async ({
@@ -252,7 +314,7 @@ test("a gateway return without the cart cookie says the payment awaits verificat
 
   await expect(page).toHaveURL(/\/cz\/order\/pending\?cart=missing$/)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Vaše platba čeká na ověření, o stavu objednávky Vás informujeme e-mailem."
+    "Vaše platba čeká na ověření, o stavu objednávky vás informujeme e-mailem."
   )
   await expect(page.getByTestId("order-pending-container")).not.toContainText(
     "nebyla vyřízena"

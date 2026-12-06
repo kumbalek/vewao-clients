@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 
+import { PATHNAME_HEADER } from "@lib/util/seo"
+
 const BACKEND_URL = process.env.MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
 const DEFAULT_REGION = process.env.NEXT_PUBLIC_DEFAULT_REGION || "cz"
@@ -62,7 +64,7 @@ async function routeRequest(request: NextRequest) {
 
   // A country in the address and the cache id set: serve it.
   if (urlHasCountryCode && cacheIdCookie) {
-    return NextResponse.next()
+    return forward(request)
   }
 
   // Static assets need neither.
@@ -70,9 +72,11 @@ async function routeRequest(request: NextRequest) {
     return NextResponse.next()
   }
 
-  // A country but no cache id yet: set it and load the same address again.
+  // A country but no cache id yet: serve the page with a new one, which this
+  // render already sees. A redirect to the same address looped for clients
+  // that keep no cookies, such as crawlers and link previews (2026-12-06).
   if (urlHasCountryCode) {
-    const response = NextResponse.redirect(request.nextUrl.href, 307)
+    const response = forward(request, `_medusa_cache_id=${cacheId}`)
     response.cookies.set("_medusa_cache_id", cacheId, { maxAge: 60 * 60 * 24 })
     return response
   }
@@ -80,6 +84,21 @@ async function routeRequest(request: NextRequest) {
   // No country in the address: the default one (Czech, CZK).
   const path = request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname
   return NextResponse.redirect(`${request.nextUrl.origin}/${DEFAULT_REGION}${path}${request.nextUrl.search}`, 307)
+}
+
+/**
+ * Serves the page, telling it its path for the canonical address and hreflang
+ * (lib/util/seo.ts); a value the client sent under that name is replaced.
+ * With `cookie`, the page also sees that cookie.
+ */
+function forward(request: NextRequest, cookie?: string) {
+  const headers = new Headers(request.headers)
+  headers.set(PATHNAME_HEADER, request.nextUrl.pathname)
+  if (cookie) {
+    const existing = headers.get("cookie")
+    headers.set("cookie", existing ? `${existing}; ${cookie}` : cookie)
+  }
+  return NextResponse.next({ request: { headers } })
 }
 
 export const config = {

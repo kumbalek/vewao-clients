@@ -37,7 +37,19 @@ no legacy price observations or fabricated historical coverage.
   GitHub environment variable `GA_MEASUREMENT_ID` is set; until then the shop
   sets only necessary cookies. The inherited Vercel Analytics is removed (it
   records nothing off Vercel). Measurement ID and banner/cookies-page wording
-  await the merchant.
+  await the merchant. The production image is built by hand, so its
+  `NEXT_PUBLIC_GA_MEASUREMENT_ID` build argument carries the ID there.
+  The cookies page and privacy policy promise these GA4 property settings
+  (2026-12-06), so set them when creating the property:
+  - web stream for `https://www.by-judith.com`;
+  - Enhanced measurement → Page views → advanced settings: **off** "Page
+    changes based on browser history events". The shop sends one page view
+    per page itself, without private query parameters; otherwise page
+    changes count twice;
+  - Data retention: 14 months (or 2), never more;
+  - Google signals off, no Google Ads link, no advertising features;
+  - Data redaction: e-mail on, and query parameters `jmeno`, `email`, `token`
+    as a second line of defence.
 
 ## Launch methods — decided 2026-09-24
 

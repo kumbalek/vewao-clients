@@ -6,6 +6,7 @@ import { articleExcerpt, articleImage, getArticle } from "@lib/data/magazin"
 import PreviewBar from "@modules/cms/components/preview-bar"
 import ArticleTemplate from "@modules/magazin/templates/article"
 import { fullSiteOnly, isShopOnly } from "@lib/site-mode"
+import { openGraph } from "@lib/util/open-graph"
 
 type Props = { params: Promise<{ countryCode: string; slug: string }> }
 
@@ -20,12 +21,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: article.title,
     description,
-    openGraph: {
+    openGraph: openGraph({
       type: "article",
       title: article.title,
       description,
+      publishedTime: article.publishedAt ?? undefined,
       images: image ? [{ url: image.url, alt: image.alt ?? undefined }] : undefined,
-    },
+    }),
   }
 }
 

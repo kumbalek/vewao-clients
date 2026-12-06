@@ -84,7 +84,7 @@ test("another customer's order is not shown in the account", async ({ page, requ
 
   // The account's loading boundary streams, so the status stays 200; the order is withheld.
   await page.goto(`/cz/account/orders/details/order_${cartId}`)
-  await expect(page.getByText("Stránka kterou hledáte nebyla nalezena.")).toBeVisible()
+  await expect(page.getByText("Stránka, kterou hledáte nebyla nalezena.")).toBeVisible()
   await expect(page.getByTestId("order-details-container")).toHaveCount(0)
 })
 

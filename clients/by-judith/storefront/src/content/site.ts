@@ -32,6 +32,13 @@ export const contact = {
 // EUR: 10 € delivery, free from 220 € (owner, 2026-11-22).
 export const freeDeliveryFrom: Record<string, number> = { czk: 5000, eur: 220 }
 
+/**
+ * The brand in page titles ("Kontakt | JuditH") and link previews, as the
+ * logo spells it. Product and category titles used it before 2026-12-06; the
+ * CMS meta titles spell their own ("… | Clinic by JuditH").
+ */
+export const seo = { siteName: "JuditH" }
+
 /** Where the shop delivers, in Czech; each country is a region with its own currency (#45). */
 export const deliveryCountries: Record<string, string> = { cz: "Česko", sk: "Slovensko" }
 
