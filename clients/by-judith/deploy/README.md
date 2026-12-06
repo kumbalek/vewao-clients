@@ -134,6 +134,21 @@ CMS images and videos go to S3 when `CMS_S3_*` is set, otherwise to the
 `cms-media` volume (videos in its `videos/` folder), which needs the same separate backup as `uploads`. Changing `PAYLOAD_SECRET`
 signs everyone out and breaks shared preview links.
 
+Cloudflare must not cache the CMS videos (vewao-clients#139). Safari, and so
+every iPhone, plays a video only through byte-range requests. Payload answers
+them with `206`, but Next 16 sends its files without a `Content-Length`. So
+Cloudflare, which caches `.mp4` by default, cannot cut ranges out of its copy and
+answers each one with the whole file (`200`), and Safari refuses to play it.
+With the cache bypassed, Cloudflare forwards the `Range` header and passes
+Payload's `206` back. On each zone (`vewao.link` for dev, `by-judith.com` for
+production), go to Caching → Cache Rules → Create rule:
+
+- expression `(starts_with(http.request.uri.path, "/api/videos/file/"))`
+- Cache eligibility: Bypass cache
+
+To check: `curl -sI -r 0-1 https://<shop>/api/videos/file/<file>.mp4` returns
+`206`, with `cf-cache-status` BYPASS or DYNAMIC.
+
 Backups:
 - `deploy.sh` dumps Postgres before *backend* migrations.
 - The CMS migrates itself on its first request after a deploy, so its `cms` database is
