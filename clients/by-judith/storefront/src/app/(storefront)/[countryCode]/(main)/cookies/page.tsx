@@ -94,7 +94,7 @@ export default function CookiesPage() {
             <Text tone="subtle">
               Souhlas můžete kdykoli změnit nebo odvolat:{" "}
               <CookieSettingsButton className="underline hover:text-ink" />. Odkaz najdete také v
-              patičce každé stránky. Vaše volba platí 180 dní, potom se vás zeptáme znovu.
+              patičce webu. Vaše volba platí 180 dní, potom se vás zeptáme znovu.
             </Text>
           )}
         </div>
@@ -122,8 +122,8 @@ export default function CookiesPage() {
               Google Analytics 4 nám ukazuje, kolik lidí web navštěvuje, které stránky čtou a odkud
               přišli. Výsledky sledujeme souhrnně, nespojujeme je s vaší objednávkou ani účtem a
               nepoužíváme je k reklamě: reklamní funkce a signály Google máme vypnuté. Vaše jméno,
-              e-mail ani odkazy z našich e-mailů do Google Analytics neposíláme a Google Analytics 4
-              neukládá IP adresy.
+              e-mail ani přístupové kódy z odkazů v našich e-mailech do Google Analytics neposíláme
+              a Google Analytics 4 neukládá IP adresy.
             </Text>
             <Text size="sm" tone="subtle">
               Právním základem je váš souhlas. Údaje pro nás zpracovává Google Ireland Limited;
