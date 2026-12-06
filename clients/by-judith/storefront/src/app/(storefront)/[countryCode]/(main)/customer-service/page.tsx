@@ -36,19 +36,19 @@ const faqItems = [
       "Ano, samozřejmě. Je možné připravit jak tablety, tak silnější bylinné odvary po individuální konzultaci přímo na míru vašim problémům.",
   },
   {
-    question: "Co dělat když zapomenu tablety užít?",
+    question: "Co dělat, když zapomenu tablety užít?",
     answer:
       "Vynechanou dávku užijte až ráno nebo večer, ideálně nalačno, nebo půl hodiny před jídlem či hodinu po jídle.",
   },
   {
     question: "Na jak dlouho jsou jednotlivá balení?",
     answer:
-      "Tablety řady Acute jsou na 7 až 10 dní a doporučuje se je využívat i po odeznění příznaků respiračních onemocnění. Tablety řady Golden jsou na 30 dní užívání.",
+      "Tablety řady Acute jsou na 7 až 10 dní a doporučuje se je využívat i po odeznění příznaků respiračních onemocnění. Tablety řady Gold Edition jsou na 30 dní užívání.",
   },
   {
     question: "Je vhodné užívat tablety delší dobu?",
     answer:
-      "Akutní tablety (řada Acute) je vhodné užívat po dobu 7 až 10 dní, poté je dobré stav konzultovat s fytoterapeutem nebo odborníkem na TCM. Tablety ze zlaté řady (Golden) je možné užívat delší dobu, běžně se doporučuje 3 měsíční kúra, kterou lze po pauze opakovat.",
+      "Akutní tablety (řada Acute) je vhodné užívat po dobu 7 až 10 dní, poté je dobré stav konzultovat s fytoterapeutem nebo odborníkem na TCM. Tablety řady Gold Edition je možné užívat delší dobu, běžně se doporučuje tříměsíční kúra, kterou lze po pauze opakovat.",
   },
   {
     question: "Čím je vhodné tablety zapít?",

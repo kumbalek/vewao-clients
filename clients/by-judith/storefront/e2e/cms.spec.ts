@@ -43,7 +43,7 @@ test.describe("cms publishing", () => {
 
     await page.goto(`/cz/${slug}`)
     await expect(
-      page.getByText("Stránka kterou hledáte nebyla nalezena.")
+      page.getByText("Stránka, kterou hledáte nebyla nalezena.")
     ).toBeVisible()
     await expect(page.getByText("Koncept 1")).toHaveCount(0)
   })
