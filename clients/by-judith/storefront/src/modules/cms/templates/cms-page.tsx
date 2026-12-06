@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import type { CmsPage } from "@lib/cms/client"
 import type { PreviewGrant } from "@lib/cms/preview-token"
 import { clip } from "@lib/data/content"
+import { openGraph } from "@lib/util/open-graph"
 import CmsBlocks from "@modules/cms/components/blocks"
 import EditLink from "@modules/cms/components/edit-link"
 import PreviewBar from "@modules/cms/components/preview-bar"
@@ -18,7 +19,12 @@ export function cmsPageMetadata(page: CmsPage): Metadata {
   const hero = openingHero(page)
   const title = page.seo?.title || hero?.heading || page.title
   const description = page.seo?.description || (hero?.text ? clip(hero.text, 160) : undefined)
-  return { title, description, openGraph: { title, description } }
+  // A meta title names the brand itself; a heading gets the site's.
+  return {
+    title: page.seo?.title ? { absolute: page.seo.title } : title,
+    description,
+    openGraph: openGraph({ title, description }),
+  }
 }
 
 /**

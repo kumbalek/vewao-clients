@@ -61,7 +61,7 @@ test.describe("the magazine from the CMS", () => {
 
   test("an article shows its text, image and related reads", async ({ page }) => {
     await page.goto("/cz/magazin/rozhovor-s-testovaci-klientkou")
-    await expect(page).toHaveTitle("Rozhovor s testovací klientkou")
+    await expect(page).toHaveTitle("Rozhovor s testovací klientkou | JuditH")
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rozhovor s testovací klientkou")
     await expect(page.getByRole("img", { name: "Testovací fotografie" })).toBeVisible()
 

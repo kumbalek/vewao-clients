@@ -1,7 +1,8 @@
 // Informace o zpracování osobních údajů, effective 2026-12-01 (owner's Google Doc, 2026-11-25).
 // Generated from the owner's document, then amended on the owner's instructions of
-// 2026-11-25 (vewao-clients#85): the commercial register entry. Edit the wording
-// only on the owner's request.
+// 2026-11-25 (vewao-clients#85): the commercial register entry. Google Analytics
+// added to art. 6 and 10 with the cookies update (owner's request, 2026-12-06).
+// Edit the wording only on the owner's request.
 import type { LegalDocument } from "./types"
 
 export const privacyPolicy: LegalDocument = {
@@ -84,6 +85,7 @@ export const privacyPolicy: LegalDocument = {
           items: [
             "provozovatel platební brány – Comgate a.s., IČ 27924505, Gočárova třída 1754/48b, Hradec Králové (platby kartou a převodem; údaje o platebním prostředku zpracovává poskytovatel platební služby, my k nim přístup nemáme);",
             "poskytovatel e-shopové platformy a hostingu – E-shop: Ondřej Krupka, Lnářská 776/52 Praha; Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany;",
+            "poskytovatel analytického nástroje – Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irsko (Google Analytics 4, jen s vaším souhlasem s analytickými cookies);",
             "dopravci a poskytovatelé výdejních míst PPL (jméno, adresa, telefon a e-mail pro doručení zásilky);",
             "poskytovatelé IT služeb, e-mailových a newsletterových nástrojů – Ondřej Krupka, Lnářská 776/52 Praha;",
             "orgány veřejné moci a instituce, kterým je správce povinen údaje předat nebo zpřístupnit (např. finanční správa, Česká obchodní inspekce, soudy, orgány činné v trestním řízení).",
@@ -131,6 +133,7 @@ export const privacyPolicy: LegalDocument = {
           kind: "bullets",
           items: [
             "Nezbytné (technické) cookies (provoz e-shopu, nákupní košík, přihlášení, zabezpečení, uložení vašich voleb včetně nastavení cookies) používáme bez souhlasu, protože jsou nezbytné pro fungování webových stránek a poskytnutí služby, o kterou návštěvník výslovně požádal. Více na https://www.by-judith.com/cz/cookies",
+            "Analytické cookies (Google Analytics 4) ukládáme jen s vaším souhlasem (čl. 6 odst. 1 písm. a) GDPR), abychom viděli, jak web používáte, a mohli ho zlepšovat. Reklamní funkce máme vypnuté. Údaje zpracovává Google Ireland Limited a uchováváme je nejvýše 14 měsíců. Souhlas můžete kdykoli odvolat odkazem „Nastavení cookies“ v patičce webu. Více na https://www.by-judith.com/cz/cookies",
             "Zajištění bezpečnosti a bezproblémového provozu e-shopu (ochrana před zneužitím a podvodným jednáním): zpracováváme IP adresu, údaje o zařízení a prohlížeči a provozní a bezpečnostní logy na základě oprávněného zájmu správce (čl. 6 odst. 1 písm. f) GDPR).",
             "Objednávkový a kontaktní formulář: údaje, které do nich vyplníte (jméno, kontakt, obsah objednávky či dotazu), použijeme pouze k vyřízení vaší objednávky či dotazu, a to na základě plnění smlouvy nebo opatření přijatých před jejím uzavřením (čl. 6 odst. 1 písm. b) GDPR). Do formulářů a poznámek k objednávce prosím nepište podrobnosti o svém zdravotním stavu. Doba uložení: viz čl. 3.",
             "Vložený obsah a odkazy třetích stran (např. platební brána, mapy, videa, sociální sítě) mohou při jejich zobrazení předávat údaje jejich poskytovatelům, kteří jsou samostatnými správci. Za jejich obsah a zpracování osobních údajů neneseme odpovědnost; řiďte se jejich zásadami ochrany osobních údajů.",

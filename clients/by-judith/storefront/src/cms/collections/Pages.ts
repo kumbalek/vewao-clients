@@ -7,7 +7,8 @@ import { procedurePath, procedureSlugField } from '../fields/procedure-slug'
 import { seoField } from '../fields/seo'
 import { revalidateOnDelete, revalidateOnPublish } from '../hooks/revalidate-storefront'
 
-const tags = (doc: Record<string, unknown>) => (doc.slug ? [`cms:pages:${doc.slug}`] : [])
+// cms:pages: the list of pages, for the sitemap.
+const tags = (doc: Record<string, unknown>) => (doc.slug ? ['cms:pages', `cms:pages:${doc.slug}`] : ['cms:pages'])
 // Spike: CMS pages render at /cz/cms/<slug> so they never replace live pages.
 // Microsites and other pages share /cz/<slug> with the procedures (vewao-clients#103).
 const pathFor = procedurePath

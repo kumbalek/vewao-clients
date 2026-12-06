@@ -112,6 +112,20 @@ export async function getCmsPage(slug: string, draft: boolean): Promise<CmsPage 
   })()
 }
 
+// Pages are few: microsites for campaigns (vewao-clients#103).
+const MAX_PAGES = 500
+
+async function findPageSlugs(): Promise<string[]> {
+  const payload = await getPayload({ config })
+  const result = await payload.find({ collection: "pages", limit: MAX_PAGES, depth: 0, select: { slug: true }, overrideAccess: false })
+  return result.docs.flatMap((doc) => (typeof doc.slug === "string" && doc.slug ? [doc.slug] : []))
+}
+
+/** The slugs of the published pages, for the sitemap. */
+export function listCmsPageSlugs(): Promise<string[]> {
+  return unstable_cache(findPageSlugs, ["cms-page-slugs"], { tags: ["cms:pages"], revalidate: MAX_AGE_SECONDS })()
+}
+
 export type CmsSale = {
   id: number
   code: string

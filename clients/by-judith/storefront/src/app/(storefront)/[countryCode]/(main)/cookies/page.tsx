@@ -33,6 +33,7 @@ const NECESSARY: CookieRow[] = [
 const CONSENT_COOKIE: CookieRow = {
   name: "vw_consent",
   purpose: "Pamatuje si vaši volbu cookies.",
+  // DEFAULT_CONSENT_MAX_AGE_DAYS in the kit.
   duration: "180 dní",
 }
 
@@ -68,7 +69,8 @@ function CookieTable({ caption, rows }: { caption: string; rows: CookieRow[] }) 
 /**
  * Lists the cookies the shop sets. Generated from the configuration, so the
  * analytics section exists only while analytics is enabled. The wording needs
- * the merchant's approval (vewao-clients#22).
+ * the merchant's approval (vewao-clients#22); updated with GA4's settings in
+ * the pre-launch review (2026-12-06).
  */
 export default function CookiesPage() {
   const consentInUse = consentCategories().length > 0
@@ -83,15 +85,16 @@ export default function CookiesPage() {
           </Heading>
           <Text tone="subtle">
             Cookies jsou malé soubory, které si web ukládá ve vašem prohlížeči. Nezbytné cookies
-            potřebujeme, aby fungoval košík a objednávka; k nim souhlas nepotřebujeme.
+            potřebujeme, aby fungoval košík, přihlášení a objednávka; k nim souhlas nepotřebujeme.
             {analytics
-              ? " Analytické cookies ukládáme jen tehdy, když s nimi souhlasíte."
+              ? " Analytické cookies ukládáme jen tehdy, když s nimi souhlasíte. Reklamní cookies nepoužíváme."
               : " Jiné cookies nepoužíváme."}
           </Text>
           {consentInUse && (
             <Text tone="subtle">
               Souhlas můžete kdykoli změnit nebo odvolat:{" "}
-              <CookieSettingsButton className="underline hover:text-ink" />.
+              <CookieSettingsButton className="underline hover:text-ink" />. Odkaz najdete také v
+              patičce každé stránky. Vaše volba platí 180 dní, potom se vás zeptáme znovu.
             </Text>
           )}
         </div>
@@ -104,6 +107,9 @@ export default function CookiesPage() {
             caption="Nezbytné cookies"
             rows={consentInUse ? [...NECESSARY, CONSENT_COOKIE] : NECESSARY}
           />
+          <Text size="sm" tone="subtle">
+            Redaktoři webu mají po přihlášení do administrace ještě vlastní nezbytné cookies.
+          </Text>
         </section>
 
         {analytics && (
@@ -113,8 +119,17 @@ export default function CookiesPage() {
             </Heading>
             <CookieTable caption="Analytické cookies" rows={ANALYTICS} />
             <Text size="sm" tone="subtle">
-              Údaje zpracovává Google Ireland Limited. Odvoláním souhlasu analytické cookies
-              smažeme a měření se přestane načítat.
+              Google Analytics 4 nám ukazuje, kolik lidí web navštěvuje, které stránky čtou a odkud
+              přišli. Výsledky sledujeme souhrnně, nespojujeme je s vaší objednávkou ani účtem a
+              nepoužíváme je k reklamě: reklamní funkce a signály Google máme vypnuté. Vaše jméno,
+              e-mail ani odkazy z našich e-mailů do Google Analytics neposíláme a Google Analytics 4
+              neukládá IP adresy.
+            </Text>
+            <Text size="sm" tone="subtle">
+              Právním základem je váš souhlas. Údaje pro nás zpracovává Google Ireland Limited;
+              mohou se dostat i ke společnosti Google LLC do USA, která je certifikována v rámci
+              EU-U.S. Data Privacy Framework. V Google Analytics je uchováváme nejvýše 14 měsíců.
+              Odvoláním souhlasu analytické cookies smažeme a měření se přestane načítat.
             </Text>
           </section>
         )}
@@ -129,12 +144,22 @@ export default function CookiesPage() {
           </Text>
         </section>
 
+        <section aria-labelledby="cookies-browser" className="flex flex-col gap-3">
+          <Heading id="cookies-browser" level={2} size="sm">
+            Cookies v prohlížeči
+          </Heading>
+          <Text tone="subtle">
+            Cookies můžete kdykoli smazat nebo zablokovat v nastavení svého prohlížeče. Bez
+            nezbytných cookies ale nebude fungovat košík, přihlášení ani objednávka.
+          </Text>
+        </section>
+
         <Text size="sm" tone="subtle">
           Více o zpracování osobních údajů najdete v{" "}
           <LocalizedClientLink href="/privacy-policy" className="underline hover:text-ink">
             zásadách ochrany osobních údajů
           </LocalizedClientLink>
-          . Dotazy posílejte na {contact.email}.
+          . Dotazy posílejte na {contact.email}. Aktualizováno 6. 12. 2026.
         </Text>
       </Container>
     </Section>

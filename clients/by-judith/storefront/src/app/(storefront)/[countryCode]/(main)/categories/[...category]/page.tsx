@@ -23,17 +23,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   try {
     const productCategory = await getCategoryByHandle(params.category)
 
-    const title = `${productCategory.name} | JuditH`
-
-    const description = productCategory.description ?? `${title}`
-
+    // The brand comes from the site's title template; the canonical address
+    // and hreflang from the path (lib/util/seo.ts).
     return {
-      title,
-      description,
-      alternates: {
-        // Absolute path: a relative one resolved against the site root (/herbs/acute).
-        canonical: `/${params.countryCode}/categories/${params.category.join("/")}`,
-      },
+      title: productCategory.name,
+      description: productCategory.description || productCategory.name,
     }
   } catch (error) {
     notFound()

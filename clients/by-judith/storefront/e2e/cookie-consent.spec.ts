@@ -212,6 +212,44 @@ test("withdrawing analytics deletes _ga and reloads without it", async ({ page, 
   await expect(consent).toBeHidden()
 })
 
+test("counts each page once, without the private query parameters and nothing for advertising", async ({ page, context }) => {
+  await decideConsent(context, ["analytics"])
+  // The withdrawal link from the order e-mail carries the name and e-mail (#124).
+  await page.goto("/cz/odstoupeni-od-smlouvy?jmeno=Jana&email=jana%40example.com")
+  await expect.poll(() => gaRequests.some(isGtagScript)).toBe(true)
+
+  // gtag.js is stubbed: its queue shows what it would send.
+  const commands = () =>
+    page.evaluate(() =>
+      ((window as unknown as { dataLayer?: IArguments[] }).dataLayer ?? []).map((entry) => Array.from(entry))
+    )
+  const pageViews = async () =>
+    (await commands())
+      .filter((command) => command[0] === "event" && command[1] === "page_view")
+      .map((command) => (command[2] as { page_location: string }).page_location)
+
+  await expect.poll(pageViews).toEqual([`${SHOP}/cz/odstoupeni-od-smlouvy`])
+  const queued = await commands()
+  expect(queued.find((command) => command[0] === "config")).toEqual([
+    "config",
+    TEST_GA_ID,
+    { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false },
+  ])
+  expect(queued.find((command) => command[0] === "consent")?.[2]).toEqual({
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  })
+
+  // A page change without a load counts the new address, once.
+  const link = page.getByRole("contentinfo").getByRole("link", { name: "Cookies", exact: true })
+  await waitForHydration(page, link)
+  await link.click()
+  await expect(page).toHaveURL(/\/cz\/cookies$/)
+  await expect.poll(pageViews).toEqual([`${SHOP}/cz/odstoupeni-od-smlouvy`, `${SHOP}/cz/cookies`])
+})
+
 test("cookies page lists necessary and analytics cookies and offers settings", async ({ page }) => {
   await page.goto("/cz/cookies")
   await expect(page.getByRole("heading", { name: "Cookies", level: 1 })).toBeVisible()

@@ -1,7 +1,8 @@
 "use client"
 
+import { usePathname, useSearchParams } from "next/navigation"
 import Script from "next/script"
-import { useEffect, useRef } from "react"
+import { Suspense, useEffect, useRef } from "react"
 // The components entry, not the package root: the root also exports the
 // Medusa client and checkout, which this client component must not pull in.
 import {
@@ -37,17 +38,67 @@ function clearAnalyticsCookies() {
   }
 }
 
+/** Queues a gtag.js command; gtag.js reads the arguments object itself, not an array. */
+function gtag(..._args: unknown[]) {
+  const w = window as Window & { dataLayer?: unknown[] }
+  ;(w.dataLayer ??= []).push(arguments)
+}
+
+/** This page's address without the query parameters with personal data or secrets. */
+function publicLocation(): string {
+  const url = new URL(window.location.href)
+  for (const name of PRIVATE_QUERY_PARAMS) url.searchParams.delete(name)
+  return url.href
+}
+
+// Once per page load: the tag's set-up, and the address last counted.
+let configured = false
+let lastCounted: string | null = null
+
 /**
- * GA4, rendered only inside the analytics consent gate. The page view's
- * address leaves out the query parameters with personal data or secrets.
+ * One page view per page, also when the shop changes pages without loading
+ * them. Not left to the config command: an address given there sticks to
+ * every later event, so each page of a visit would count as the first one
+ * (pre-launch review, 2026-12-06). The property's enhanced measurement must
+ * not count history changes too (onboarding.md, Analytics).
  */
+function PageViews({ id }: { id: string }) {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
+  useEffect(() => {
+    if (!configured) {
+      configured = true
+      gtag("js", new Date())
+      // The consent covers measurement only: nothing for advertising.
+      gtag("consent", "default", {
+        analytics_storage: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      })
+      gtag("config", id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
+    }
+    const location = publicLocation()
+    // Once per address: React runs effects twice in development, and the
+    // withdrawal form only drops the private parameters from this address.
+    if (location === lastCounted) return
+    lastCounted = location
+    gtag("event", "page_view", { page_location: location })
+  }, [id, pathname, searchParams])
+
+  return null
+}
+
+/** GA4, rendered only inside the analytics consent gate. */
 function GoogleAnalytics({ id }: { id: string }) {
   return (
     <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
-      <Script id="ga4-config" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var u=new URL(location.href);${JSON.stringify(PRIVATE_QUERY_PARAMS)}.forEach(function(k){u.searchParams.delete(k)});gtag('config','${id}',{page_location:u.href});`}
-      </Script>
+      {/* The search parameters need a boundary of their own outside dynamic pages. */}
+      <Suspense fallback={null}>
+        <PageViews id={id} />
+      </Suspense>
     </>
   )
 }

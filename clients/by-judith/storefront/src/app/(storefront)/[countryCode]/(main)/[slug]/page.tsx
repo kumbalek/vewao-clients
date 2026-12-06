@@ -9,6 +9,7 @@ import ProcedureTemplate from "@modules/clinic/templates/procedure"
 import ProcedureCategoryTemplate from "@modules/clinic/templates/procedure-category"
 import CmsPageView, { cmsPageMetadata } from "@modules/cms/templates/cms-page"
 import { isShopOnly } from "@lib/site-mode"
+import { openGraph } from "@lib/util/open-graph"
 
 type Props = { params: Promise<{ countryCode: string; slug: string }> }
 
@@ -30,16 +31,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const entry = page.kind === "category" ? page.branch.category : page.procedure
   // Without a meta title, the page's heading and its subtitle.
   const heading = entry.subtitle ? `${entry.title} – ${entry.subtitle}` : entry.title
+  // A meta title names the brand itself ("… | Clinic by JuditH"); the heading gets the site's.
   const title = entry.seo.title || heading
   const description = entry.seo.description || (entry.perex ? clip(entry.perex, 160) : undefined)
   return {
-    title,
+    title: entry.seo.title ? { absolute: entry.seo.title } : heading,
     description,
-    openGraph: {
+    openGraph: openGraph({
       title,
       description,
       images: entry.image ? [{ url: entry.image.url, alt: entry.image.alt ?? undefined }] : undefined,
-    },
+    }),
   }
 }
 
