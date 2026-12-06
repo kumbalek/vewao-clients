@@ -31,7 +31,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title,
       description,
       alternates: {
-        canonical: `${params.category.join("/")}`,
+        // Absolute path: a relative one resolved against the site root (/herbs/acute).
+        canonical: `/${params.countryCode}/categories/${params.category.join("/")}`,
       },
     }
   } catch (error) {

@@ -98,6 +98,23 @@ test("keeps non-production hosts out of search results", async ({ page }) => {
   expect(await robots.text()).toContain("Allow: /")
 })
 
+test("serves pages to clients without cookies, such as crawlers, without a redirect", async ({ playwright }) => {
+  // A fresh context: no cookies from beforeEach, and none kept between requests.
+  const crawler = await playwright.request.newContext({ baseURL: SHOP, storageState: { cookies: [], origins: [] } })
+  const home = await crawler.get("/cz", { maxRedirects: 0 })
+  expect(home.status()).toBe(200)
+  expect(home.headers()["set-cookie"]).toContain("_medusa_cache_id=")
+  await crawler.dispose()
+})
+
+test("security headers on every page, without naming the framework", async ({ page }) => {
+  const headers = (await page.request.get("/cz")).headers()
+  expect(headers["x-content-type-options"]).toBe("nosniff")
+  expect(headers["x-frame-options"]).toBe("SAMEORIGIN")
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin")
+  expect(headers["x-powered-by"]).toBeUndefined()
+})
+
 test("offers Comgate without loading obsolete payment scripts", async ({
   page,
   request,
@@ -252,7 +269,7 @@ test("a gateway return without the cart cookie says the payment awaits verificat
 
   await expect(page).toHaveURL(/\/cz\/order\/pending\?cart=missing$/)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Vaše platba čeká na ověření, o stavu objednávky Vás informujeme e-mailem."
+    "Vaše platba čeká na ověření, o stavu objednávky vás informujeme e-mailem."
   )
   await expect(page.getByTestId("order-pending-container")).not.toContainText(
     "nebyla vyřízena"

@@ -5,7 +5,7 @@ const MedusaCTA = () => {
     <div className="flex bg-black gap-x-2 txt-compact-small-plus items-center w-60 small:w-72 rounded-[3rem] p-2">
       <Image
         src={"/cart_footer.webp"}
-        alt="Comgate footer"
+        alt="Platby zajišťuje Comgate"
         width={0}
         height={0}
         sizes="100vw"

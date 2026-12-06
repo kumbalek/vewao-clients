@@ -222,7 +222,7 @@ export const termsOfUse: LegalDocument = {
             "Kupní smlouva včetně obchodních podmínek je archivována prodávajícím v elektronické podobě a není přístupná třetím osobám.",
             "Znění obchodních podmínek může prodávající kdykoli jednostranně měnit či doplňovat; tím nejsou dotčena práva a povinnosti vzniklá po dobu účinnosti předchozího znění. Pro příslušnou kupní smlouvu je rozhodné znění obchodních podmínek účinné v okamžiku jejího uzavření.",
             "Formulář pro odstoupení od smlouvy je k dispozici na https://www.by-judith.com/cz/odstoupeni-od-smlouvy.",
-            "Tyto obchodní podmínky nabývají účinnosti dnem 1.12.2026",
+            "Tyto obchodní podmínky nabývají účinnosti dnem 1.12.2026.",
           ],
         },
       ],

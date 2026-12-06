@@ -70,9 +70,14 @@ async function routeRequest(request: NextRequest) {
     return NextResponse.next()
   }
 
-  // A country but no cache id yet: set it and load the same address again.
+  // A country but no cache id yet: serve the page with a new one, which this
+  // render already sees. A redirect to the same address looped for clients
+  // that keep no cookies, such as crawlers and link previews (2026-12-06).
   if (urlHasCountryCode) {
-    const response = NextResponse.redirect(request.nextUrl.href, 307)
+    const headers = new Headers(request.headers)
+    const cookie = headers.get("cookie")
+    headers.set("cookie", `${cookie ? `${cookie}; ` : ""}_medusa_cache_id=${cacheId}`)
+    const response = NextResponse.next({ request: { headers } })
     response.cookies.set("_medusa_cache_id", cacheId, { maxAge: 60 * 60 * 24 })
     return response
   }
